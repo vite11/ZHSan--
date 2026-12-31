@@ -187,21 +187,25 @@ public static class CombatFormula
     }
 
     /// <summary>
-    /// 估算期望击杀 C × L（AI 目标评分 / 攻守评分共用，开发文档 §3.3）
+    /// 估算期望击杀 C × L（AI 目标评分 / 攻守评分 / 反击评分共用，开发文档 §3.3）
     /// </summary>
-    public static int EstimateKilled(int offence, int defence, in CombatFormulaSettings settings)
+    /// <param name="casualtyMultiplier">伤亡乘区（器械承伤 M_结构 等）</param>
+    /// <param name="lethalityMultiplier">致死率修正（防御侧兵种克制 1/finalDefMult 等）</param>
+    public static int EstimateKilled(int offence, int defence, in CombatFormulaSettings settings,
+        float casualtyMultiplier = 1f, float lethalityMultiplier = 1f)
     {
-        int casualty = CalculateCasualty(offence, in settings);
-        float lethal = CalculateLethalRate(defence, in settings);
+        int casualty = CalculateCasualty(offence, in settings, casualtyMultiplier);
+        float lethal = CalculateLethalRate(defence, in settings, lethalityMultiplier);
         return (int)Math.Round(casualty * (double)lethal, MidpointRounding.AwayFromZero);
     }
 
     /// <summary>
     /// AI 评分：把期望击杀折算到旧评分量级，避免距离/包夹等加分项被稀释
     /// </summary>
-    public static int EstimateAttackCredit(int offence, int defence, in CombatFormulaSettings settings)
+    public static int EstimateAttackCredit(int offence, int defence, in CombatFormulaSettings settings,
+        float casualtyMultiplier = 1f, float lethalityMultiplier = 1f)
     {
-        int killed = EstimateKilled(offence, defence, in settings);
+        int killed = EstimateKilled(offence, defence, in settings, casualtyMultiplier, lethalityMultiplier);
         int credit = (int)Math.Round(killed * (double)AICreditScale, MidpointRounding.AwayFromZero);
         return Math.Max(1, credit);
     }

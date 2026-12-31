@@ -132,6 +132,10 @@ public static class CombatMethodEffectValidator
                 method.EffectVersion = 1;
             }
 
+            // 目标形态校验必须独立于 Effects：旧数据（EffectVersion=1、无 Effects）也可能配了 Target，
+            // 不能让下面的空效果 continue 把它短路掉
+            if (method.Target != null && !ValidateTarget(method, method.Target, logger)) rejected++;
+
             var effects = method.Effects;
             if (effects == null || effects.Count == 0) continue;
 
@@ -148,8 +152,6 @@ public static class CombatMethodEffectValidator
                 if (ValidateEffect(method, effects[i], i, logger)) continue;
                 rejected++;
             }
-
-            if (method.Target != null && !ValidateTarget(method, method.Target, logger)) rejected++;
         }
 
         return rejected;
@@ -295,49 +297,52 @@ public static class CombatMethodEffectValidator
 
     /// <summary>
     /// 校验目标形态配置（开发文档 §2.7.1 / §6.1 F8）
+    /// 逐项检查并累计全部问题，避免首项失败return把后面的非法值掩盖掉
     /// </summary>
     private static bool ValidateTarget(CombatMethod method, CombatTargetConfig target, ILogger logger)
     {
+        bool valid = true;
+
         if (target.TargetShape < 0 || target.TargetShape > 2)
         {
             logger?.Warning("战法[{Id}]「{Name}」TargetShape={Shape} 非法（0=Self/1=Single/2=Area）",
                 method.ID, method.Name, target.TargetShape);
-            return false;
+            valid = false;
         }
         if (target.RangeMode < 0 || target.RangeMode > 3)
         {
             logger?.Warning("战法[{Id}]「{Name}」RangeMode={Mode} 非法（0=None/1=VisionAll/2=VisionRange/3=Line）",
                 method.ID, method.Name, target.RangeMode);
-            return false;
+            valid = false;
         }
         if (target.TargetShape == 0 && target.RangeMode != 0)
         {
             logger?.Warning("战法[{Id}]「{Name}」目标形态为 Self 时不得配置范围", method.ID, method.Name);
-            return false;
+            valid = false;
         }
         if (target.TargetShape == 2 && target.RangeMode == 0)
         {
             logger?.Warning("战法[{Id}]「{Name}」目标形态为 Area 时必须配置 RangeMode", method.ID, method.Name);
-            return false;
+            valid = false;
         }
         if (target.RangeValue < 0 || target.RangeValue > 5)
         {
             logger?.Warning("战法[{Id}]「{Name}」RangeValue={Value} 超出 [0,5]", method.ID, method.Name, target.RangeValue);
-            return false;
+            valid = false;
         }
         if (target.RangeBasis < 0 || target.RangeBasis > 1)
         {
             logger?.Warning("战法[{Id}]「{Name}」RangeBasis={Basis} 非法（0=View/1=Attack）",
                 method.ID, method.Name, target.RangeBasis);
-            return false;
+            valid = false;
         }
         if (target.Anchor < 0 || target.Anchor > 1)
         {
             logger?.Warning("战法[{Id}]「{Name}」Anchor={Anchor} 非法（0=PrimaryTarget/1=Self）",
                 method.ID, method.Name, target.Anchor);
-            return false;
+            valid = false;
         }
-        return true;
+        return valid;
     }
 
     /// <summary>

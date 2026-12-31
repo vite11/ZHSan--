@@ -134,30 +134,33 @@ internal static class Program
         var cases = new (string Name, MilitaryKindData Attacker, MilitaryKindData Defender, bool Critical, int ExpectedCasualty, float ExpectedLethal, int ExpectedKilled, int ExpectedInjured, float DefenceRate)[]
         {
             ("步兵→步兵", infantry, infantry, false, 124, 0.631f, 78, 46, 1f),
-            ("骑兵→步兵", cavalry, infantry, false, 184, 0.631f, 116, 68, 1f),
-            ("虎豹骑→弓手", tigerCavalry, archer, false, 239, 0.691f, 166, 74, 1f),
+            ("骑兵→步兵", cavalry, infantry, false, 183, 0.631f, 115, 68, 1f),
+            ("虎豹骑→弓手", tigerCavalry, archer, false, 239, 0.691f, 165, 74, 1f),
             ("弓手→重骑", archer, heavyCavalry, false, 96, 0.517f, 50, 46, 1f),
             ("步兵→城塞（器械0.35）", infantry, fortress, false, 43, 0.200f, 9, 34, 1f),
-            ("步兵（暴击）→步兵", infantry, infantry, true, 186, 0.631f, 118, 69, 1f),
+            ("步兵（暴击）→步兵", infantry, infantry, true, 186, 0.631f, 117, 69, 1f),
             ("步兵（大盾D×2）→步兵", infantry, infantry, false, 124, 0.329f, 41, 83, 2f),
         };
 
         Console.WriteLine($"战斗参数：{DescribeSettings()}");
         Console.WriteLine();
-        Console.WriteLine("场景                     新C   期望C  偏差     L      期望L    Kd  期望Kd   Wi  期望Wi  判定");
-        Console.WriteLine("-----------------------  ----  -----  ------  ------  ------  ----  ------  ---  ------  ----");
+        Console.WriteLine("场景                     新C   期望C  偏差     L      期望L    Kd  期望Kd   Wi  期望Wi  守恒  判定");
+        Console.WriteLine("-----------------------  ----  -----  ------  ------  ------  ----  ------  ---  ------  ----  ----");
         int pass = 0;
         foreach (var c in cases)
         {
             DuelResult r = Simulate(c.Attacker, c.Defender, 0, 70, 70, 100, 0f, 0, c.Critical, false, 1f, c.DefenceRate);
             float casualtyDeviation = Math.Abs(r.Casualty - c.ExpectedCasualty) / (float)c.ExpectedCasualty;
             float lethalDeviation = Math.Abs(r.LethalRate - c.ExpectedLethal);
-            bool ok = casualtyDeviation <= 0.05f && lethalDeviation <= 0.02f;
+            bool killedOk = Math.Abs(r.Killed - c.ExpectedKilled) <= 1;
+            bool injuredOk = Math.Abs(r.Injured - c.ExpectedInjured) <= 1;
+            bool conserved = r.Killed + r.Injured == r.Casualty;
+            bool ok = casualtyDeviation <= 0.05f && lethalDeviation <= 0.02f && killedOk && injuredOk && conserved;
             if (ok) pass++;
-            Console.WriteLine($"{Pad(c.Name, 23)}  {r.Casualty,4}  {c.ExpectedCasualty,5}  {casualtyDeviation,6:P1}  {r.LethalRate,6:P1}  {c.ExpectedLethal,6:P1}  {r.Killed,4}  {c.ExpectedKilled,6}  {r.Injured,3}  {c.ExpectedInjured,6}  {(ok ? "PASS" : "FAIL")}");
+            Console.WriteLine($"{Pad(c.Name, 23)}  {r.Casualty,4}  {c.ExpectedCasualty,5}  {casualtyDeviation,6:P1}  {r.LethalRate,6:P1}  {c.ExpectedLethal,6:P1}  {r.Killed,4}  {c.ExpectedKilled,6}  {r.Injured,3}  {c.ExpectedInjured,6}  {(conserved ? "PASS" : "FAIL"),4}  {(ok ? "PASS" : "FAIL")}");
         }
         Console.WriteLine();
-        Console.WriteLine($"锚点回归：{pass}/{cases.Length} 通过（容差：C ±5%，L ±2pp）");
+        Console.WriteLine($"锚点回归：{pass}/{cases.Length} 通过（容差：C ±5%，L ±2pp，Kd/Wi ±1 且 Kd+Wi=C）");
         return pass == cases.Length ? 0 : 2;
     }
 
@@ -224,7 +227,7 @@ internal static class Program
     {
         int failures = 0;
 
-        Console.WriteLine("== N1 锚点表（开发文档 §3.9，C ±5% / L ±2pp）==");
+        Console.WriteLine("== N1 锚点表（开发文档 §3.9，C ±5% / L ±2pp / Kd/Wi ±1 且 Kd+Wi=C）==");
         failures += RunAnchors(kinds);
 
         Console.WriteLine();
@@ -591,7 +594,7 @@ internal static class Program
 命令：
   list      列出兵种在满编/统帅70/士气100 下的攻击、防御、伤亡、致死率、死伤拆分
   duel      单场推演（默认 步兵→步兵），并给出新旧口径对照与防御倍率敏感性
-  anchors   开发文档 §3.9 的 7 个锚点回归（N1）
+  anchors   开发文档 §3.9 的 7 个锚点回归（C/L/Kd/Wi，N1）
   sweep     固定攻击下 D 从 300→3000 采样，验证 C 恒定、L 严格递减（N2）
   credit    AI 评分口径对照（旧 A×100/D 与新 C×L×1/8）
   check     一次性跑 N1/N2/N3/N5 自检
