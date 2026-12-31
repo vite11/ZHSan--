@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>BattleLab</RootNamespace>
+        <AssemblyName>ZHSan.BattleLab.Core</AssemblyName>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- 与游戏共用同一份 1.27 战斗内核（C / L / 死伤拆分 / 器械承伤），避免沙盒与实装两套口径漂移 -->
+        <Compile Include="..\ZHSan.Core\GameObjects\TroopDetail\CombatFormula.cs" Link="CombatFormula.cs" />
+    </ItemGroup>
+</Project>

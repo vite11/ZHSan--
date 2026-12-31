@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <AssemblyName>BattleLab</AssemblyName>
+        <RootNamespace>BattleLab.Gui</RootNamespace>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.24" />
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\ZHSan.BattleLab.Core\ZHSan.BattleLab.Core.csproj" />
+    </ItemGroup>
+</Project>
