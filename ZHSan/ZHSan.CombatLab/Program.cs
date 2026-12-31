@@ -29,6 +29,12 @@ internal static class Program
         {
             ParseOptions(args);
             if (Options.TryGetValue("params", out string paramsPath)) LoadParameters(paramsPath);
+            // 器械承伤覆盖范围（代码开关）：默认只覆盖工事；--structure-scope all 切到“全部器械”
+            if (Options.TryGetValue("structure-scope", out string scope) &&
+                scope.Equals("all", StringComparison.OrdinalIgnoreCase))
+            {
+                CombatFormula.StructureCoverage = StructureCasualtyScope.AllSiegeEquipment;
+            }
 
             string dataPath = FindCommonData();
             var kinds = MilitaryKindData.Load(dataPath);
@@ -316,8 +322,10 @@ internal static class Program
         if (splash) totalMultiplier *= CombatFormula.SplashCasualtyRate;
 
         int casualty = CombatFormula.CalculateCasualty(attack, in _settings, totalMultiplier);
-        bool structure = defender.Type == (int)MilitaryType.SiegeEquipment;
-        casualty = (int)Math.Round(casualty * (double)CombatFormula.GetStructureCasualtyRate(structure, in _settings), MidpointRounding.AwayFromZero);
+        bool siege = defender.Type == (int)MilitaryType.SiegeEquipment;
+        float structureRate = CombatFormula.GetStructureCasualtyRate(siege, defender.InjuryChance, in _settings);
+        bool structure = structureRate < 1f;
+        casualty = (int)Math.Round(casualty * (double)structureRate, MidpointRounding.AwayFromZero);
 
         // 与游戏一致的单次软上限（主目标 36%，溅射 22%，2000 人以下不收敛）
         if (defender.MaxScale >= 2000)
@@ -613,6 +621,7 @@ internal static class Program
   --splash              按范围溅射结算（×0.62）
   --type <兵种类型>     list/credit 过滤：0步兵 1弩兵 2骑兵 3水军 4器械
   --params <xml>        用指定 GameParameters.xml 的战斗参数覆盖默认口径
+  --structure-scope all 器械承伤覆盖全部 Type=4 器械（默认只覆盖 InjuryChance=100 的工事）
   --data <json>         指定 CommonData.json 路径（默认自动向上查找 Content/Data/Common/CommonData.json）
 
 示例：

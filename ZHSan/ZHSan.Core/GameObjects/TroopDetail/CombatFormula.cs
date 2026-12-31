@@ -75,6 +75,18 @@ public readonly struct CombatFormulaSettings
 }
 
 /// <summary>
+/// 器械承伤（M_结构）的覆盖范围。代码开关，不占 XML 参数集。
+/// </summary>
+public enum StructureCasualtyScope
+{
+    /// <summary>只覆盖 InjuryChance=100 的工事/结构（23 个，默认）</summary>
+    StructuresOnly = 0,
+
+    /// <summary>覆盖全部 Type=4 器械（含 7 个野战器械，1.26 观感，仅备选）</summary>
+    AllSiegeEquipment = 1
+}
+
+/// <summary>
 /// 1.27 战斗结算内核（开发文档 §3.2 / §3.4 / §3.8）
 /// 公式：C = CombatDamageBase × (A / D_ref)^Exponent × 乘区；
 ///       L = clamp(Min, Max, 1 / (1 + (D_eff / MidDefence)^Gamma))；
@@ -82,8 +94,7 @@ public readonly struct CombatFormulaSettings
 /// 本类只依赖 System，供游戏与伤害沙盒（ZHSan.CombatLab）共用，避免两套口径漂移。
 /// </summary>
 public static class CombatFormula
-{
-    /// <summary>
+{    /// <summary>
     /// 溅射副目标伤亡衰减
     /// </summary>
     public const float SplashCasualtyRate = 0.62f;
@@ -107,6 +118,11 @@ public static class CombatFormula
     /// 超过收敛起点后的边际系数（1.75 之上只按 50% 生效）
     /// </summary>
     public const float OffenceSubdueSoftCapRate = 0.50f;
+
+    /// <summary>
+    /// 工事/结构判定阈值：兵种 InjuryChance ≥ 100 即结构（现库 23 个工事全部命中，7 个野战器械不命中）
+    /// </summary>
+    public const int StructureInjuryChance = 100;
 
     /// <summary>
     /// 有效防御下限（开发文档 B1）
@@ -179,7 +195,6 @@ public static class CombatFormula
         if (rawSubdue <= OffenceSubdueSoftCap) return rawSubdue;
         return OffenceSubdueSoftCap + (rawSubdue - OffenceSubdueSoftCap) * OffenceSubdueSoftCapRate;
     }
-
     /// <summary>
     /// 防御侧兵种克制转致死率修正（开发文档 §3.3）：不再乘伤亡，改为 1 / 最终克制系数
     /// </summary>
@@ -190,11 +205,30 @@ public static class CombatFormula
 
     /// <summary>
     /// 器械/工事承伤系数 M_结构（开发文档 §3.7）
+    /// 2027-01-01 定稿：0.35 只覆盖 InjuryChance=100 的 23 个工事/结构；
+    /// 冲车、井栏、投石车等 7 个野战器械按 1.0。切换见 <see cref="StructureCoverage"/>。
     /// </summary>
-    public static float GetStructureCasualtyRate(bool isSiegeEquipment, in CombatFormulaSettings settings)
+    /// <param name="isSiegeEquipment">是否 MilitaryType.SiegeEquipment（Type=4）</param>
+    /// <param name="injuryChance">兵种数据里的 InjuryChance（用 Kind.InjuryChance，不受临时加成影响）</param>
+    public static float GetStructureCasualtyRate(bool isSiegeEquipment, int injuryChance, in CombatFormulaSettings settings)
     {
-        return isSiegeEquipment ? settings.StructureCasualtyRate : 1f;
+        if (!isSiegeEquipment) return 1f;
+        if (StructureCoverage == StructureCasualtyScope.AllSiegeEquipment) return settings.StructureCasualtyRate;
+        return injuryChance >= StructureInjuryChance ? settings.StructureCasualtyRate : 1f;
     }
+
+    /// <summary>
+    /// 是否属于“工事/结构”（M_结构 覆盖对象）
+    /// </summary>
+    public static bool IsStructureKind(bool isSiegeEquipment, int injuryChance)
+        => isSiegeEquipment && injuryChance >= StructureInjuryChance;
+
+    /// <summary>
+    /// 器械承伤的覆盖范围。这是**代码开关**（不占 M0 的 13 项参数集，也不写进 XML/存档）。
+    /// 默认只覆盖工事；确认要回到“所有器械”时把默认值改成 <see cref="StructureCasualtyScope.AllSiegeEquipment"/>
+    /// 或在启动处赋一次 <see cref="StructureCoverage"/> 即可，四处判定（实战 / AI 目标 / AI 攻守 / 反击评分）自动同步。
+    /// </summary>
+    public static StructureCasualtyScope StructureCoverage { get; set; } = StructureCasualtyScope.StructuresOnly;
 
     /// <summary>
     /// 建筑反击伤亡（开发文档 §3.4）：用 D_ref 替换攻方防御，去掉“防御=减伤”

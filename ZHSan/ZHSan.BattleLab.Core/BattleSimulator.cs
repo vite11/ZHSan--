@@ -249,8 +249,8 @@ public static class BattleSimulator
         int casualty = CombatFormula.CalculateCasualty(offence, in formula,
             settings.OffenceSubdue * settings.TroopDamageRate);
 
-        // 器械/工事承伤（§3.7）：只有被攻击方是器械时缩小伤亡
-        float structureRate = CombatFormula.GetStructureCasualtyRate(target.Kind.IsSiegeEquipment, in formula);
+        // 器械/工事承伤（§3.7 + 定稿：只覆盖 InjuryChance=100 的 23 个工事）
+        float structureRate = CombatFormula.GetStructureCasualtyRate(target.Kind.IsSiegeEquipment, target.Kind.InjuryChance, in formula);
         if (Math.Abs(structureRate - 1f) > 0.0001f)
         {
             casualty = (int)Math.Round(casualty * (double)structureRate, MidpointRounding.AwayFromZero);

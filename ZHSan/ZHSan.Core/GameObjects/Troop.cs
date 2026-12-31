@@ -5841,7 +5841,7 @@ namespace GameObjects
                 // 1.27：第 4 处伤亡口径——估算“我打它时它反击造成的伤亡”，与实战同源
                 // （器械承伤按我方兵种、防御侧克制按我方对敌方兵种的克制）
                 CombatFormulaSettings settings = Session.Parameters.GetCombatFormulaSettings();
-                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, in settings);
+                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, this.Army.Kind.InjuryChance, in settings);
                 float lethalityMultiplier = CombatFormula.GetDefenceSubdueLethalityMultiplier(this.GetDefenceSubdueRate(troop.Army.Kind));
                 num = CombatFormula.EstimateAttackCredit(troop.Offence, this.Defence, in settings, structureRate, lethalityMultiplier) / 5;
             }
@@ -6953,7 +6953,7 @@ namespace GameObjects
         private int EstimateAttackCreditAgainst(Troop target, int effectiveDefence)
         {
             CombatFormulaSettings settings = Session.Parameters.GetCombatFormulaSettings();
-            float structureRate = CombatFormula.GetStructureCasualtyRate(target.Army.Kind.Type == MilitaryType.SiegeEquipment, in settings);
+            float structureRate = CombatFormula.GetStructureCasualtyRate(target.Army.Kind.Type == MilitaryType.SiegeEquipment, target.Army.Kind.InjuryChance, in settings);
             float lethalityMultiplier = CombatFormula.GetDefenceSubdueLethalityMultiplier(target.GetDefenceSubdueRate(this.Army.Kind));
             return CombatFormula.EstimateAttackCredit(this.Offence, effectiveDefence, in settings, structureRate, lethalityMultiplier);
         }
@@ -9944,7 +9944,7 @@ namespace GameObjects
             if (combatRefactor)
             {
                 // 1.27：克制不再削减伤亡，改由致死率承担；器械/工事走结构承伤系数（开发文档 §3.3 / §3.7）
-                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, in combatSettings);
+                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, this.Army.Kind.InjuryChance, in combatSettings);
                 damage = (int)Math.Round(damage * (double)structureRate, MidpointRounding.AwayFromZero);
             }
             else
