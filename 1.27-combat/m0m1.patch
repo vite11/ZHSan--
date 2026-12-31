@@ -1,0 +1,2893 @@
+diff --git a/Content/Data/GameParameters.xml b/Content/Data/GameParameters.xml
+index 4d2e5428..3ac20afe 100644
+--- a/Content/Data/GameParameters.xml
++++ b/Content/Data/GameParameters.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="utf-8"?><GameParameters FindTreasureChance="10" LearnSkillDays="30" LearnStuntDays="60" LearnTitleDays="90" SearchDays="10" LearnSkillSuccessRate="100" LearnStuntSuccessRate="100" LearnTitleSuccessRate="100" FollowedLeaderOffenceRateIncrement="0.2" FollowedLeaderDefenceRateIncrement="0.2" InternalRate="1" TrainingRate="2" RecruitmentRate="2" FundRate="1" FoodRate="1.5" TroopDamageRate="1" ArchitectureDamageRate="1" DefaultPopulationDevelopingRate="5E-05" BuyFoodAgriculture="500" SellFoodCommerce="500" FundToFoodMultiple="50" FoodToFundDivisor="200" InternalFundCost="5" RecruitmentFundCost="20" RecruitmentDomination="50" RecruitmentMorale="100" ChangeCapitalCost="20000" ConvincePersonCost="200" RewardPersonCost="100" DestroyArchitectureCost="1000" InstigateArchitectureCost="1000" GossipArchitectureCost="1000" JailBreakArchitectureCost="1000" SurroundArchitectureDominationUnit="1" FireDamageScale="1" AIFundRate="5" AIFoodRate="5" AITroopOffenceRate="1.2" AITroopDefenceRate="1.5" AIArchitectureDamageRate="1.5" AITrainingSpeedRate="3" AIRecruitmentSpeedRate="3" AIFundYearIncreaseRate="0.05" AIFoodYearIncreaseRate="0.05" AITroopOffenceYearIncreaseRate="0" AITroopDefenceYearIncreaseRate="0.05" AIArchitectureDamageYearIncreaseRate="0.02" AITrainingSpeedYearIncreaseRate="0.1" AIRecruitmentSpeedYearIncreaseRate="0.1" AIArmyExperienceYearIncreaseRate="0.1" AIOfficerExperienceYearIncreaseRate="0" AIOfficerExperienceRate="1" AIArmyExperienceRate="3" AIBackendArmyReserveCalmBraveDifferenceMultiply="5" AIBackendArmyReserveAmbitionMultiply="10" AIBackendArmyReserveAdd="50" AIBackendArmyReserveMultiply="1" AITradePeriod="10" AITreasureChance="10" AITreasureCountMax="2" AITreasureCountCappedTitleLevelAdd="0" AITreasureCountCappedTitleLevelMultiply="1" AIGiveTreasureMaxWorth="40" AIFacilityFundMonthWaitParam="1" AIFacilityDestroyValueRate="300" AIBuildHougongUnambitionProbWeight="4" AIBuildHougongSpaceBuiltProbWeight="20" AIBuildHougongMaxSizeAdd="0" AIBuildHougongSkipSizeChance="80" AINafeiUncreultyProbAdd="1" AINafeiAbilityThresholdRate="30000" AINafeiStealSpouseThresholdRateAdd="0.5" AINafeiStealSpouseThresholdRateMultiply="999" AINafeiMaxAgeThresholdAdd="30" AINafeiMaxAgeThresholdMultiply="1" AINafeiSkipChanceAdd="25" AINafeiSkipChanceMultiply="15" AIRecruitPopulationCapMultiply="50" AIRecruitPopulationCapBackendMultiply="0.7" AIRecruitPopulationCapHostilelineMultiply="1.2" AIRecruitPopulationCapStrategyTendencyMulitply="0.2" AIRecruitPopulationCapStrategyTendencyAdd="0.2" AINewMilitaryPopulationThresholdDivide="30000" AINewMilitaryPersonThresholdDivide="5" AIExecuteMaxUncreulty="4" AIExecutePersonIdealToleranceMultiply="15" FireStayProb="20" FireSpreadProbMultiply="1" MinPregnantProb="0" InternalExperienceRate="1" AbilityExperienceRate="1" ArmyExperienceRate="0.5" AIAttackChanceIfUnfull="5" AIObeyStrategyTendencyChance="90" AIOffendMaxDiplomaticRelationMultiply="20" AIOffendDefendTroopAdd="1.2" AIOffendDefendTroopMultiply="0.1" AIOffendIgnoreReserveProbAmbitionMultiply="5" AIOffendIgnoreReserveProbAmbitionAdd="-2" AIOffendIgnoreReserveProbBCDiffMultiply="2" AIOffendIgnoreReserveProbBCDiffAdd="10" AIOffendIgnoreReserveChanceTroopRatioAdd="-0.8" AIOffendIgnoreReserveChanceTroopRatioMultiply="100" PrincessMaintainenceCost="50" AIUniqueTroopFightingForceThreshold="60000" MilitaryPopulationCap="1" MilitaryPopulationReloadQuantity="2" CloseThreshold="500" HateThreshold="-500" VeryCloseThreshold="4000" MaxAITroopCountCandidates="1000" PopulationDevelopingRate="1" AIAntiStratagem="0" AIAntiSurround="0" AIAntiSurroundIncreaseRate="0.1" AIAntiStratagemIncreaseRate="0.1" CloseAbilityRate="1.1" VeryCloseAbilityRate="1.1" AIEncirclePlayerRate="10" InternalSurplusFactor="10000000" AIExtraPerson="1" AIExtraPersonIncreaseRate="0" ExpandConditions="2260 2100 2110 2120 2130 2140 2150 " SearchPersonArchitectureCountPower="0.3" AIEncircleRank="15" AIEncircleVar="15" SelectPrinceCost="20000" TransferCostPerMilitary="2000" TransferFoodPerMilitary="2000" AutoLearnSkillSuccessRate="10" AutoLearnStuntSuccessRate="10" RansomRate="0.2" DayInTurn="3" MaxRelation="10000" HougongRelationHateFactor="1" AIMaxFeizi="300" MaxReputationForRecruit="4000000" TroopMoraleChange="0.5" RecruitPopualationDecreaseRate="0.25" MakeMarriageCost="8000" NafeiCost="8000" MakeMarrigeIdealLimit="75" PersonCap="10000" PersonCapFalldown="10000" AlienTroopGain="50" TrainAbilityCost="200" TrainAbilityTiredness="3" TrainAbilityAmount="50" OfficerBaseSalary="10" SalaryLoyaltyLoss="0.2" />
+\ No newline at end of file
++<?xml version="1.0" encoding="utf-8"?><GameParameters FindTreasureChance="10" LearnSkillDays="30" LearnStuntDays="60" LearnTitleDays="90" SearchDays="10" LearnSkillSuccessRate="100" LearnStuntSuccessRate="100" LearnTitleSuccessRate="100" FollowedLeaderOffenceRateIncrement="0.2" FollowedLeaderDefenceRateIncrement="0.2" InternalRate="1" TrainingRate="2" RecruitmentRate="2" FundRate="1" FoodRate="1.5" TroopDamageRate="1" ArchitectureDamageRate="1" DefaultPopulationDevelopingRate="5E-05" BuyFoodAgriculture="500" SellFoodCommerce="500" FundToFoodMultiple="50" FoodToFundDivisor="200" InternalFundCost="5" RecruitmentFundCost="20" RecruitmentDomination="50" RecruitmentMorale="100" ChangeCapitalCost="20000" ConvincePersonCost="200" RewardPersonCost="100" DestroyArchitectureCost="1000" InstigateArchitectureCost="1000" GossipArchitectureCost="1000" JailBreakArchitectureCost="1000" SurroundArchitectureDominationUnit="1" FireDamageScale="1" AIFundRate="5" AIFoodRate="5" AITroopOffenceRate="1.2" AITroopDefenceRate="1.5" AIArchitectureDamageRate="1.5" AITrainingSpeedRate="3" AIRecruitmentSpeedRate="3" AIFundYearIncreaseRate="0.05" AIFoodYearIncreaseRate="0.05" AITroopOffenceYearIncreaseRate="0" AITroopDefenceYearIncreaseRate="0.05" AIArchitectureDamageYearIncreaseRate="0.02" AITrainingSpeedYearIncreaseRate="0.1" AIRecruitmentSpeedYearIncreaseRate="0.1" AIArmyExperienceYearIncreaseRate="0.1" AIOfficerExperienceYearIncreaseRate="0" AIOfficerExperienceRate="1" AIArmyExperienceRate="3" AIBackendArmyReserveCalmBraveDifferenceMultiply="5" AIBackendArmyReserveAmbitionMultiply="10" AIBackendArmyReserveAdd="50" AIBackendArmyReserveMultiply="1" AITradePeriod="10" AITreasureChance="10" AITreasureCountMax="2" AITreasureCountCappedTitleLevelAdd="0" AITreasureCountCappedTitleLevelMultiply="1" AIGiveTreasureMaxWorth="40" AIFacilityFundMonthWaitParam="1" AIFacilityDestroyValueRate="300" AIBuildHougongUnambitionProbWeight="4" AIBuildHougongSpaceBuiltProbWeight="20" AIBuildHougongMaxSizeAdd="0" AIBuildHougongSkipSizeChance="80" AINafeiUncreultyProbAdd="1" AINafeiAbilityThresholdRate="30000" AINafeiStealSpouseThresholdRateAdd="0.5" AINafeiStealSpouseThresholdRateMultiply="999" AINafeiMaxAgeThresholdAdd="30" AINafeiMaxAgeThresholdMultiply="1" AINafeiSkipChanceAdd="25" AINafeiSkipChanceMultiply="15" AIRecruitPopulationCapMultiply="50" AIRecruitPopulationCapBackendMultiply="0.7" AIRecruitPopulationCapHostilelineMultiply="1.2" AIRecruitPopulationCapStrategyTendencyMulitply="0.2" AIRecruitPopulationCapStrategyTendencyAdd="0.2" AINewMilitaryPopulationThresholdDivide="30000" AINewMilitaryPersonThresholdDivide="5" AIExecuteMaxUncreulty="4" AIExecutePersonIdealToleranceMultiply="15" FireStayProb="20" FireSpreadProbMultiply="1" MinPregnantProb="0" InternalExperienceRate="1" AbilityExperienceRate="1" ArmyExperienceRate="0.5" AIAttackChanceIfUnfull="5" AIObeyStrategyTendencyChance="90" AIOffendMaxDiplomaticRelationMultiply="20" AIOffendDefendTroopAdd="1.2" AIOffendDefendTroopMultiply="0.1" AIOffendIgnoreReserveProbAmbitionMultiply="5" AIOffendIgnoreReserveProbAmbitionAdd="-2" AIOffendIgnoreReserveProbBCDiffMultiply="2" AIOffendIgnoreReserveProbBCDiffAdd="10" AIOffendIgnoreReserveChanceTroopRatioAdd="-0.8" AIOffendIgnoreReserveChanceTroopRatioMultiply="100" PrincessMaintainenceCost="50" AIUniqueTroopFightingForceThreshold="60000" MilitaryPopulationCap="1" MilitaryPopulationReloadQuantity="2" CloseThreshold="500" HateThreshold="-500" VeryCloseThreshold="4000" MaxAITroopCountCandidates="1000" PopulationDevelopingRate="1" AIAntiStratagem="0" AIAntiSurround="0" AIAntiSurroundIncreaseRate="0.1" AIAntiStratagemIncreaseRate="0.1" CloseAbilityRate="1.1" VeryCloseAbilityRate="1.1" AIEncirclePlayerRate="10" InternalSurplusFactor="10000000" AIExtraPerson="1" AIExtraPersonIncreaseRate="0" ExpandConditions="2260 2100 2110 2120 2130 2140 2150 " SearchPersonArchitectureCountPower="0.3" AIEncircleRank="15" AIEncircleVar="15" SelectPrinceCost="20000" TransferCostPerMilitary="2000" TransferFoodPerMilitary="2000" AutoLearnSkillSuccessRate="10" AutoLearnStuntSuccessRate="10" RansomRate="0.2" DayInTurn="3" MaxRelation="10000" HougongRelationHateFactor="1" AIMaxFeizi="300" MaxReputationForRecruit="4000000" TroopMoraleChange="0.5" RecruitPopualationDecreaseRate="0.25" MakeMarriageCost="8000" NafeiCost="8000" MakeMarrigeIdealLimit="75" PersonCap="10000" PersonCapFalldown="10000" AlienTroopGain="50" TrainAbilityCost="200" TrainAbilityTiredness="3" TrainAbilityAmount="50" OfficerBaseSalary="10" SalaryLoyaltyLoss="0.2" CombatRefactorEnabled="true" CombatReferenceDefence="1200" CombatDamageBase="580" CombatDamageExponent="0.62" CombatDeathMidDefence="1500" CombatDeathCurveGamma="1.8" CombatDeathRateMin="0.2" CombatDeathRateMax="0.9" CombatStructureCasualtyRate="0.35" CombatMaxMethodStates="3" CombatMaxEffectsPerMethod="6" CombatExtraInjuredMaxRate="0.5" CombatExtraDamageMaxRate="0.3" />
+\ No newline at end of file
+diff --git a/ZHSan/ZHSan.CombatLab/Program.cs b/ZHSan/ZHSan.CombatLab/Program.cs
+new file mode 100644
+index 00000000..954efd8e
+--- /dev/null
++++ b/ZHSan/ZHSan.CombatLab/Program.cs
+@@ -0,0 +1,627 @@
++using System.Globalization;
++using System.Text;
++using System.Text.Json;
++using System.Xml;
++using GameObjects.TroopDetail;
++
++namespace CombatLab;
++
++/// <summary>
++/// 1.27 战斗伤害沙盒：直接读取仓库里的真实兵种数据（Content/Data/Common/CommonData.json），
++/// 用与游戏完全相同的 CombatFormula 内核推演伤亡/致死率/死伤拆分，供数值与武将调参使用。
++/// </summary>
++internal static class Program
++{
++    private static CombatFormulaSettings _settings = CombatFormulaSettings.Default;
++    private static readonly Dictionary<string, string> Options = new(StringComparer.OrdinalIgnoreCase);
++
++    private static int Main(string[] args)
++    {
++        Console.OutputEncoding = Encoding.UTF8;
++
++        if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
++        {
++            PrintUsage();
++            return 0;
++        }
++
++        try
++        {
++            ParseOptions(args);
++            if (Options.TryGetValue("params", out string paramsPath)) LoadParameters(paramsPath);
++
++            string dataPath = FindCommonData();
++            var kinds = MilitaryKindData.Load(dataPath);
++
++            switch (args[0].ToLowerInvariant())
++            {
++                case "list":
++                    return RunList(kinds);
++                case "duel":
++                    return RunDuel(kinds);
++                case "anchors":
++                    return RunAnchors(kinds);
++                case "sweep":
++                    return RunSweep();
++                case "credit":
++                    return RunCredit(kinds);
++                case "check":
++                    return RunCheck(kinds);
++                default:
++                    Console.Error.WriteLine($"未知命令：{args[0]}");
++                    PrintUsage();
++                    return 1;
++            }
++        }
++        catch (Exception ex)
++        {
++            Console.Error.WriteLine("错误：" + ex.Message);
++            return 1;
++        }
++    }
++
++    #region 命令
++
++    /// <summary>
++    /// 列出兵种：满编、统帅 70、士气 100 下的攻防与基准伤亡
++    /// </summary>
++    private static int RunList(IReadOnlyList<MilitaryKindData> kinds)
++    {
++        int typeFilter = GetInt("type", -1);
++        Console.WriteLine($"战斗参数：{DescribeSettings()}");
++        Console.WriteLine();
++        Console.WriteLine("  ID  兵种        类  兵力   攻击   防御     伤亡C   致死率L   死亡  伤兵");
++        Console.WriteLine("----  ----------  --  -----  -----  -----  ------  --------  ----  ----");
++        foreach (var kind in kinds)
++        {
++            if (typeFilter >= 0 && kind.Type != typeFilter) continue;
++            DuelResult r = Simulate(kind, kind, GetInt("quantity", 0), GetInt("str", 70), GetInt("cmd", 70),
++                GetInt("morale", 100), GetFloat("lead", 0f), GetInt("exp", 0), false, false, 1f);
++            Console.WriteLine($"{kind.Id,4}  {Pad(kind.Name, 10)}  {kind.Type,2}  {r.DefenderQuantity,5}  {r.Attack,5}  {r.Defence,5}  {r.Casualty,6}  {r.LethalRate,8:P1}  {r.Killed,4}  {r.Injured,4}");
++        }
++        return 0;
++    }
++
++    /// <summary>
++    /// 单场推演：攻方兵种 → 守方兵种，打印新旧口径对照
++    /// </summary>
++    private static int RunDuel(IReadOnlyList<MilitaryKindData> kinds)
++    {
++        var attacker = FindKind(kinds, GetInt("attacker", 0));
++        var defender = FindKind(kinds, GetInt("defender", 0));
++        bool critical = GetBool("critical", false);
++        bool splash = GetBool("splash", false);
++
++        DuelResult r = Simulate(attacker, defender, GetInt("quantity", 0), GetInt("str", 70), GetInt("cmd", 70),
++            GetInt("morale", 100), GetFloat("lead", 0f), GetInt("exp", 0), critical, splash, GetFloat("mult", 1f));
++
++        Console.WriteLine($"战斗参数：{DescribeSettings()}");
++        Console.WriteLine();
++        Console.WriteLine($"攻方：{attacker.Name}（ID {attacker.Id}） 兵力 {r.AttackerQuantity}  攻击 A={r.Attack}");
++        Console.WriteLine($"守方：{defender.Name}（ID {defender.Id}） 兵力 {r.DefenderQuantity}  防御 D={r.Defence}");
++        Console.WriteLine($"乘区：克制/战法 ×{r.Multiplier:0.###}{(critical ? " ×暴击1.5" : "")}{(splash ? " ×溅射0.62" : "")}{(r.StructureApplied ? " ×器械承伤" : "")}");
++        Console.WriteLine();
++        Console.WriteLine("           真实伤亡C   致死率L    死亡Kd   伤兵Wi");
++        Console.WriteLine($"1.27 新口径 {r.Casualty,9}   {r.LethalRate,8:P1}   {r.Killed,6}   {r.Injured,7}");
++        Console.WriteLine($"1.26 旧口径 {r.LegacyCasualty,9}   {r.LegacyInjuryRate,8:P1}   {r.LegacyKilled,6}   {r.LegacyInjured,7}   （旧口径伤害含守方防御，伤兵率取兵种 InjuryChance={defender.InjuryChance}）");
++        Console.WriteLine();
++        Console.WriteLine($"结算后守方：兵力 {r.DefenderQuantity} → {r.DefenderQuantityAfter}，伤兵 {r.DefenderInjuryAfter}，合计 {r.DefenderTotalAfter}");
++        Console.WriteLine($"守恒校验：Kd + Wi = {r.Killed + r.Injured}（应等于 C={r.Casualty}）{(r.Killed + r.Injured == r.Casualty ? "  PASS" : "  FAIL")}");
++        Console.WriteLine();
++        Console.WriteLine("对照：守方叠加防御倍率（如战法/据守）时 C 不变、L 降低——");
++        foreach (float defenceRate in new[] { 1f, 1.5f, 2f, 2.5f })
++        {
++            int d = (int)(r.Defence * defenceRate);
++            float lethal = CombatFormula.CalculateLethalRate(d, in _settings);
++            CombatFormula.SplitCasualty(r.Casualty, lethal, out int kd, out int wi);
++            Console.WriteLine($"  D_eff={d,6}（×{defenceRate:0.0}）  L={lethal,7:P1}  死亡 {kd,4}  伤兵 {wi,4}  可恢复比例 {wi / (float)r.Casualty,7:P1}");
++        }
++        return 0;
++    }
++
++    /// <summary>
++    /// 开发文档 §3.9 数值锚点表回归（N1）
++    /// </summary>
++    private static int RunAnchors(IReadOnlyList<MilitaryKindData> kinds)
++    {
++        var infantry = FindKind(kinds, 0);
++        var archer = FindKind(kinds, 1);
++        var cavalry = FindKind(kinds, 2);
++        var heavyCavalry = FindKind(kinds, 17);
++        var tigerCavalry = FindKind(kinds, 400);
++        var fortress = FindKind(kinds, 604);
++
++        var cases = new (string Name, MilitaryKindData Attacker, MilitaryKindData Defender, bool Critical, int ExpectedCasualty, float ExpectedLethal, int ExpectedKilled, int ExpectedInjured, float DefenceRate)[]
++        {
++            ("步兵→步兵", infantry, infantry, false, 124, 0.631f, 78, 46, 1f),
++            ("骑兵→步兵", cavalry, infantry, false, 183, 0.631f, 115, 68, 1f),
++            ("虎豹骑→弓手", tigerCavalry, archer, false, 239, 0.691f, 165, 74, 1f),
++            ("弓手→重骑", archer, heavyCavalry, false, 96, 0.517f, 50, 46, 1f),
++            ("步兵→城塞（器械0.35）", infantry, fortress, false, 43, 0.200f, 9, 34, 1f),
++            ("步兵（暴击）→步兵", infantry, infantry, true, 186, 0.631f, 117, 69, 1f),
++            ("步兵（大盾D×2）→步兵", infantry, infantry, false, 124, 0.329f, 41, 83, 2f),
++        };
++
++        Console.WriteLine($"战斗参数：{DescribeSettings()}");
++        Console.WriteLine();
++        Console.WriteLine("场景                     新C   期望C  偏差     L      期望L    Kd  期望Kd   Wi  期望Wi  守恒  判定");
++        Console.WriteLine("-----------------------  ----  -----  ------  ------  ------  ----  ------  ---  ------  ----  ----");
++        int pass = 0;
++        foreach (var c in cases)
++        {
++            DuelResult r = Simulate(c.Attacker, c.Defender, 0, 70, 70, 100, 0f, 0, c.Critical, false, 1f, c.DefenceRate);
++            float casualtyDeviation = Math.Abs(r.Casualty - c.ExpectedCasualty) / (float)c.ExpectedCasualty;
++            float lethalDeviation = Math.Abs(r.LethalRate - c.ExpectedLethal);
++            bool killedOk = Math.Abs(r.Killed - c.ExpectedKilled) <= 1;
++            bool injuredOk = Math.Abs(r.Injured - c.ExpectedInjured) <= 1;
++            bool conserved = r.Killed + r.Injured == r.Casualty;
++            bool ok = casualtyDeviation <= 0.05f && lethalDeviation <= 0.02f && killedOk && injuredOk && conserved;
++            if (ok) pass++;
++            Console.WriteLine($"{Pad(c.Name, 23)}  {r.Casualty,4}  {c.ExpectedCasualty,5}  {casualtyDeviation,6:P1}  {r.LethalRate,6:P1}  {c.ExpectedLethal,6:P1}  {r.Killed,4}  {c.ExpectedKilled,6}  {r.Injured,3}  {c.ExpectedInjured,6}  {(conserved ? "PASS" : "FAIL"),4}  {(ok ? "PASS" : "FAIL")}");
++        }
++        Console.WriteLine();
++        Console.WriteLine($"锚点回归：{pass}/{cases.Length} 通过（容差：C ±5%，L ±2pp，Kd/Wi ±1 且 Kd+Wi=C）");
++        return pass == cases.Length ? 0 : 2;
++    }
++
++    /// <summary>
++    /// 固定攻击下 D 从 300 → 3000 采样（N2）：C 恒定、L 严格递减
++    /// </summary>
++    private static int RunSweep()
++    {
++        int offence = GetInt("attack", 200);
++        int casualty = CombatFormula.CalculateCasualty(offence, in _settings);
++        float previous = float.MaxValue;
++        bool monotonic = true;
++        Console.WriteLine($"战斗参数：{DescribeSettings()}");
++        Console.WriteLine($"固定攻击 A={offence}，C 应恒为 {casualty}");
++        Console.WriteLine();
++        Console.WriteLine("     D    C    L        Kd   Wi");
++        Console.WriteLine("  ----  ---  ------   ---  ---");
++        for (int defence = 300; defence <= 3000; defence += 135)
++        {
++            float lethal = CombatFormula.CalculateLethalRate(defence, in _settings);
++            CombatFormula.SplitCasualty(casualty, lethal, out int killed, out int injured);
++            if (lethal > previous + 0.0001f) monotonic = false;
++            previous = lethal;
++            Console.WriteLine($"  {defence,4}  {casualty,3}  {lethal,6:P1}  {killed,4}  {injured,3}");
++        }
++        Console.WriteLine();
++        Console.WriteLine($"C 恒定：PASS（{casualty}）    L 单调不增：{(monotonic ? "PASS" : "FAIL")}（D 很低/很高时被 [20%,90%] 钳制而持平）");
++        return monotonic ? 0 : 2;
++    }
++
++    /// <summary>
++    /// AI 评分口径对照（目标评分与攻守评分）
++    /// </summary>
++    private static int RunCredit(IReadOnlyList<MilitaryKindData> kinds)
++    {
++        var attackerKind = FindKind(kinds, GetInt("attacker", 0));
++        int attack = GetInt("attack", 0);
++        if (attack <= 0)
++        {
++            attack = Simulate(attackerKind, attackerKind, 0, 70, 70, 100, 0f, 0, false, false, 1f).Attack;
++        }
++
++        Console.WriteLine($"战斗参数：{DescribeSettings()}");
++        Console.WriteLine($"攻方攻击 A={attack}");
++        Console.WriteLine();
++        Console.WriteLine("  守方ID  守方        防御D   旧评分 A×100/D   新评分 C×L×1/8");
++        Console.WriteLine("  ------  ----------  -----   -------------   -------------");
++        foreach (var kind in kinds)
++        {
++            if (GetInt("type", -1) >= 0 && kind.Type != GetInt("type", -1)) continue;
++            int defence = Simulate(attackerKind, kind, 0, 70, 70, 100, 0f, 0, false, false, 1f).Defence;
++            int legacy = attack * 100 / Math.Max(1, defence);
++            int credit = CombatFormula.EstimateAttackCredit(attack, defence, in _settings);
++            if (kind.MaxScale < 5000) continue; // 只列常规满编兵团，避免工事刷屏
++            Console.WriteLine($"  {kind.Id,6}  {Pad(kind.Name, 10)}  {defence,5}   {legacy,13}   {credit,13}");
++        }
++        return 0;
++    }
++
++    /// <summary>
++    /// 验收自检：N1 锚点 / N2 单调性 / N3 守恒 / N5 克制差
++    /// </summary>
++    private static int RunCheck(IReadOnlyList<MilitaryKindData> kinds)
++    {
++        int failures = 0;
++
++        Console.WriteLine("== N1 锚点表（开发文档 §3.9，C ±5% / L ±2pp / Kd/Wi ±1 且 Kd+Wi=C）==");
++        failures += RunAnchors(kinds);
++
++        Console.WriteLine();
++        Console.WriteLine("== N2 固定攻击下 C 与防御无关、L 严格递减 ==");
++        failures += RunSweep();
++
++        Console.WriteLine();
++        Console.WriteLine("== N3 死伤守恒（连续 10 次受击）==");
++        {
++            var infantry = FindKind(kinds, 0);
++            int quantity = infantry.MaxScale;
++            int injury = 0;
++            int totalLoss = 0;
++            bool ok = true;
++            for (int i = 0; i < 10; i++)
++            {
++                DuelResult r = Simulate(infantry, infantry, quantity, 70, 70, 100, 0f, 0, false, false, 1f);
++                if (r.Killed + r.Injured != r.Casualty) ok = false;
++                if (r.DefenderQuantityAfter != quantity - r.Casualty) ok = false;
++                quantity = r.DefenderQuantityAfter;
++                injury += r.Injured;
++                totalLoss += r.Casualty;
++                if (quantity <= 0) break;
++            }
++            Console.WriteLine($"  10 次交战后：剩余兵力 {quantity}，累计伤亡 {totalLoss}，累计伤兵 {injury} → {(ok ? "PASS" : "FAIL")}");
++            if (!ok) failures++;
++        }
++
++        Console.WriteLine();
++        Console.WriteLine("== N5 重骑打弓手 vs 弓手打重骑，单次死亡差 ≥30% ==");
++        {
++            var heavyCavalry = FindKind(kinds, 17);
++            var archer = FindKind(kinds, 1);
++            DuelResult a = Simulate(heavyCavalry, archer, 0, 70, 70, 100, 0f, 0, false, false, 1f);
++            DuelResult b = Simulate(archer, heavyCavalry, 0, 70, 70, 100, 0f, 0, false, false, 1f);
++            float diff = Math.Abs(a.Killed - b.Killed) / (float)Math.Max(a.Killed, b.Killed);
++            Console.WriteLine($"  重骑→弓手 死亡 {a.Killed}（C={a.Casualty}, L={a.LethalRate:P1}）");
++            Console.WriteLine($"  弓手→重骑 死亡 {b.Killed}（C={b.Casualty}, L={b.LethalRate:P1}）");
++            Console.WriteLine($"  死亡差 {diff:P1} → {(diff >= 0.30f ? "PASS" : "FAIL")}");
++            if (diff < 0.30f) failures++;
++        }
++
++        Console.WriteLine();
++        Console.WriteLine(failures == 0 ? "全部自检通过。" : $"自检失败 {failures} 项。");
++        return failures == 0 ? 0 : 2;
++    }
++
++    #endregion
++
++    #region 模拟
++
++    private sealed class DuelResult
++    {
++        public int AttackerQuantity;
++        public int DefenderQuantity;
++        public int Attack;
++        public int Defence;
++        public int EffectiveDefence;
++        public int Casualty;
++        public float LethalRate;
++        public int Killed;
++        public int Injured;
++        public float Multiplier;
++        public bool StructureApplied;
++        public int LegacyCasualty;
++        public float LegacyInjuryRate;
++        public int LegacyKilled;
++        public int LegacyInjured;
++        public int DefenderQuantityAfter;
++        public int DefenderInjuryAfter;
++        public int DefenderTotalAfter;
++    }
++
++    private static DuelResult Simulate(MilitaryKindData attacker, MilitaryKindData defender, int defenderQuantity,
++        int strength, int command, int morale, float leadershipOffenceRate, int experience, bool critical, bool splash,
++        float multiplier, float defenceRate = 1f)
++    {
++        int attackQuantity = attacker.MaxScale;
++        if (defenderQuantity <= 0) defenderQuantity = defender.MaxScale;
++
++        int attack = TroopMath.TroopOffence(attacker, attackQuantity, strength, command, morale, leadershipOffenceRate, experience, 1f);
++        int defence = TroopMath.TroopDefence(defender, defenderQuantity, command, morale, experience, 1f);
++
++        float totalMultiplier = multiplier;
++        if (critical) totalMultiplier *= CombatFormula.CriticalCasualtyRate;
++        if (splash) totalMultiplier *= CombatFormula.SplashCasualtyRate;
++
++        int casualty = CombatFormula.CalculateCasualty(attack, in _settings, totalMultiplier);
++        bool structure = defender.Type == (int)MilitaryType.SiegeEquipment;
++        casualty = (int)Math.Round(casualty * (double)CombatFormula.GetStructureCasualtyRate(structure, in _settings), MidpointRounding.AwayFromZero);
++
++        // 与游戏一致的单次软上限（主目标 36%，溅射 22%，2000 人以下不收敛）
++        if (defender.MaxScale >= 2000)
++        {
++            int softCap = (int)(defender.MaxScale * (splash ? 0.22f : 0.36f));
++            if (casualty > softCap) casualty = softCap + (int)((casualty - softCap) * (splash ? 0.20f : 0.25f));
++        }
++        if (casualty > defenderQuantity) casualty = defenderQuantity;
++        if (casualty <= 0) casualty = 1;
++
++        int effectiveDefence = Math.Max(1, (int)(defence * defenceRate));
++        float lethalRate = CombatFormula.CalculateLethalRate(effectiveDefence, in _settings);
++        CombatFormula.SplitCasualty(casualty, lethalRate, out int killed, out int injured);
++
++        int legacyCasualty = CombatFormula.CalculateLegacyCasualty(attack, defence);
++        if (structure) legacyCasualty = (int)(legacyCasualty * 0.35f); // 旧口径的器械防御极高，这里仅作量级参考
++        if (legacyCasualty > defenderQuantity) legacyCasualty = defenderQuantity;
++        if (legacyCasualty <= 0) legacyCasualty = 1;
++
++        return new DuelResult
++        {
++            AttackerQuantity = attackQuantity,
++            DefenderQuantity = defenderQuantity,
++            Attack = attack,
++            Defence = defence,
++            EffectiveDefence = effectiveDefence,
++            Casualty = casualty,
++            LethalRate = lethalRate,
++            Killed = killed,
++            Injured = injured,
++            Multiplier = totalMultiplier,
++            StructureApplied = structure,
++            LegacyCasualty = legacyCasualty,
++            LegacyInjuryRate = defender.InjuryChance / 100f,
++            LegacyKilled = legacyCasualty - legacyCasualty * defender.InjuryChance / 100,
++            LegacyInjured = legacyCasualty * defender.InjuryChance / 100,
++            DefenderQuantityAfter = Math.Max(0, defenderQuantity - casualty),
++            DefenderInjuryAfter = injured,
++            DefenderTotalAfter = Math.Max(0, defenderQuantity - casualty) + injured,
++        };
++    }
++
++    #endregion
++
++    #region 兵种数据
++
++    private sealed class MilitaryKindData
++    {
++        public int Id;
++        public string Name = "";
++        public int Type;
++        public int Offence;
++        public int Defence;
++        public int OffencePerScale;
++        public int DefencePerScale;
++        public int OffencePer100Experience;
++        public int DefencePer100Experience;
++        public int MinScale;
++        public int MaxScale;
++        public int InjuryChance;
++        public float ArchitectureCounterDamageRate;
++
++        public static List<MilitaryKindData> Load(string path)
++        {
++            string json = File.ReadAllText(path);
++            using var document = JsonDocument.Parse(json, new JsonDocumentOptions
++            {
++                AllowTrailingCommas = true,
++                CommentHandling = JsonCommentHandling.Skip
++            });
++
++            if (!document.RootElement.TryGetProperty("AllMilitaryKinds", out var allKinds) ||
++                !allKinds.TryGetProperty("MilitaryKinds", out var kinds) ||
++                kinds.ValueKind != JsonValueKind.Array)
++            {
++                throw new InvalidOperationException("CommonData.json 中未找到 AllMilitaryKinds.MilitaryKinds");
++            }
++
++            var result = new List<MilitaryKindData>();
++            foreach (var entry in kinds.EnumerateArray())
++            {
++                if (!entry.TryGetProperty("Value", out var value)) continue;
++                result.Add(new MilitaryKindData
++                {
++                    Id = ReadInt(value, "ID"),
++                    Name = ReadString(value, "Name"),
++                    Type = ReadInt(value, "Type"),
++                    Offence = ReadInt(value, "Offence"),
++                    Defence = ReadInt(value, "Defence"),
++                    OffencePerScale = ReadInt(value, "OffencePerScale"),
++                    DefencePerScale = ReadInt(value, "DefencePerScale"),
++                    OffencePer100Experience = ReadInt(value, "OffencePer100Experience"),
++                    DefencePer100Experience = ReadInt(value, "DefencePer100Experience"),
++                    MinScale = ReadInt(value, "MinScale"),
++                    MaxScale = ReadInt(value, "MaxScale"),
++                    InjuryChance = ReadInt(value, "InjuryChance"),
++                    ArchitectureCounterDamageRate = (float)ReadDouble(value, "ArchitectureCounterDamageRate"),
++                });
++            }
++            return result.OrderBy(x => x.Id).ToList();
++        }
++
++        private static int ReadInt(JsonElement element, string name)
++            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? value.GetInt32() : 0;
++
++        private static double ReadDouble(JsonElement element, string name)
++            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? value.GetDouble() : 0d;
++
++        private static string ReadString(JsonElement element, string name)
++            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : "";
++    }
++
++    /// <summary>
++    /// 复刻 Troop.RefreshOffence / RefreshDefence 的兵力与武将相关部分（不含势力/称号/战法加成）
++    /// </summary>
++    private static class TroopMath
++    {
++        public static int Scales(MilitaryKindData kind, int quantity)
++            => kind.MinScale <= 0 ? 0 : quantity / kind.MinScale;
++
++        public static int ArmyOffence(MilitaryKindData kind, int quantity, int experience)
++            => (int)(kind.Offence + kind.OffencePerScale * Scales(kind, quantity) + kind.OffencePer100Experience * (Math.Sqrt(experience) / 10d));
++
++        public static int ArmyDefence(MilitaryKindData kind, int quantity, int experience)
++            => (int)(kind.Defence + kind.DefencePerScale * Scales(kind, quantity) + kind.DefencePer100Experience * (Math.Sqrt(experience) / 10d));
++
++        public static int SquareChance(int num, int divisor)
++            => divisor == 0 ? 0 : num * num / divisor;
++
++        public static int TroopOffence(MilitaryKindData kind, int quantity, int strength, int command, int morale,
++            float leadershipOffenceRate, int experience, float terrainRate)
++        {
++            double combatStat = (1 - leadershipOffenceRate) * strength + leadershipOffenceRate * command;
++            int score = (int)Math.Round(combatStat * 1.3 + morale * 0.7);
++            int offence = ArmyOffence(kind, quantity, experience);
++            offence = offence * SquareChance(score, 100) / 400;
++            if (kind.MinScale > 0 && quantity < kind.MinScale) offence = offence * quantity / kind.MinScale;
++            offence = (int)(offence * terrainRate);
++            return Math.Max(1, offence);
++        }
++
++        public static int TroopDefence(MilitaryKindData kind, int quantity, int command, int morale, int experience, float terrainRate)
++        {
++            int score = (int)Math.Round(command * 1.3 + morale * 0.7);
++            int defence = ArmyDefence(kind, quantity, experience);
++            defence = defence * SquareChance(score, 100) / 400;
++            if (kind.MinScale > 0 && quantity < kind.MinScale) defence = defence * quantity / kind.MinScale;
++            defence = (int)(defence * terrainRate);
++            return Math.Max(1, defence);
++        }
++    }
++
++    private enum MilitaryType
++    {
++        Infantry = 0,
++        Crossbow = 1,
++        Cavalry = 2,
++        Navy = 3,
++        SiegeEquipment = 4,
++        Other = 5
++    }
++
++    #endregion
++
++    #region 参数与工具
++
++    private static void LoadParameters(string path)
++    {
++        var document = new XmlDocument();
++        document.LoadXml(File.ReadAllText(path));
++        XmlNode node = document.FirstChild?.NextSibling;
++        if (node == null) throw new InvalidOperationException("GameParameters.xml 结构异常");
++
++        _settings = new CombatFormulaSettings(
++            ReadBool(node, "CombatRefactorEnabled", true),
++            ReadInt(node, "CombatReferenceDefence", 1200),
++            ReadFloat(node, "CombatDamageBase", 580f),
++            ReadFloat(node, "CombatDamageExponent", 0.62f),
++            ReadInt(node, "CombatDeathMidDefence", 1500),
++            ReadFloat(node, "CombatDeathCurveGamma", 1.8f),
++            ReadFloat(node, "CombatDeathRateMin", 0.20f),
++            ReadFloat(node, "CombatDeathRateMax", 0.90f),
++            ReadFloat(node, "CombatStructureCasualtyRate", 0.35f));
++    }
++
++    private static int ReadInt(XmlNode node, string name, int defaultValue)
++        => node.Attributes?.GetNamedItem(name) is XmlNode attribute &&
++           int.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out int value)
++            ? value : defaultValue;
++
++    private static float ReadFloat(XmlNode node, string name, float defaultValue)
++        => node.Attributes?.GetNamedItem(name) is XmlNode attribute &&
++           float.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out float value)
++            ? value : defaultValue;
++
++    private static bool ReadBool(XmlNode node, string name, bool defaultValue)
++        => node.Attributes?.GetNamedItem(name) is XmlNode attribute &&
++           bool.TryParse(attribute.Value, out bool value)
++            ? value : defaultValue;
++
++    private static string DescribeSettings()
++    {
++        return $"D_ref={_settings.ReferenceDefence} Base={_settings.DamageBase:0.##} Exp={_settings.DamageExponent:0.##} " +
++               $"MidDef={_settings.DeathMidDefence} Gamma={_settings.DeathCurveGamma:0.##} " +
++               $"L∈[{_settings.DeathRateMin:P0},{_settings.DeathRateMax:P0}] 器械×{_settings.StructureCasualtyRate:0.##}";
++    }
++
++    private static string FindCommonData()
++    {
++        if (Options.TryGetValue("data", out string explicitPath))
++        {
++            if (!File.Exists(explicitPath)) throw new FileNotFoundException($"找不到数据文件：{explicitPath}");
++            return explicitPath;
++        }
++
++        const string relative = "Content/Data/Common/CommonData.json";
++        foreach (string start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
++        {
++            var directory = new DirectoryInfo(start);
++            for (int depth = 0; depth < 8 && directory != null; depth++)
++            {
++                string candidate = Path.Combine(directory.FullName, relative);
++                if (File.Exists(candidate)) return candidate;
++                directory = directory.Parent;
++            }
++        }
++        throw new FileNotFoundException($"未找到 {relative}，请用 --data <路径> 指定");
++    }
++
++    private static MilitaryKindData FindKind(IReadOnlyList<MilitaryKindData> kinds, int id)
++    {
++        foreach (var kind in kinds)
++        {
++            if (kind.Id == id) return kind;
++        }
++        throw new ArgumentException($"不存在 ID={id} 的兵种");
++    }
++
++    private static string Pad(string text, int width)
++    {
++        int displayWidth = 0;
++        foreach (char c in text) displayWidth += char.IsAscii(c) ? 1 : 2;
++        return text + new string(' ', Math.Max(0, width - displayWidth));
++    }
++
++    private static void ParseOptions(string[] args)
++    {
++        for (int i = 1; i < args.Length; i++)
++        {
++            if (!args[i].StartsWith("--", StringComparison.Ordinal)) continue;
++            string key = args[i].Substring(2).ToLowerInvariant();
++            string value = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal) ? args[++i] : "true";
++            Options[key] = value;
++        }
++    }
++
++    private static int GetInt(string key, int defaultValue)
++        => Options.TryGetValue(key, out string raw) && int.TryParse(raw, out int value) ? value : defaultValue;
++
++    private static float GetFloat(string key, float defaultValue)
++        => Options.TryGetValue(key, out string raw) && float.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out float value) ? value : defaultValue;
++
++    private static bool GetBool(string key, bool defaultValue)
++        => Options.TryGetValue(key, out string raw) && bool.TryParse(raw, out bool value) ? value : defaultValue;
++
++    private static void PrintUsage()
++    {
++        Console.WriteLine("""
++1.27 战斗伤害沙盒（与游戏共用 CombatFormula 内核）
++
++用法：
++  dotnet run --project ZHSan/ZHSan.CombatLab -- <命令> [选项]
++
++命令：
++  list      列出兵种在满编/统帅70/士气100 下的攻击、防御、伤亡、致死率、死伤拆分
++  duel      单场推演（默认 步兵→步兵），并给出新旧口径对照与防御倍率敏感性
++  anchors   开发文档 §3.9 的 7 个锚点回归（C/L/Kd/Wi，N1）
++  sweep     固定攻击下 D 从 300→3000 采样，验证 C 恒定、L 严格递减（N2）
++  credit    AI 评分口径对照（旧 A×100/D 与新 C×L×1/8）
++  check     一次性跑 N1/N2/N3/N5 自检
++
++选项：
++  --attacker <兵种ID>   攻方（默认 0 步兵）
++  --defender <兵种ID>   守方（默认 0 步兵）
++  --quantity <兵力>     守方兵力（默认该兵种 MaxScale 满编）
++  --str <武力>          攻方武将武力（默认 70，影响攻击 A）
++  --cmd <统帅>          双方统帅（默认 70，影响防御 D 与攻击权重）
++  --morale <士气>       士气（默认 100）
++  --lead <0~1>          统帅在攻击中的权重（GlobalVariables.LeadershipOffenceRate，默认 0=用武力）
++  --exp <经验>          兵种经验（默认 0）
++  --mult <系数>         克制/战法乘区（默认 1）
++  --critical            按暴击结算（×1.5）
++  --splash              按范围溅射结算（×0.62）
++  --type <兵种类型>     list/credit 过滤：0步兵 1弩兵 2骑兵 3水军 4器械
++  --params <xml>        用指定 GameParameters.xml 的战斗参数覆盖默认口径
++  --data <json>         指定 CommonData.json 路径（默认自动向上查找 Content/Data/Common/CommonData.json）
++
++示例：
++  dotnet run --project ZHSan/ZHSan.CombatLab -- anchors
++  dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 400 --defender 1 --str 90 --cmd 80
++  dotnet run --project ZHSan/ZHSan.CombatLab -- list --type 4
++  dotnet run --project ZHSan/ZHSan.CombatLab -- check --params Content/Data/GameParameters.xml
++""");
++    }
++
++    #endregion
++}
+diff --git a/ZHSan/ZHSan.CombatLab/ZHSan.CombatLab.csproj b/ZHSan/ZHSan.CombatLab/ZHSan.CombatLab.csproj
+new file mode 100644
+index 00000000..ed5c19eb
+--- /dev/null
++++ b/ZHSan/ZHSan.CombatLab/ZHSan.CombatLab.csproj
+@@ -0,0 +1,16 @@
++<Project Sdk="Microsoft.NET.Sdk">
++    <PropertyGroup>
++        <OutputType>Exe</OutputType>
++        <TargetFramework>net9.0</TargetFramework>
++        <ImplicitUsings>enable</ImplicitUsings>
++        <Nullable>disable</Nullable>
++        <LangVersion>latest</LangVersion>
++        <AssemblyName>CombatLab</AssemblyName>
++        <RootNamespace>CombatLab</RootNamespace>
++        <InvariantGlobalization>true</InvariantGlobalization>
++    </PropertyGroup>
++    <ItemGroup>
++        <!-- 与游戏共用同一份战斗内核，避免沙盒与实装两套口径漂移 -->
++        <Compile Include="..\ZHSan.Core\GameObjects\TroopDetail\CombatFormula.cs" Link="CombatFormula.cs" />
++    </ItemGroup>
++</Project>
+diff --git a/ZHSan/ZHSan.Core/Content/Data/GameParameters.xml b/ZHSan/ZHSan.Core/Content/Data/GameParameters.xml
+index 2a43c633..3c12d817 100644
+--- a/ZHSan/ZHSan.Core/Content/Data/GameParameters.xml
++++ b/ZHSan/ZHSan.Core/Content/Data/GameParameters.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="utf-8"?><GameParameters FindTreasureChance="10" LearnSkillDays="30" LearnStuntDays="60" LearnTitleDays="90" SearchDays="10" LearnSkillSuccessRate="100" LearnStuntSuccessRate="100" LearnTitleSuccessRate="100" FollowedLeaderOffenceRateIncrement="0.2" FollowedLeaderDefenceRateIncrement="0.2" InternalRate="1" TrainingRate="2" RecruitmentRate="2" FundRate="1" FoodRate="1.5" TroopDamageRate="1" ArchitectureDamageRate="1" DefaultPopulationDevelopingRate="5E-05" BuyFoodAgriculture="150" SellFoodCommerce="150" FundToFoodMultiple="50" FoodToFundDivisor="200" InternalFundCost="5" RecruitmentFundCost="20" RecruitmentDomination="50" RecruitmentMorale="100" ChangeCapitalCost="20000" ConvincePersonCost="200" RewardPersonCost="100" DestroyArchitectureCost="1000" InstigateArchitectureCost="1000" GossipArchitectureCost="1000" JailBreakArchitectureCost="1000" SurroundArchitectureDominationUnit="1" FireDamageScale="1" AIFundRate="1.75" AIFoodRate="1.6" AITroopOffenceRate="1.35" AITroopDefenceRate="1.35" AIArchitectureDamageRate="1.6" AITrainingSpeedRate="3" AIRecruitmentSpeedRate="3" AIFundYearIncreaseRate="0.03" AIFoodYearIncreaseRate="0.025" AITroopOffenceYearIncreaseRate="0" AITroopDefenceYearIncreaseRate="0.05" AIArchitectureDamageYearIncreaseRate="0.02" AITrainingSpeedYearIncreaseRate="0.1" AIRecruitmentSpeedYearIncreaseRate="0.1" AIArmyExperienceYearIncreaseRate="0.1" AIOfficerExperienceYearIncreaseRate="0" AIOfficerExperienceRate="1" AIArmyExperienceRate="3" AIBackendArmyReserveCalmBraveDifferenceMultiply="5" AIBackendArmyReserveAmbitionMultiply="10" AIBackendArmyReserveAdd="50" AIBackendArmyReserveMultiply="1" AITradePeriod="10" AITreasureChance="10" AITreasureCountMax="2" AITreasureCountCappedTitleLevelAdd="0" AITreasureCountCappedTitleLevelMultiply="1" AIGiveTreasureMaxWorth="40" AIFacilityFundMonthWaitParam="1" AIFacilityDestroyValueRate="2" AIBuildHougongUnambitionProbWeight="4" AIBuildHougongSpaceBuiltProbWeight="20" AIBuildHougongMaxSizeAdd="0" AIBuildHougongSkipSizeChance="80" AINafeiUncreultyProbAdd="1" AINafeiAbilityThresholdRate="30000" AINafeiStealSpouseThresholdRateAdd="0.5" AINafeiStealSpouseThresholdRateMultiply="999" AINafeiMaxAgeThresholdAdd="30" AINafeiMaxAgeThresholdMultiply="1" AINafeiSkipChanceAdd="25" AINafeiSkipChanceMultiply="15" AIRecruitPopulationCapMultiply="50" AIRecruitPopulationCapBackendMultiply="0.7" AIRecruitPopulationCapHostilelineMultiply="1.2" AIRecruitPopulationCapStrategyTendencyMulitply="0.2" AIRecruitPopulationCapStrategyTendencyAdd="0.2" AINewMilitaryPopulationThresholdDivide="30000" AINewMilitaryPersonThresholdDivide="5" AIExecuteMaxUncreulty="4" AIExecutePersonIdealToleranceMultiply="15" FireStayProb="20" FireSpreadProbMultiply="1" MinPregnantProb="0" InternalExperienceRate="1" AbilityExperienceRate="1" ArmyExperienceRate="0.5" AIAttackChanceIfUnfull="7" AIObeyStrategyTendencyChance="90" AIOffendMaxDiplomaticRelationMultiply="20" AIOffendDefendTroopAdd="1.2" AIOffendDefendTroopMultiply="0.1" AIOffendIgnoreReserveProbAmbitionMultiply="5" AIOffendIgnoreReserveProbAmbitionAdd="-2" AIOffendIgnoreReserveProbBCDiffMultiply="2" AIOffendIgnoreReserveProbBCDiffAdd="10" AIOffendIgnoreReserveChanceTroopRatioAdd="-0.8" AIOffendIgnoreReserveChanceTroopRatioMultiply="100" PrincessMaintainenceCost="50" AIUniqueTroopFightingForceThreshold="60000" MilitaryPopulationCap="1" MilitaryPopulationReloadQuantity="2" CloseThreshold="500" HateThreshold="-500" VeryCloseThreshold="4000" MaxAITroopCountCandidates="1000" PopulationDevelopingRate="1" AIAntiStratagem="0" AIAntiSurround="0" AIAntiSurroundIncreaseRate="0.1" AIAntiStratagemIncreaseRate="0.1" CloseAbilityRate="1.1" VeryCloseAbilityRate="1.1" AIEncirclePlayerRate="10" InternalSurplusFactor="10000000" AIExtraPerson="1" AIExtraPersonIncreaseRate="0" ExpandConditions="2260 2100 2110 2120 2130 2140 2150 " SearchPersonArchitectureCountPower="0.3" AIEncircleRank="15" AIEncircleVar="15" SelectPrinceCost="20000" TransferCostPerMilitary="2000" TransferFoodPerMilitary="2000" AutoLearnSkillSuccessRate="10" AutoLearnStuntSuccessRate="10" RansomRate="0.2" DayInTurn="3" MaxRelation="10000" HougongRelationHateFactor="1" AIMaxFeizi="300" MaxReputationForRecruit="4000000" TroopMoraleChange="0.5" RecruitPopualationDecreaseRate="0.25" MakeMarriageCost="8000" NafeiCost="8000" MakeMarrigeIdealLimit="75" PersonCap="10000" PersonCapFalldown="10000" AlienTroopGain="50" TrainAbilityCost="200" TrainAbilityTiredness="3" TrainAbilityAmount="50" OfficerBaseSalary="10" SalaryLoyaltyLoss="0.2" AdminDistanceFreeRadius="40" AdminDistanceMaxRate="0.3" ResourceTradeBaseFund="600" />
+\ No newline at end of file
++<?xml version="1.0" encoding="utf-8"?><GameParameters FindTreasureChance="10" LearnSkillDays="30" LearnStuntDays="60" LearnTitleDays="90" SearchDays="10" LearnSkillSuccessRate="100" LearnStuntSuccessRate="100" LearnTitleSuccessRate="100" FollowedLeaderOffenceRateIncrement="0.2" FollowedLeaderDefenceRateIncrement="0.2" InternalRate="1" TrainingRate="2" RecruitmentRate="2" FundRate="1" FoodRate="1.5" TroopDamageRate="1" ArchitectureDamageRate="1" DefaultPopulationDevelopingRate="5E-05" BuyFoodAgriculture="150" SellFoodCommerce="150" FundToFoodMultiple="50" FoodToFundDivisor="200" InternalFundCost="5" RecruitmentFundCost="20" RecruitmentDomination="50" RecruitmentMorale="100" ChangeCapitalCost="20000" ConvincePersonCost="200" RewardPersonCost="100" DestroyArchitectureCost="1000" InstigateArchitectureCost="1000" GossipArchitectureCost="1000" JailBreakArchitectureCost="1000" SurroundArchitectureDominationUnit="1" FireDamageScale="1" AIFundRate="1.75" AIFoodRate="1.6" AITroopOffenceRate="1.35" AITroopDefenceRate="1.35" AIArchitectureDamageRate="1.6" AITrainingSpeedRate="3" AIRecruitmentSpeedRate="3" AIFundYearIncreaseRate="0.03" AIFoodYearIncreaseRate="0.025" AITroopOffenceYearIncreaseRate="0" AITroopDefenceYearIncreaseRate="0.05" AIArchitectureDamageYearIncreaseRate="0.02" AITrainingSpeedYearIncreaseRate="0.1" AIRecruitmentSpeedYearIncreaseRate="0.1" AIArmyExperienceYearIncreaseRate="0.1" AIOfficerExperienceYearIncreaseRate="0" AIOfficerExperienceRate="1" AIArmyExperienceRate="3" AIBackendArmyReserveCalmBraveDifferenceMultiply="5" AIBackendArmyReserveAmbitionMultiply="10" AIBackendArmyReserveAdd="50" AIBackendArmyReserveMultiply="1" AITradePeriod="10" AITreasureChance="10" AITreasureCountMax="2" AITreasureCountCappedTitleLevelAdd="0" AITreasureCountCappedTitleLevelMultiply="1" AIGiveTreasureMaxWorth="40" AIFacilityFundMonthWaitParam="1" AIFacilityDestroyValueRate="2" AIBuildHougongUnambitionProbWeight="4" AIBuildHougongSpaceBuiltProbWeight="20" AIBuildHougongMaxSizeAdd="0" AIBuildHougongSkipSizeChance="80" AINafeiUncreultyProbAdd="1" AINafeiAbilityThresholdRate="30000" AINafeiStealSpouseThresholdRateAdd="0.5" AINafeiStealSpouseThresholdRateMultiply="999" AINafeiMaxAgeThresholdAdd="30" AINafeiMaxAgeThresholdMultiply="1" AINafeiSkipChanceAdd="25" AINafeiSkipChanceMultiply="15" AIRecruitPopulationCapMultiply="50" AIRecruitPopulationCapBackendMultiply="0.7" AIRecruitPopulationCapHostilelineMultiply="1.2" AIRecruitPopulationCapStrategyTendencyMulitply="0.2" AIRecruitPopulationCapStrategyTendencyAdd="0.2" AINewMilitaryPopulationThresholdDivide="30000" AINewMilitaryPersonThresholdDivide="5" AIExecuteMaxUncreulty="4" AIExecutePersonIdealToleranceMultiply="15" FireStayProb="20" FireSpreadProbMultiply="1" MinPregnantProb="0" InternalExperienceRate="1" AbilityExperienceRate="1" ArmyExperienceRate="0.5" AIAttackChanceIfUnfull="7" AIObeyStrategyTendencyChance="90" AIOffendMaxDiplomaticRelationMultiply="20" AIOffendDefendTroopAdd="1.2" AIOffendDefendTroopMultiply="0.1" AIOffendIgnoreReserveProbAmbitionMultiply="5" AIOffendIgnoreReserveProbAmbitionAdd="-2" AIOffendIgnoreReserveProbBCDiffMultiply="2" AIOffendIgnoreReserveProbBCDiffAdd="10" AIOffendIgnoreReserveChanceTroopRatioAdd="-0.8" AIOffendIgnoreReserveChanceTroopRatioMultiply="100" PrincessMaintainenceCost="50" AIUniqueTroopFightingForceThreshold="60000" MilitaryPopulationCap="1" MilitaryPopulationReloadQuantity="2" CloseThreshold="500" HateThreshold="-500" VeryCloseThreshold="4000" MaxAITroopCountCandidates="1000" PopulationDevelopingRate="1" AIAntiStratagem="0" AIAntiSurround="0" AIAntiSurroundIncreaseRate="0.1" AIAntiStratagemIncreaseRate="0.1" CloseAbilityRate="1.1" VeryCloseAbilityRate="1.1" AIEncirclePlayerRate="10" InternalSurplusFactor="10000000" AIExtraPerson="1" AIExtraPersonIncreaseRate="0" ExpandConditions="2260 2100 2110 2120 2130 2140 2150 " SearchPersonArchitectureCountPower="0.3" AIEncircleRank="15" AIEncircleVar="15" SelectPrinceCost="20000" TransferCostPerMilitary="2000" TransferFoodPerMilitary="2000" AutoLearnSkillSuccessRate="10" AutoLearnStuntSuccessRate="10" RansomRate="0.2" DayInTurn="3" MaxRelation="10000" HougongRelationHateFactor="1" AIMaxFeizi="300" MaxReputationForRecruit="4000000" TroopMoraleChange="0.5" RecruitPopualationDecreaseRate="0.25" MakeMarriageCost="8000" NafeiCost="8000" MakeMarrigeIdealLimit="75" PersonCap="10000" PersonCapFalldown="10000" AlienTroopGain="50" TrainAbilityCost="200" TrainAbilityTiredness="3" TrainAbilityAmount="50" OfficerBaseSalary="10" SalaryLoyaltyLoss="0.2" AdminDistanceFreeRadius="40" AdminDistanceMaxRate="0.3" ResourceTradeBaseFund="600" CombatRefactorEnabled="true" CombatReferenceDefence="1200" CombatDamageBase="580" CombatDamageExponent="0.62" CombatDeathMidDefence="1500" CombatDeathCurveGamma="1.8" CombatDeathRateMin="0.2" CombatDeathRateMax="0.9" CombatStructureCasualtyRate="0.35" CombatMaxMethodStates="3" CombatMaxEffectsPerMethod="6" CombatExtraInjuredMaxRate="0.5" CombatExtraDamageMaxRate="0.3" />
+\ No newline at end of file
+diff --git a/ZHSan/ZHSan.Core/GameGlobal/Parameters.cs b/ZHSan/ZHSan.Core/GameGlobal/Parameters.cs
+index 0948746a..33e504ad 100644
+--- a/ZHSan/ZHSan.Core/GameGlobal/Parameters.cs
++++ b/ZHSan/ZHSan.Core/GameGlobal/Parameters.cs
+@@ -1,10 +1,13 @@
+ ﻿using System;
++using System.Globalization;
+ using System.Xml;
+ using System.Collections.Generic;
+ using System.Runtime.Serialization;
++using GameObjects.TroopDetail;
+ using Platforms;
+ using GameManager;
+ using GameDatas;
++using Serilog;
+ 
+ namespace GameGlobal
+ {
+@@ -348,6 +351,88 @@ namespace GameGlobal
+         [DataMember]
+         public int ResourceTradeBaseFund = 600;
+ 
++        #region 1.27 战斗结算参数（M0 新增，六处同步）
++
++        /// <summary>
++        /// 战斗重构总开关（false 时走 1.26 旧公式，用于 A/B 与线上回滚）
++        /// </summary>
++        [DataMember]
++        public bool CombatRefactorEnabled = true;
++
++        /// <summary>
++        /// 伤亡公式的参考防御（替换旧公式中的守方防御）
++        /// </summary>
++        [DataMember]
++        public int CombatReferenceDefence = 1200;
++
++        /// <summary>
++        /// 伤亡基准值（旧公式 1.16 × 500）
++        /// </summary>
++        [DataMember]
++        public float CombatDamageBase = 580f;
++
++        /// <summary>
++        /// 攻击压缩指数（1.0 = 严格线性）
++        /// </summary>
++        [DataMember]
++        public float CombatDamageExponent = 0.62f;
++
++        /// <summary>
++        /// 致死率 50% 对应的防御值
++        /// </summary>
++        [DataMember]
++        public int CombatDeathMidDefence = 1500;
++
++        /// <summary>
++        /// 致死率曲线陡度
++        /// </summary>
++        [DataMember]
++        public float CombatDeathCurveGamma = 1.8f;
++
++        /// <summary>
++        /// 致死率下限
++        /// </summary>
++        [DataMember]
++        public float CombatDeathRateMin = 0.20f;
++
++        /// <summary>
++        /// 致死率上限
++        /// </summary>
++        [DataMember]
++        public float CombatDeathRateMax = 0.90f;
++
++        /// <summary>
++        /// 器械/工事承伤系数
++        /// </summary>
++        [DataMember]
++        public float CombatStructureCasualtyRate = 0.35f;
++
++        /// <summary>
++        /// 每部队同时存在的战法状态上限（M2 使用）
++        /// </summary>
++        [DataMember]
++        public int CombatMaxMethodStates = 3;
++
++        /// <summary>
++        /// 单战法效果条数上限（M2 使用，硬上限 8）
++        /// </summary>
++        [DataMember]
++        public int CombatMaxEffectsPerMethod = 6;
++
++        /// <summary>
++        /// 口径 A（转化型）每次可从阵亡中划转的比例（M2 使用）
++        /// </summary>
++        [DataMember]
++        public float CombatExtraInjuredMaxRate = 0.50f;
++
++        /// <summary>
++        /// 口径 B（追加型）每次追加伤亡占 C_base 的比例（M2 使用）
++        /// </summary>
++        [DataMember]
++        public float CombatExtraDamageMaxRate = 0.30f;
++
++        #endregion
++
+         public Parameters () {}
+ 
+         public Parameters(ParametersConfig config)
+@@ -519,6 +604,19 @@ namespace GameGlobal
+             AdminDistanceFreeRadius = config.AdminDistanceFreeRadius;
+             AdminDistanceMaxRate = config.AdminDistanceMaxRate;
+             ResourceTradeBaseFund = config.ResourceTradeBaseFund;
++            CombatRefactorEnabled = config.CombatRefactorEnabled;
++            CombatReferenceDefence = config.CombatReferenceDefence;
++            CombatDamageBase = config.CombatDamageBase;
++            CombatDamageExponent = config.CombatDamageExponent;
++            CombatDeathMidDefence = config.CombatDeathMidDefence;
++            CombatDeathCurveGamma = config.CombatDeathCurveGamma;
++            CombatDeathRateMin = config.CombatDeathRateMin;
++            CombatDeathRateMax = config.CombatDeathRateMax;
++            CombatStructureCasualtyRate = config.CombatStructureCasualtyRate;
++            CombatMaxMethodStates = config.CombatMaxMethodStates;
++            CombatMaxEffectsPerMethod = config.CombatMaxEffectsPerMethod;
++            CombatExtraInjuredMaxRate = config.CombatExtraInjuredMaxRate;
++            CombatExtraDamageMaxRate = config.CombatExtraDamageMaxRate;
+         }
+ 
+         public ParametersConfig ToConfig()
+@@ -692,6 +790,19 @@ namespace GameGlobal
+                 AdminDistanceFreeRadius = AdminDistanceFreeRadius,
+                 AdminDistanceMaxRate = AdminDistanceMaxRate,
+                 ResourceTradeBaseFund = ResourceTradeBaseFund,
++                CombatRefactorEnabled = CombatRefactorEnabled,
++                CombatReferenceDefence = CombatReferenceDefence,
++                CombatDamageBase = CombatDamageBase,
++                CombatDamageExponent = CombatDamageExponent,
++                CombatDeathMidDefence = CombatDeathMidDefence,
++                CombatDeathCurveGamma = CombatDeathCurveGamma,
++                CombatDeathRateMin = CombatDeathRateMin,
++                CombatDeathRateMax = CombatDeathRateMax,
++                CombatStructureCasualtyRate = CombatStructureCasualtyRate,
++                CombatMaxMethodStates = CombatMaxMethodStates,
++                CombatMaxEffectsPerMethod = CombatMaxEffectsPerMethod,
++                CombatExtraInjuredMaxRate = CombatExtraInjuredMaxRate,
++                CombatExtraDamageMaxRate = CombatExtraDamageMaxRate,
+             };
+         }
+ 
+@@ -701,6 +812,177 @@ namespace GameGlobal
+             return this.MemberwiseClone() as Parameters;
+         }
+ 
++        /// <summary>
++        /// 生成 1.27 战斗结算内核使用的参数快照
++        /// </summary>
++        public CombatFormulaSettings GetCombatFormulaSettings()
++        {
++            return new CombatFormulaSettings(
++                CombatRefactorEnabled,
++                CombatReferenceDefence,
++                CombatDamageBase,
++                CombatDamageExponent,
++                CombatDeathMidDefence,
++                CombatDeathCurveGamma,
++                CombatDeathRateMin,
++                CombatDeathRateMax,
++                CombatStructureCasualtyRate);
++        }
++
++        /// <summary>
++        /// 1.27 战斗参数名称（解析、写回与双份 XML 一致性校验共用）
++        /// </summary>
++        private static readonly string[] CombatParameterNames =
++        {
++            "CombatRefactorEnabled", "CombatReferenceDefence", "CombatDamageBase", "CombatDamageExponent",
++            "CombatDeathMidDefence", "CombatDeathCurveGamma", "CombatDeathRateMin", "CombatDeathRateMax",
++            "CombatStructureCasualtyRate", "CombatMaxMethodStates", "CombatMaxEffectsPerMethod",
++            "CombatExtraInjuredMaxRate", "CombatExtraDamageMaxRate"
++        };
++
++        /// <summary>
++        /// 1.27 战法参数（M0 新增，安全解析后按合法区间钳制）
++        /// </summary>
++        private void InitializeCombatParameters(XmlNode node)
++        {
++            var logger = Log.ForContext<Parameters>();
++
++            CombatRefactorEnabled = ReadBoolAttribute(node, "CombatRefactorEnabled", CombatRefactorEnabled, logger);
++            CombatReferenceDefence = ReadIntAttribute(node, "CombatReferenceDefence", CombatReferenceDefence, 1, 100000, logger);
++            CombatDamageBase = ReadFloatAttribute(node, "CombatDamageBase", CombatDamageBase, 0f, 100000f, logger);
++            CombatDamageExponent = ReadFloatAttribute(node, "CombatDamageExponent", CombatDamageExponent, 0.05f, 3f, logger);
++            CombatDeathMidDefence = ReadIntAttribute(node, "CombatDeathMidDefence", CombatDeathMidDefence, 1, 1000000, logger);
++            CombatDeathCurveGamma = ReadFloatAttribute(node, "CombatDeathCurveGamma", CombatDeathCurveGamma, 0.1f, 10f, logger);
++            CombatDeathRateMin = ReadFloatAttribute(node, "CombatDeathRateMin", CombatDeathRateMin, 0f, 1f, logger);
++            CombatDeathRateMax = ReadFloatAttribute(node, "CombatDeathRateMax", CombatDeathRateMax, 0f, 1f, logger);
++            CombatStructureCasualtyRate = ReadFloatAttribute(node, "CombatStructureCasualtyRate", CombatStructureCasualtyRate, 0.01f, 5f, logger);
++            CombatMaxMethodStates = ReadIntAttribute(node, "CombatMaxMethodStates", CombatMaxMethodStates, 1, 8, logger);
++            CombatMaxEffectsPerMethod = ReadIntAttribute(node, "CombatMaxEffectsPerMethod", CombatMaxEffectsPerMethod, 1, 8, logger);
++            CombatExtraInjuredMaxRate = ReadFloatAttribute(node, "CombatExtraInjuredMaxRate", CombatExtraInjuredMaxRate, 0f, 1f, logger);
++            CombatExtraDamageMaxRate = ReadFloatAttribute(node, "CombatExtraDamageMaxRate", CombatExtraDamageMaxRate, 0f, 1f, logger);
++
++            if (CombatDeathRateMin > CombatDeathRateMax)
++            {
++                logger.Warning("战斗参数 CombatDeathRateMin({Min}) 大于 CombatDeathRateMax({Max})，已交换",
++                    CombatDeathRateMin, CombatDeathRateMax);
++                (CombatDeathRateMin, CombatDeathRateMax) = (CombatDeathRateMax, CombatDeathRateMin);
++            }
++
++            ValidateCombatParameterCopies(logger);
++        }
++
++        private static bool ReadBoolAttribute(XmlNode node, string name, bool defaultValue, ILogger logger)
++        {
++            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
++            {
++                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
++                return defaultValue;
++            }
++            if (bool.TryParse(attribute.Value, out bool value)) return value;
++            logger.Warning("游戏参数 {Name}={Raw} 无法解析为布尔值，使用默认值 {Default}", name, attribute.Value, defaultValue);
++            return defaultValue;
++        }
++
++        private static int ReadIntAttribute(XmlNode node, string name, int defaultValue, int min, int max, ILogger logger)
++        {
++            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
++            {
++                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
++                return defaultValue;
++            }
++            if (!int.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out int value))
++            {
++                logger.Warning("游戏参数 {Name}={Raw} 无法解析为整数，使用默认值 {Default}", name, attribute.Value, defaultValue);
++                return defaultValue;
++            }
++            int clamped = Math.Clamp(value, min, max);
++            if (clamped != value) logger.Warning("游戏参数 {Name}={Raw} 超出 [{Min},{Max}]，按 {Clamped} 处理", name, value, min, max, clamped);
++            return clamped;
++        }
++
++        private static float ReadFloatAttribute(XmlNode node, string name, float defaultValue, float min, float max, ILogger logger)
++        {
++            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
++            {
++                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
++                return defaultValue;
++            }
++            if (!float.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out float value))
++            {
++                logger.Warning("游戏参数 {Name}={Raw} 无法解析为数值，使用默认值 {Default}", name, attribute.Value, defaultValue);
++                return defaultValue;
++            }
++            float clamped = Math.Clamp(value, min, max);
++            if (Math.Abs(clamped - value) > 0.0001f) logger.Warning("游戏参数 {Name}={Raw} 超出 [{Min},{Max}]，按 {Clamped} 处理", name, value, min, max, clamped);
++            return clamped;
++        }
++
++        /// <summary>
++        /// 双份 GameParameters.xml 一致性校验（开发文档 §6.3 E3）
++        /// 运行时只加载一份，另一份是仓库内的源文件；找不到时静默跳过，仅做开发期提醒。
++        /// </summary>
++        private void ValidateCombatParameterCopies(ILogger logger)
++        {
++            try
++            {
++                const string repoCopy = "ZHSan/ZHSan.Core/Content/Data/GameParameters.xml";
++                string[] candidates = { repoCopy, "../" + repoCopy, "../../" + repoCopy, "../../../" + repoCopy };
++                foreach (string candidate in candidates)
++                {
++                    if (!Platform.Current.FileExists(candidate)) continue;
++
++                    XmlDocument document = new XmlDocument();
++                    document.LoadXml(Platform.Current.LoadText(candidate));
++                    XmlNode node = document.FirstChild?.NextSibling;
++                    if (node == null) return;
++
++                    foreach (string name in CombatParameterNames)
++                    {
++                        if (node.Attributes?.GetNamedItem(name) is not XmlNode attribute)
++                        {
++                            logger.Warning("另一份 GameParameters.xml（{Path}）缺少战斗参数 {Name}", candidate, name);
++                            continue;
++                        }
++                        string current = ReadCombatParameterRawValue(name);
++                        if (!string.Equals(attribute.Value.Trim(), current, StringComparison.OrdinalIgnoreCase))
++                        {
++                            logger.Warning("两份 GameParameters.xml 的战斗参数 {Name} 不一致：当前={Current}，{Path}={Other}",
++                                name, current, candidate, attribute.Value);
++                        }
++                    }
++                    return;
++                }
++            }
++            catch (Exception ex)
++            {
++                logger.Warning(ex, "双份 GameParameters.xml 战斗参数一致性校验失败（不影响启动）");
++            }
++        }
++
++        /// <summary>
++        /// 读取当前战斗参数的原始字符串（用于双份 XML 比对）
++        /// </summary>
++        private string ReadCombatParameterRawValue(string name)
++        {
++            return name switch
++            {
++                "CombatRefactorEnabled" => CombatRefactorEnabled.ToString(),
++                "CombatReferenceDefence" => CombatReferenceDefence.ToString(),
++                "CombatDamageBase" => CombatDamageBase.ToString(CultureInfo.InvariantCulture),
++                "CombatDamageExponent" => CombatDamageExponent.ToString(CultureInfo.InvariantCulture),
++                "CombatDeathMidDefence" => CombatDeathMidDefence.ToString(),
++                "CombatDeathCurveGamma" => CombatDeathCurveGamma.ToString(CultureInfo.InvariantCulture),
++                "CombatDeathRateMin" => CombatDeathRateMin.ToString(CultureInfo.InvariantCulture),
++                "CombatDeathRateMax" => CombatDeathRateMax.ToString(CultureInfo.InvariantCulture),
++                "CombatStructureCasualtyRate" => CombatStructureCasualtyRate.ToString(CultureInfo.InvariantCulture),
++                "CombatMaxMethodStates" => CombatMaxMethodStates.ToString(),
++                "CombatMaxEffectsPerMethod" => CombatMaxEffectsPerMethod.ToString(),
++                "CombatExtraInjuredMaxRate" => CombatExtraInjuredMaxRate.ToString(CultureInfo.InvariantCulture),
++                "CombatExtraDamageMaxRate" => CombatExtraDamageMaxRate.ToString(CultureInfo.InvariantCulture),
++                _ => string.Empty
++            };
++        }
++
+         /// <summary>
+         /// 初始化游戏参数
+         /// </summary>
+@@ -902,6 +1184,9 @@ namespace GameGlobal
+                 {
+                     ResourceTradeBaseFund = int.Parse(tradeBaseFundAttr.Value);
+                 }
++
++                // 1.27 战斗参数：安全解析（缺属性只告警并用默认值），随后做数值钳制与双份 XML 一致性校验
++                InitializeCombatParameters(nextSibling);
+             }
+ 
+             else
+@@ -1159,6 +1444,20 @@ namespace GameGlobal
+             element.SetAttribute("AdminDistanceFreeRadius", AdminDistanceFreeRadius.ToString());
+             element.SetAttribute("AdminDistanceMaxRate", AdminDistanceMaxRate.ToString());
+             element.SetAttribute("ResourceTradeBaseFund", ResourceTradeBaseFund.ToString());
++            // 1.27 战斗参数
++            element.SetAttribute("CombatRefactorEnabled", CombatRefactorEnabled.ToString());
++            element.SetAttribute("CombatReferenceDefence", CombatReferenceDefence.ToString());
++            element.SetAttribute("CombatDamageBase", CombatDamageBase.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatDamageExponent", CombatDamageExponent.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatDeathMidDefence", CombatDeathMidDefence.ToString());
++            element.SetAttribute("CombatDeathCurveGamma", CombatDeathCurveGamma.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatDeathRateMin", CombatDeathRateMin.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatDeathRateMax", CombatDeathRateMax.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatStructureCasualtyRate", CombatStructureCasualtyRate.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatMaxMethodStates", CombatMaxMethodStates.ToString());
++            element.SetAttribute("CombatMaxEffectsPerMethod", CombatMaxEffectsPerMethod.ToString());
++            element.SetAttribute("CombatExtraInjuredMaxRate", CombatExtraInjuredMaxRate.ToString(CultureInfo.InvariantCulture));
++            element.SetAttribute("CombatExtraDamageMaxRate", CombatExtraDamageMaxRate.ToString(CultureInfo.InvariantCulture));
+ 
+             document.AppendChild(element);
+ 
+diff --git a/ZHSan/ZHSan.Core/GameObjects/CommonData.cs b/ZHSan/ZHSan.Core/GameObjects/CommonData.cs
+index 33b41c72..0478525e 100644
+--- a/ZHSan/ZHSan.Core/GameObjects/CommonData.cs
++++ b/ZHSan/ZHSan.Core/GameObjects/CommonData.cs
+@@ -1,5 +1,6 @@
+ ﻿using GameDatas;
+ using GameEnums;
++using GameManager;
+ using GameObjects.Animations;
+ using GameObjects.ArchitectureDetail;
+ using GameObjects.Conditions;
+@@ -357,6 +358,8 @@ namespace GameObjects
+ 
+                 Current.AllTerrainDetails = terrainDetails.Select(x => new TerrainDetail(x)).ToDictionary(x => x.ID);
+                 Current.AllCombatMethods = combatMethods.Select(x => new CombatMethod(x)).ToDictionary(x => x.ID);
++                // 1.27 M0：加载期校验战法三阶段/效果配置，非法效果只告警不生效（不影响战斗流程）
++                CombatMethodEffectValidator.Validate(Current.AllCombatMethods.Values, Session.Parameters.CombatMaxEffectsPerMethod, logger);
+                 Current.AllStunts = stunts.Select(x => new Stunt(x)).ToDictionary(x => x.ID);
+                 Current.AllTechniques = techniques.Select(x => new Technique(x)).ToDictionary(x => x.ID);
+                 Current.AllSkills = skills.Select(x => new Skill(x)).ToDictionary(x => x.ID);
+diff --git a/ZHSan/ZHSan.Core/GameObjects/Troop.cs b/ZHSan/ZHSan.Core/GameObjects/Troop.cs
+index 86d35bf0..94405a2e 100644
+--- a/ZHSan/ZHSan.Core/GameObjects/Troop.cs
++++ b/ZHSan/ZHSan.Core/GameObjects/Troop.cs
+@@ -23,6 +23,7 @@ using GameEnums;
+ using Extensions;
+ using GameDatas;
+ using GameEvents;
++using Serilog;
+ 
+ namespace GameObjects
+ {
+@@ -31,6 +32,11 @@ namespace GameObjects
+     {
+         private EventManager eventManager = EventManager.Instance;
+ 
++        /// <summary>
++        /// 1.27 战力权重护栏：偏离旧式超过 10% 时只告警一次（不改变数值）
++        /// </summary>
++        private static bool fightingForceDeviationWarned;
++
+         public void Init()
+         {
+             eventManager = EventManager.Instance;
+@@ -5533,7 +5539,16 @@ namespace GameObjects
+                 return 0x7fffffff;
+             }
+             int num2 = this.CriticalStrikeChance - troop.AntiCriticalStrikeChance;
+-            if (num2 > 0)
++            if (Session.Parameters.CombatRefactorEnabled)
++            {
++                // 1.27：与实战伤亡口径同步（含器械承伤与防御侧克制），用 C×L 的期望击杀量评估威胁/收益
++                num = EstimateAttackCreditAgainst(troop, troop.Defence);
++                if (num2 > 0)
++                {
++                    num = (num * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / 100;
++                }
++            }
++            else if (num2 > 0)
+             {
+                 num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / troop.Defence;
+             }
+@@ -5821,7 +5836,19 @@ namespace GameObjects
+             {
+                 return 0x7fffffff;
+             }
+-            num = ((troop.Offence * 100) / this.Defence) / 5;
++            if (Session.Parameters.CombatRefactorEnabled)
++            {
++                // 1.27：第 4 处伤亡口径——估算“我打它时它反击造成的伤亡”，与实战同源
++                // （器械承伤按我方兵种、防御侧克制按我方对敌方兵种的克制）
++                CombatFormulaSettings settings = Session.Parameters.GetCombatFormulaSettings();
++                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, in settings);
++                float lethalityMultiplier = CombatFormula.GetDefenceSubdueLethalityMultiplier(this.GetDefenceSubdueRate(troop.Army.Kind));
++                num = CombatFormula.EstimateAttackCredit(troop.Offence, this.Defence, in settings, structureRate, lethalityMultiplier) / 5;
++            }
++            else
++            {
++                num = ((troop.Offence * 100) / this.Defence) / 5;
++            }
+             if (position != this.Position)
+             {
+                 return (int)(((double)num) / Math.Pow((double)this.GetTerranRateByPosition(position), 2.0));
+@@ -6919,6 +6946,18 @@ namespace GameObjects
+             return 0xdac;
+         }
+ 
++        /// <summary>
++        /// 1.27：AI 评分用的单次攻击估值（期望击杀 C×L×1/8），
++        /// 与实战同源地带上器械承伤（M_结构）与防御侧兵种克制的致死率修正。
++        /// </summary>
++        private int EstimateAttackCreditAgainst(Troop target, int effectiveDefence)
++        {
++            CombatFormulaSettings settings = Session.Parameters.GetCombatFormulaSettings();
++            float structureRate = CombatFormula.GetStructureCasualtyRate(target.Army.Kind.Type == MilitaryType.SiegeEquipment, in settings);
++            float lethalityMultiplier = CombatFormula.GetDefenceSubdueLethalityMultiplier(target.GetDefenceSubdueRate(this.Army.Kind));
++            return CombatFormula.EstimateAttackCredit(this.Offence, effectiveDefence, in settings, structureRate, lethalityMultiplier);
++        }
++
+         private int GetPureAttackCredit(Troop troop)
+         {
+             int num = 0;
+@@ -6949,7 +6988,20 @@ namespace GameObjects
+             }
+             if (num2 > 0)
+             {
+-                num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / defence;
++                if (Session.Parameters.CombatRefactorEnabled)
++                {
++                    // 1.27：与新伤亡口径同步（含器械承伤与防御侧克制），用 C×L 的期望击杀量估算目标价值
++                    num = EstimateAttackCreditAgainst(troop, defence);
++                    num = (num * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / 100;
++                }
++                else
++                {
++                    num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / defence;
++                }
++            }
++            else if (Session.Parameters.CombatRefactorEnabled)
++            {
++                num = EstimateAttackCreditAgainst(troop, defence);
+             }
+             else
+             {
+@@ -9882,42 +9934,20 @@ namespace GameObjects
+         private TroopDamage ReceiveAttackDamage(TroopDamage receivedDamage)
+         {
+             int damage = receivedDamage.Damage;
+-            float defSubdue = 1f;
+-            if (receivedDamage.SourceTroop.Army.Kind.ArrowOffence)
++            // 兵种克制减伤封底 0.40（最多减伤 60%），防止顶级特种免疫常规伤害；阶梯攻防差直接由 CommonData 的 MilitaryKinds.json 维护
++            float finalDefMult = GetDefenceSubdueRate(receivedDamage.SourceTroop.Army.Kind);
++            bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
++            CombatFormulaSettings combatSettings = combatRefactor ? Session.Parameters.GetCombatFormulaSettings() : default;
++            if (combatRefactor)
+             {
+-                defSubdue = this.DefenceRateOnSubdueNubing;
++                // 1.27：克制不再削减伤亡，改由致死率承担；器械/工事走结构承伤系数（开发文档 §3.3 / §3.7）
++                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, in combatSettings);
++                damage = (int)Math.Round(damage * (double)structureRate, MidpointRounding.AwayFromZero);
+             }
+             else
+             {
+-                switch (receivedDamage.SourceTroop.Army.Kind.Type)
+-                {
+-                    case MilitaryType.Infantry:
+-                        defSubdue = this.DefenceRateOnSubdueBubing;
+-                        break;
+-
+-                    case MilitaryType.Crossbow:
+-                        defSubdue = this.DefenceRateOnSubdueNubing;
+-                        break;
+-
+-                    case MilitaryType.Cavalry:
+-                        defSubdue = this.DefenceRateOnSubdueQibing;
+-                        break;
+-
+-                    case MilitaryType.Navy:
+-                        defSubdue = this.DefenceRateOnSubdueShuijun;
+-                        break;
+-
+-                    case MilitaryType.SiegeEquipment:
+-                        defSubdue = this.DefenceRateOnSubdueQixie;
+-                        break;
+-
+-                    case MilitaryType.Other:
+-                        break;
+-                }
++                damage = (int)(damage * finalDefMult);
+             }
+-            // 兵种克制减伤封底 0.40（最多减伤 60%），防止顶级特种免疫常规伤害；阶梯攻防差直接由 CommonData 的 MilitaryKinds.json 维护
+-            float finalDefMult = Math.Max(0.40f, defSubdue);
+-            damage = (int)(damage * finalDefMult);
+ 
+             // 单次打击伤亡软上限：避免特技+战法+暴击瞬间蒸发整支满编部队（主目标 36% 满编起收敛，范围溅射 22% 满编起收敛）
+             int maxScale = this.Army?.Kind?.MaxScale ?? 0;
+@@ -9940,23 +9970,110 @@ namespace GameObjects
+             {
+                 receivedDamage.Damage = 1;
+             }
+-            receivedDamage.Injury = ((damage + receivedDamage.FireDamage) * this.InjuryChance) / 100;
+-            if (receivedDamage.Critical && (receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike < this.InjuryChance))
++            if (combatRefactor)
+             {
+-                receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike);
++                // 1.27：死亡/伤兵拆分 —— 先按防御算致死率，再只对死亡取整一次，伤兵用减法（开发文档 §3.2 ③）
++                int effectiveDefence = receivedDamage.DefenceAfterPierce > 0 ? receivedDamage.DefenceAfterPierce : this.Defence;
++                float lethalRate = CombatFormula.CalculateLethalRate(
++                    effectiveDefence, in combatSettings, CombatFormula.GetDefenceSubdueLethalityMultiplier(finalDefMult));
++                receivedDamage.LethalRate = lethalRate;
++                CombatFormula.SplitCasualty(receivedDamage.Damage + receivedDamage.FireDamage, lethalRate, out _, out int injured);
++                float injuryScale = GetInjuryScaleOfAttacker(receivedDamage);
++                if (injuryScale < 1f)
++                {
++                    injured = (int)(injured * injuryScale);
++                }
++                receivedDamage.Injury = injured;
+             }
+-            else if (receivedDamage.SourceTroop.attackInjuryRate < this.InjuryChance)
++            else
+             {
+-                receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.attackInjuryRate);
++                // 1.26 旧口径：伤兵比例来自兵种 InjuryChance（已退役，仅供回滚分支使用）
++                receivedDamage.Injury = ((damage + receivedDamage.FireDamage) * this.InjuryChance) / 100;
++                if (receivedDamage.Critical && (receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike < this.InjuryChance))
++                {
++                    receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike);
++                }
++                else if (receivedDamage.SourceTroop.attackInjuryRate < this.InjuryChance)
++                {
++                    receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.attackInjuryRate);
++                }
+             }
+             if (receivedDamage.Injury > receivedDamage.DestinationTroop.Quantity)
+             {
+                 receivedDamage.Injury = receivedDamage.DestinationTroop.Quantity;
+             }
++            if (receivedDamage.Injury < 0)
++            {
++                receivedDamage.Injury = 0;
++            }
+             ExtensionInterface.call("TroopReceiveAttackDamage", new Object[] { Session.Current.Scenario, this, receivedDamage });
+             return receivedDamage;
+         }
+ 
++        /// <summary>
++        /// 本部队对指定攻击兵种的防御侧克制系数（已按 0.40 封底）。
++        /// 1.27 起不再乘伤亡，而是作为致死率修正 1/系数（开发文档 §3.3）。
++        /// 实战（ReceiveAttackDamage）与 AI 评分（目标/攻守/反击）共用，避免口径分叉。
++        /// </summary>
++        public float GetDefenceSubdueRate(MilitaryKind sourceKind)
++        {
++            if (sourceKind == null) return 1f;
++
++            float defSubdue;
++            if (sourceKind.ArrowOffence)
++            {
++                defSubdue = this.DefenceRateOnSubdueNubing;
++            }
++            else
++            {
++                switch (sourceKind.Type)
++                {
++                    case MilitaryType.Infantry:
++                        defSubdue = this.DefenceRateOnSubdueBubing;
++                        break;
++
++                    case MilitaryType.Crossbow:
++                        defSubdue = this.DefenceRateOnSubdueNubing;
++                        break;
++
++                    case MilitaryType.Cavalry:
++                        defSubdue = this.DefenceRateOnSubdueQibing;
++                        break;
++
++                    case MilitaryType.Navy:
++                        defSubdue = this.DefenceRateOnSubdueShuijun;
++                        break;
++
++                    case MilitaryType.SiegeEquipment:
++                        defSubdue = this.DefenceRateOnSubdueQixie;
++                        break;
++
++                    default:
++                        defSubdue = 1f;
++                        break;
++                }
++            }
++            return Math.Max(0.40f, defSubdue);
++        }
++
++        /// <summary>
++        /// 攻方“敌军伤兵率”修正（影响类型 351/6505）：新口径下折算为伤兵段的缩放，
++        /// 相当于把部分伤员改判为阵亡（总伤亡不变）
++        /// </summary>
++        private static float GetInjuryScaleOfAttacker(TroopDamage damage)
++        {
++            float scale = 1f;
++            if (damage.Critical && damage.SourceTroop.RateOfInjuryOnCriticalStrike < 1f)
++            {
++                scale = damage.SourceTroop.RateOfInjuryOnCriticalStrike;
++            }
++            else if (damage.SourceTroop.attackInjuryRate < 1f)
++            {
++                scale = damage.SourceTroop.attackInjuryRate;
++            }
++            return scale;
++        }
++
+         public void ReceiveFireDamage(float scale)
+         {
+             int decrement = (int)(this.Army.Kind.MinScale * scale);
+@@ -11512,7 +11629,19 @@ namespace GameObjects
+ 
+             if ((architecture.BelongedFaction != null) && !this.AirOffence)
+             {
+-                float counterDamage = (((architecture.Endurance + architecture.Morale) * this.Army.Kind.ArchitectureCounterDamageRate) * 15f) / ((float)this.Defence);
++                bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
++                CombatFormulaSettings combatSettings = combatRefactor ? Session.Parameters.GetCombatFormulaSettings() : default;
++                float counterDamage;
++                if (combatRefactor)
++                {
++                    // 1.27（§3.4）：去掉攻方防御的减伤作用，改用常量参考防御
++                    counterDamage = CombatFormula.CalculateArchitectureCounterCasualty(
++                        architecture.Endurance, architecture.Morale, this.Army.Kind.ArchitectureCounterDamageRate, in combatSettings);
++                }
++                else
++                {
++                    counterDamage = (((architecture.Endurance + architecture.Morale) * this.Army.Kind.ArchitectureCounterDamageRate) * 15f) / ((float)this.Defence);
++                }
+                 if (this.Army.KindID == 30 && this.HasNearbyFriendlyWellTower())
+                 {
+                     counterDamage *= (1f - EngineerBlueprint.WellTowerCoverCounterReduction);
+@@ -11522,7 +11651,17 @@ namespace GameObjects
+                 {
+                     damage.CounterDamage = this.Quantity;
+                 }
+-                damage.CounterInjury = (damage.CounterDamage * this.InjuryChance) / 100;
++                if (combatRefactor)
++                {
++                    // 反击伤亡同样按攻方防御计算致死率拆分（开发文档 §3.4）
++                    float lethalRate = CombatFormula.CalculateLethalRate(this.Defence, in combatSettings);
++                    CombatFormula.SplitCasualty(damage.CounterDamage, lethalRate, out _, out int counterInjured);
++                    damage.CounterInjury = counterInjured;
++                }
++                else
++                {
++                    damage.CounterInjury = (damage.CounterDamage * this.InjuryChance) / 100;
++                }
+             }
+             int num2 = (2 + (damage.Critical ? 1 : 0)) + (this.CombatMethodApplied ? 1 : 0);
+             this.IncreaseAttackExperience(num2 * 2);
+@@ -11558,10 +11697,16 @@ namespace GameObjects
+                     this.PreAction = TroopPreAction.Ambush;
+                 }
+             }
++            bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
+             if (troop.Defence <= 0)
+             {
+-                damage.Damage = troop.Quantity;
+-                return damage;
++                if (!combatRefactor)
++                {
++                    damage.Damage = troop.Quantity;
++                    return damage;
++                }
++                // 1.27（B1）：D≤0 不再直接全灭，改为 D_eff=1 结算致死率（L→上限），伤亡仍按新公式计算
++                damage.DefenceAfterPierce = CombatFormula.MinEffectiveDefence;
+             }
+             int defence = troop.Defence;
+             if ((this.BaseDefenceConsidered > 0) && (this.DefenceConsidered > 0))
+@@ -11626,7 +11771,21 @@ namespace GameObjects
+                 }
+             }
+             //int num4 = (int) (((damage.SourceOffence * 500) * Session.Parameters.TroopDamageRate) / ((float) defence));
+-            int num4 = (int)(Math.Pow(damage.SourceOffence / (float)defence, 0.62) * 1.16 * 500 * Session.Parameters.TroopDamageRate);
++            int num4;
++            if (combatRefactor)
++            {
++                // 1.27 新口径：C 只取决于攻击力与常量参考防御，守方防御不再参与（开发文档 §3.2）
++                // 破防/无视防御压低的 D_eff 交给 ReceiveAttackDamage 折算致死率
++                num4 = CombatFormula.CalculateCasualty(damage.SourceOffence, Session.Parameters.GetCombatFormulaSettings(), Session.Parameters.TroopDamageRate);
++                if (damage.DefenceAfterPierce <= 0)
++                {
++                    damage.DefenceAfterPierce = defence;
++                }
++            }
++            else
++            {
++                num4 = CombatFormula.CalculateLegacyCasualty(damage.SourceOffence, defence, Session.Parameters.TroopDamageRate);
++            }
+             float offSubdue = 1f;
+             switch (troop.Army.Kind.Type)
+             {
+@@ -13660,7 +13819,20 @@ namespace GameObjects
+         {
+             get
+             {
+-                long basePower = (long)this.Offence + this.Defence;
++                // 1.27：防御不再减伤，战力评估提高攻击权重（O×2 + D），其余倍率不变
++                bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
++                long legacyPower = (long)this.Offence + this.Defence;
++                long basePower = combatRefactor
++                    ? (long)this.Offence * 2 + this.Defence
++                    : legacyPower;
++                if (combatRefactor && !fightingForceDeviationWarned && legacyPower > 0 && basePower * 10 > legacyPower * 11)
++                {
++                    // 设计取舍：权重维持 O×2+D，不按护栏回调数值，仅在超出 R9 的 ±10% 时告警一次
++                    fightingForceDeviationWarned = true;
++                    Log.ForContext<Troop>().Warning(
++                        "1.27 战力权重 O×2+D 偏离旧式 {Rate:P1}（O={Offence}, D={Defence}），超出 R9 的 ±10% 护栏，建议抽样回归 AI 阈值",
++                        (double)basePower / legacyPower - 1.0, this.Offence, this.Defence);
++                }
+                 long multiplier = 1L
+                     + (this.CurrentArchitecture != null && this.CurrentArchitecture.Endurance > 0 ? 10 : 0)
+                     + this.TroopIntelligence / 2 + this.Quantity / 500 + this.Combativity / 4 + this.Leader.TitleFightingMerit
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDamage.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDamage.cs
+index 72e1ae12..d6a371ad 100644
+--- a/ZHSan/ZHSan.Core/GameObjects/TroopDamage.cs
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDamage.cs
+@@ -28,6 +28,16 @@ namespace GameObjects
+         public Troop DestinationTroop;
+         public int FireDamage;
+         public int Injury;
++
++        /// <summary>
++        /// 破防/无视防御后用于计算致死率的有效防御 D_eff（0 = 使用受击方当前防御）
++        /// </summary>
++        public int DefenceAfterPierce;
++
++        /// <summary>
++        /// 本次结算使用的致死率 L（1.27 新口径，用于战报/沙盒对照，不参与后续计算）
++        /// </summary>
++        public float LethalRate;
+         public bool OnFire;
+         public int SourceMoraleChange;
+         public int SourceOffence;
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatEffectResolver.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatEffectResolver.cs
+new file mode 100644
+index 00000000..f1b12916
+--- /dev/null
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatEffectResolver.cs
+@@ -0,0 +1,13 @@
++namespace GameObjects.TroopDetail;
++
++/// <summary>
++/// 战法效果求值器（1.27 开发文档 §2.6 / §3.5，M2 实现）
++/// 本轮（M0+M1）仅占位，不参与任何结算：
++/// - P1 在 Troop.InitializeInQueue() 求值一次并写入状态；
++/// - P2 在 Troop.SendAttackDamage() / ReceiveAttackDamage() 按 Trigger 求值；
++/// - P3 在 Troop.FinalizeInQueue() 按 SettleOrder 结算（账本 → 转化 → 恢复）。
++/// 三阶段状态载体、互斥组与账本同属 M2，本轮不落盘。
++/// </summary>
++public static class CombatEffectResolver
++{
++}
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatFormula.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatFormula.cs
+new file mode 100644
+index 00000000..659eb54a
+--- /dev/null
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatFormula.cs
+@@ -0,0 +1,221 @@
++using System;
++
++namespace GameObjects.TroopDetail;
++
++/// <summary>
++/// 1.27 战斗结算参数快照（由 <see cref="GameGlobal.Parameters.GetCombatFormulaSettings"/> 生成）
++/// 只包含公式需要的值，便于沙盒工程复用同一份内核实现。
++/// </summary>
++public readonly struct CombatFormulaSettings
++{
++    /// <summary>
++    /// 是否启用 1.27 新口径（false 走 1.26 旧公式）
++    /// </summary>
++    public readonly bool Enabled;
++
++    /// <summary>
++    /// 参考防御 D_ref（替换旧公式中的守方防御）
++    /// </summary>
++    public readonly int ReferenceDefence;
++
++    /// <summary>
++    /// 伤亡基准值
++    /// </summary>
++    public readonly float DamageBase;
++
++    /// <summary>
++    /// 攻击压缩指数
++    /// </summary>
++    public readonly float DamageExponent;
++
++    /// <summary>
++    /// 致死率 50% 对应的防御值
++    /// </summary>
++    public readonly int DeathMidDefence;
++
++    /// <summary>
++    /// 致死率曲线陡度
++    /// </summary>
++    public readonly float DeathCurveGamma;
++
++    /// <summary>
++    /// 致死率下限
++    /// </summary>
++    public readonly float DeathRateMin;
++
++    /// <summary>
++    /// 致死率上限
++    /// </summary>
++    public readonly float DeathRateMax;
++
++    /// <summary>
++    /// 器械/工事承伤系数
++    /// </summary>
++    public readonly float StructureCasualtyRate;
++
++    public CombatFormulaSettings(bool enabled, int referenceDefence, float damageBase, float damageExponent,
++        int deathMidDefence, float deathCurveGamma, float deathRateMin, float deathRateMax, float structureCasualtyRate)
++    {
++        Enabled = enabled;
++        ReferenceDefence = referenceDefence > 0 ? referenceDefence : 1200;
++        DamageBase = damageBase > 0f ? damageBase : 580f;
++        DamageExponent = damageExponent > 0f ? damageExponent : 0.62f;
++        DeathMidDefence = deathMidDefence > 0 ? deathMidDefence : 1500;
++        DeathCurveGamma = deathCurveGamma > 0f ? deathCurveGamma : 1.8f;
++        DeathRateMin = deathRateMin;
++        DeathRateMax = deathRateMax;
++        StructureCasualtyRate = structureCasualtyRate > 0f ? structureCasualtyRate : 0.35f;
++    }
++
++    /// <summary>
++    /// 开发文档 §4.3 的默认值
++    /// </summary>
++    public static CombatFormulaSettings Default => new(
++        true, 1200, 580f, 0.62f, 1500, 1.8f, 0.20f, 0.90f, 0.35f);
++}
++
++/// <summary>
++/// 1.27 战斗结算内核（开发文档 §3.2 / §3.4 / §3.8）
++/// 公式：C = CombatDamageBase × (A / D_ref)^Exponent × 乘区；
++///       L = clamp(Min, Max, 1 / (1 + (D_eff / MidDefence)^Gamma))；
++///       死亡 Kd = round(C × L)，伤兵 Wi = C − Kd（只对 Kd 取整一次）。
++/// 本类只依赖 System，供游戏与伤害沙盒（ZHSan.CombatLab）共用，避免两套口径漂移。
++/// </summary>
++public static class CombatFormula
++{
++    /// <summary>
++    /// 溅射副目标伤亡衰减
++    /// </summary>
++    public const float SplashCasualtyRate = 0.62f;
++
++    /// <summary>
++    /// 暴击伤亡倍率（只放大伤亡，不改致死率）
++    /// </summary>
++    public const float CriticalCasualtyRate = 1.5f;
++
++    /// <summary>
++    /// 防御侧兵种克制的封底（最多把致死率放大到 1/0.40 = 2.5 倍）
++    /// </summary>
++    public const float MinDefenceSubdueRate = 0.40f;
++
++    /// <summary>
++    /// 有效防御下限（开发文档 B1）
++    /// </summary>
++    public const int MinEffectiveDefence = 1;
++
++    /// <summary>
++    /// AI 评分缩放：把“期望击杀”折算回旧评分量级（旧式 Offence×100/Defence 在基准兵团约 9 分）
++    /// </summary>
++    public const float AICreditScale = 0.125f;
++
++    /// <summary>
++    /// 伤亡 C（开发文档 §3.2 ①）
++    /// A_eff 已含士气/统帅平方项、地形、战法与爆发收敛；D_ref 是常量，与守方防御无关。
++    /// </summary>
++    /// <param name="offence">攻击方有效攻击 A_eff</param>
++    /// <param name="settings">公式参数</param>
++    /// <param name="multiplier">乘区（克制/暴击/溅射/战法/器械承伤），默认 1</param>
++    public static int CalculateCasualty(int offence, in CombatFormulaSettings settings, float multiplier = 1f)
++    {
++        double ratio = Math.Max(0, offence) / (double)settings.ReferenceDefence;
++        double raw = settings.DamageBase * Math.Pow(ratio, settings.DamageExponent) * Math.Max(0f, multiplier);
++        if (raw <= 0d) return 1; // B2：未被格挡时取 1
++        return (int)Math.Round(raw, MidpointRounding.AwayFromZero);
++    }
++
++    /// <summary>
++    /// 致死率 L（开发文档 §3.2 ②），已按 [DeathRateMin, DeathRateMax] 钳制
++    /// </summary>
++    /// <param name="defence">受击方有效防御 D_eff（含破防、TempRateOfDefence、城池据守与爆发收敛）</param>
++    /// <param name="settings">公式参数</param>
++    /// <param name="lethalityMultiplier">致死率修正（防御侧兵种克制 = 1/最终克制系数；E04 等）</param>
++    public static float CalculateLethalRate(int defence, in CombatFormulaSettings settings, float lethalityMultiplier = 1f)
++    {
++        double effectiveDefence = Math.Max(MinEffectiveDefence, defence);
++        double mid = Math.Max(1, settings.DeathMidDefence);
++        double gamma = Math.Max(0.01f, settings.DeathCurveGamma);
++        double raw = 1d / (1d + Math.Pow(effectiveDefence / mid, gamma));
++        double value = raw * Math.Max(0f, lethalityMultiplier);
++        double min = Math.Min(settings.DeathRateMin, settings.DeathRateMax);
++        double max = Math.Max(settings.DeathRateMin, settings.DeathRateMax);
++        return (float)Math.Clamp(value, min, max);
++    }
++
++    /// <summary>
++    /// 死伤拆分（开发文档 §3.2 ③）：只对死亡取整一次，伤兵用减法，保证 Kd + Wi = C
++    /// </summary>
++    public static void SplitCasualty(int casualty, float lethalRate, out int killed, out int injured)
++    {
++        if (casualty <= 0)
++        {
++            killed = 0;
++            injured = 0;
++            return;
++        }
++        int kd = (int)Math.Round(casualty * (double)Math.Clamp(lethalRate, 0f, 1f), MidpointRounding.AwayFromZero);
++        if (kd < 0) kd = 0;
++        if (kd > casualty) kd = casualty;
++        killed = kd;
++        injured = casualty - kd;
++    }
++
++    /// <summary>
++    /// 防御侧兵种克制转致死率修正（开发文档 §3.3）：不再乘伤亡，改为 1 / 最终克制系数
++    /// </summary>
++    public static float GetDefenceSubdueLethalityMultiplier(float defenceSubdue)
++    {
++        return 1f / Math.Max(MinDefenceSubdueRate, defenceSubdue);
++    }
++
++    /// <summary>
++    /// 器械/工事承伤系数 M_结构（开发文档 §3.7）
++    /// </summary>
++    public static float GetStructureCasualtyRate(bool isSiegeEquipment, in CombatFormulaSettings settings)
++    {
++        return isSiegeEquipment ? settings.StructureCasualtyRate : 1f;
++    }
++
++    /// <summary>
++    /// 建筑反击伤亡（开发文档 §3.4）：用 D_ref 替换攻方防御，去掉“防御=减伤”
++    /// </summary>
++    public static int CalculateArchitectureCounterCasualty(int endurance, int morale, float counterDamageRate, in CombatFormulaSettings settings)
++    {
++        double sum = Math.Max(0, endurance) + Math.Max(0, morale);
++        double raw = sum * Math.Max(0f, counterDamageRate) * 15d / Math.Max(1, settings.ReferenceDefence);
++        if (raw <= 0d) return 0;
++        return (int)Math.Round(raw, MidpointRounding.AwayFromZero);
++    }
++
++    /// <summary>
++    /// 估算期望击杀 C × L（AI 目标评分 / 攻守评分 / 反击评分共用，开发文档 §3.3）
++    /// </summary>
++    /// <param name="casualtyMultiplier">伤亡乘区（器械承伤 M_结构 等）</param>
++    /// <param name="lethalityMultiplier">致死率修正（防御侧兵种克制 1/finalDefMult 等）</param>
++    public static int EstimateKilled(int offence, int defence, in CombatFormulaSettings settings,
++        float casualtyMultiplier = 1f, float lethalityMultiplier = 1f)
++    {
++        int casualty = CalculateCasualty(offence, in settings, casualtyMultiplier);
++        float lethal = CalculateLethalRate(defence, in settings, lethalityMultiplier);
++        return (int)Math.Round(casualty * (double)lethal, MidpointRounding.AwayFromZero);
++    }
++
++    /// <summary>
++    /// AI 评分：把期望击杀折算到旧评分量级，避免距离/包夹等加分项被稀释
++    /// </summary>
++    public static int EstimateAttackCredit(int offence, int defence, in CombatFormulaSettings settings,
++        float casualtyMultiplier = 1f, float lethalityMultiplier = 1f)
++    {
++        int killed = EstimateKilled(offence, defence, in settings, casualtyMultiplier, lethalityMultiplier);
++        int credit = (int)Math.Round(killed * (double)AICreditScale, MidpointRounding.AwayFromZero);
++        return Math.Max(1, credit);
++    }
++
++    /// <summary>
++    /// 1.26 旧伤亡公式（仅用于 CombatRefactorEnabled=false 的回滚分支与沙盒对照）
++    /// </summary>
++    public static int CalculateLegacyCasualty(int offence, int defence, float damageRate = 1f)
++    {
++        if (defence <= 0) return 0;
++        return (int)(Math.Pow(offence / (float)defence, 0.62) * 1.16 * 500 * damageRate);
++    }
++}
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethod.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethod.cs
+index cc0ad345..9790addd 100644
+--- a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethod.cs
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethod.cs
+@@ -62,6 +62,60 @@ public class CombatMethod : GameObject
+ 
+     public string AIConditionWeightEnemyString { get; set; }
+ 
++    #region 1.27 三阶段与效果模型（M0 只落数据，M2 求值）
++
++    /// <summary>
++    /// 触发阶段位标志，见 <see cref="CombatMethodPhase"/>
++    /// </summary>
++    public int Phases { get; set; }
++
++    /// <summary>
++    /// 效果类（A/B/C/D/E/F，逗号分隔）
++    /// </summary>
++    public string EffectCategories { get; set; }
++
++    /// <summary>
++    /// 互斥组
++    /// </summary>
++    public int StackGroupId { get; set; } = -1;
++
++    /// <summary>
++    /// P2 每回合触发次数上限
++    /// </summary>
++    public int MaxTriggersPerTurn { get; set; } = 1;
++
++    /// <summary>
++    /// P1/P3 持续回合
++    /// </summary>
++    public int DurationTurns { get; set; } = 1;
++
++    /// <summary>
++    /// P3 结算顺序
++    /// </summary>
++    public int SettleOrder { get; set; } = 100;
++
++    /// <summary>
++    /// P2 触发条件
++    /// </summary>
++    public int TriggerKind { get; set; }
++
++    /// <summary>
++    /// 效果数组（新口径），为空表示沿用旧 InfluencesString
++    /// </summary>
++    public List<CombatMethodEffectConfig> Effects { get; set; } = new();
++
++    /// <summary>
++    /// 目标形态与范围（M2 使用）
++    /// </summary>
++    public CombatTargetConfig Target { get; set; }
++
++    /// <summary>
++    /// 效果版本：1=旧，2=新
++    /// </summary>
++    public int EffectVersion { get; set; } = 1;
++
++    #endregion
++
+     #endregion
+ 
+     public CombatMethod(CombatMethodConfig config)
+@@ -79,6 +133,16 @@ public class CombatMethod : GameObject
+         AttackTargetString = config.AttackTargetString;
+         AIConditionWeightSelfString = config.AIConditionWeightEnemyString;
+         AIConditionWeightEnemyString = config.AIConditionWeightEnemyString;
++        Phases = config.Phases;
++        EffectCategories = config.EffectCategories;
++        StackGroupId = config.StackGroupId;
++        MaxTriggersPerTurn = config.MaxTriggersPerTurn;
++        DurationTurns = config.DurationTurns;
++        SettleOrder = config.SettleOrder;
++        TriggerKind = config.TriggerKind;
++        Effects = config.Effects ?? new List<CombatMethodEffectConfig>();
++        Target = config.Target;
++        EffectVersion = config.EffectVersion;
+     }
+ 
+     public Influence AI;
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethodEffectValidator.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethodEffectValidator.cs
+new file mode 100644
+index 00000000..e89474a6
+--- /dev/null
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatMethodEffectValidator.cs
+@@ -0,0 +1,357 @@
++using System;
++using System.Collections.Generic;
++using GameDatas;
++using GameEnums;
++using Serilog;
++
++namespace GameObjects.TroopDetail;
++
++/// <summary>
++/// 战法效果配置加载校验（1.27 M0）
++/// 对应开发文档 §6.1 F7 / §6.3 E6：非法动词、未知属性、超上限的效果在加载期告警并拒绝生效。
++/// 本轮只做校验与日志，效果求值由 M2 的 CombatEffectResolver 承担。
++/// </summary>
++public static class CombatMethodEffectValidator
++{
++    /// <summary>
++    /// 允许的触发时机
++    /// </summary>
++    private static readonly HashSet<string> AllowedTimings = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Begin", "During", "End"
++    };
++
++    /// <summary>
++    /// 允许的 P2 触发条件
++    /// </summary>
++    private static readonly HashSet<string> AllowedTriggers = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Attack", "Damaged", "Critical", "Kill", "FirstContact"
++    };
++
++    /// <summary>
++    /// 允许的效果级目标形态
++    /// </summary>
++    private static readonly HashSet<string> AllowedTargets = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Self", "Enemy", "AreaEnemies", "AreaAllies", "Building"
++    };
++
++    /// <summary>
++    /// 允许的数值来源
++    /// </summary>
++    private static readonly HashSet<string> AllowedValueSources = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Fixed", "Attr"
++    };
++
++    /// <summary>
++    /// 允许的属性引用对象
++    /// </summary>
++    private static readonly HashSet<string> AllowedAttrOwners = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Leader", "BestSub", "AllSubs", "Troop"
++    };
++
++    /// <summary>
++    /// 允许引用的属性白名单（开发文档 §2.6.5）
++    /// </summary>
++    private static readonly HashSet<string> AllowedAttrs = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Strength", "Command", "Intelligence", "Braveness", "Calmness", "Reputation",
++        "Morale", "Combativity", "Quantity", "Offence", "Defence"
++    };
++
++    /// <summary>
++    /// 允许的叠加方式
++    /// </summary>
++    private static readonly HashSet<string> AllowedStackModes = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "Add", "Max", "Refresh", "Replace"
++    };
++
++    /// <summary>
++    /// 允许的友军规则
++    /// </summary>
++    private static readonly HashSet<string> AllowedAllyRules = new(StringComparer.OrdinalIgnoreCase)
++    {
++        "EnemyOnly", "EnemyAndAllyDamage", "AllyBuffOnly"
++    };
++
++    /// <summary>
++    /// 伤害类动词（禁止 AllyBuffOnly）
++    /// </summary>
++    private static readonly HashSet<CombatMethodVerb> DamageVerbs = new()
++    {
++        CombatMethodVerb.E01, CombatMethodVerb.E02, CombatMethodVerb.E08,
++        CombatMethodVerb.E14, CombatMethodVerb.E15, CombatMethodVerb.E22
++    };
++
++    /// <summary>
++    /// 增益/恢复类动词（禁止 EnemyAndAllyDamage）
++    /// </summary>
++    private static readonly HashSet<CombatMethodVerb> BuffVerbs = new()
++    {
++        CombatMethodVerb.E10, CombatMethodVerb.E12, CombatMethodVerb.E21
++    };
++
++    /// <summary>
++    /// 单条效果的效果数硬上限（开发文档 §4.3，参数缺省时使用）
++    /// </summary>
++    private const int HardMaxEffectsPerMethod = 8;
++
++    /// <summary>
++    /// 校验全部战法，返回被拒绝的效果条数
++    /// </summary>
++    public static int Validate(IEnumerable<CombatMethod> methods, int maxEffectsPerMethod, ILogger logger)
++    {
++        if (methods == null) return 0;
++
++        int maxEffects = maxEffectsPerMethod > 0
++            ? Math.Min(maxEffectsPerMethod, HardMaxEffectsPerMethod)
++            : HardMaxEffectsPerMethod;
++        int rejected = 0;
++
++        foreach (var method in methods)
++        {
++            if (method == null) continue;
++
++            if ((method.Phases & ~7) != 0)
++            {
++                logger?.Warning("战法[{Id}]「{Name}」Phases={Phases} 含非法位，已忽略非法位", method.ID, method.Name, method.Phases);
++                method.Phases &= 7;
++            }
++            if (method.MaxTriggersPerTurn > 3)
++            {
++                logger?.Warning("战法[{Id}]「{Name}」MaxTriggersPerTurn={Value} 超过硬上限 3，按 3 处理", method.ID, method.Name, method.MaxTriggersPerTurn);
++                method.MaxTriggersPerTurn = 3;
++            }
++            if (method.EffectVersion != 1 && method.EffectVersion != 2)
++            {
++                logger?.Warning("战法[{Id}]「{Name}」EffectVersion={Version} 非法，按 1 处理", method.ID, method.Name, method.EffectVersion);
++                method.EffectVersion = 1;
++            }
++
++            // 目标形态校验必须独立于 Effects：旧数据（EffectVersion=1、无 Effects）也可能配了 Target，
++            // 不能让下面的空效果 continue 把它短路掉
++            if (method.Target != null && !ValidateTarget(method, method.Target, logger)) rejected++;
++
++            var effects = method.Effects;
++            if (effects == null || effects.Count == 0) continue;
++
++            if (effects.Count > maxEffects)
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果条数 {Count} 超过上限 {Max}，超出的效果不生效",
++                    method.ID, method.Name, effects.Count, maxEffects);
++                rejected += effects.Count - maxEffects;
++            }
++
++            int effectiveCount = Math.Min(effects.Count, maxEffects);
++            for (int i = 0; i < effectiveCount; i++)
++            {
++                if (ValidateEffect(method, effects[i], i, logger)) continue;
++                rejected++;
++            }
++        }
++
++        return rejected;
++    }
++
++    /// <summary>
++    /// 校验单条效果，返回是否合法
++    /// </summary>
++    private static bool ValidateEffect(CombatMethod method, CombatMethodEffectConfig effect, int index, ILogger logger)
++    {
++        if (effect == null)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 为空", method.ID, method.Name, index);
++            return false;
++        }
++
++        bool valid = true;
++
++        if (!TryParseVerb(effect.Verb, out var verb))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 动词 [{Verb}] 未识别（仅 E01–E22）",
++                method.ID, method.Name, index, effect.Verb);
++            valid = false;
++        }
++
++        if (string.IsNullOrWhiteSpace(effect.Timing) || !AllowedTimings.Contains(effect.Timing.Trim()))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 时机 [{Timing}] 非法（Begin/During/End）",
++                method.ID, method.Name, index, effect.Timing);
++            valid = false;
++        }
++
++        if (!string.IsNullOrWhiteSpace(effect.Trigger) && !AllowedTriggers.Contains(effect.Trigger.Trim()))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 触发 [{Trigger}] 非法",
++                method.ID, method.Name, index, effect.Trigger);
++            valid = false;
++        }
++
++        if (!string.IsNullOrWhiteSpace(effect.Target) && !AllowedTargets.Contains(effect.Target.Trim()))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 目标形态 [{Target}] 非法",
++                method.ID, method.Name, index, effect.Target);
++            valid = false;
++        }
++
++        string valueSource = effect.ValueSource?.Trim() ?? "Fixed";
++        if (!AllowedValueSources.Contains(valueSource))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 数值来源 [{ValueSource}] 非法（Fixed/Attr）",
++                method.ID, method.Name, index, effect.ValueSource);
++            valid = false;
++        }
++        else if (string.Equals(valueSource, "Attr", StringComparison.OrdinalIgnoreCase))
++        {
++            if (string.IsNullOrWhiteSpace(effect.Attr) || !AllowedAttrs.Contains(effect.Attr.Trim()))
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 属性引用 [{Attr}] 不在白名单",
++                    method.ID, method.Name, index, effect.Attr);
++                valid = false;
++            }
++            if (!string.IsNullOrWhiteSpace(effect.AttrOwner) && !AllowedAttrOwners.Contains(effect.AttrOwner.Trim()))
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 属性对象 [{Owner}] 非法",
++                    method.ID, method.Name, index, effect.AttrOwner);
++                valid = false;
++            }
++            if (effect.Flat != 0)
++            {
++                // Flat 允许叠加，但属性引用时系数为 0 会导致结果恒为 Flat，提示配置意图
++                logger?.Information("战法[{Id}]「{Name}」效果[{Index}] 属性引用同时配置了 Flat={Flat}",
++                    method.ID, method.Name, index, effect.Flat);
++            }
++        }
++
++        if (!string.IsNullOrWhiteSpace(effect.Round) && !string.Equals(effect.Round.Trim(), "Floor", StringComparison.OrdinalIgnoreCase))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 取整方式 [{Round}] 本轮只支持 Floor",
++                method.ID, method.Name, index, effect.Round);
++            valid = false;
++        }
++
++        if (!string.IsNullOrWhiteSpace(effect.StackMode) && !AllowedStackModes.Contains(effect.StackMode.Trim()))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 叠加方式 [{Mode}] 非法",
++                method.ID, method.Name, index, effect.StackMode);
++            valid = false;
++        }
++
++        if (effect.Duration < 0)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] Duration={Duration} 非法", method.ID, method.Name, index, effect.Duration);
++            valid = false;
++        }
++
++        if (effect.MaxTargets < 1 || effect.MaxTargets > 8)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] MaxTargets={Value} 超出 [1,8]",
++                method.ID, method.Name, index, effect.MaxTargets);
++            valid = false;
++        }
++
++        if (!string.IsNullOrWhiteSpace(effect.AllyRule))
++        {
++            string allyRule = effect.AllyRule.Trim();
++            if (!AllowedAllyRules.Contains(allyRule))
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 友军规则 [{Rule}] 非法",
++                    method.ID, method.Name, index, effect.AllyRule);
++                valid = false;
++            }
++            else if (DamageVerbs.Contains(verb) && string.Equals(allyRule, "AllyBuffOnly", StringComparison.OrdinalIgnoreCase))
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 伤害动词 {Verb} 不得使用 AllyBuffOnly",
++                    method.ID, method.Name, index, effect.Verb);
++                valid = false;
++            }
++            else if (BuffVerbs.Contains(verb) && string.Equals(allyRule, "EnemyAndAllyDamage", StringComparison.OrdinalIgnoreCase))
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 增益动词 {Verb} 不得使用 EnemyAndAllyDamage",
++                    method.ID, method.Name, index, effect.Verb);
++                valid = false;
++            }
++            else if (string.Equals(allyRule, "EnemyAndAllyDamage", StringComparison.OrdinalIgnoreCase) && !effect.AllowFriendlyFire)
++            {
++                logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] 误伤未显式开启 AllowFriendlyFire，拒绝该效果",
++                    method.ID, method.Name, index);
++                valid = false;
++            }
++        }
++
++        if (valid && verb == CombatMethodVerb.E03 &&
++            !string.Equals(effect.ExtraInjuredMode?.Trim() ?? "Convert", "Convert", StringComparison.OrdinalIgnoreCase) &&
++            !string.Equals(effect.ExtraInjuredMode?.Trim() ?? "Convert", "Append", StringComparison.OrdinalIgnoreCase))
++        {
++            logger?.Warning("战法[{Id}]「{Name}」效果[{Index}] E03 口径 [{Mode}] 非法（Convert/Append）",
++                method.ID, method.Name, index, effect.ExtraInjuredMode);
++            valid = false;
++        }
++
++        return valid;
++    }
++
++    /// <summary>
++    /// 校验目标形态配置（开发文档 §2.7.1 / §6.1 F8）
++    /// 逐项检查并累计全部问题，避免首项失败return把后面的非法值掩盖掉
++    /// </summary>
++    private static bool ValidateTarget(CombatMethod method, CombatTargetConfig target, ILogger logger)
++    {
++        bool valid = true;
++
++        if (target.TargetShape < 0 || target.TargetShape > 2)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」TargetShape={Shape} 非法（0=Self/1=Single/2=Area）",
++                method.ID, method.Name, target.TargetShape);
++            valid = false;
++        }
++        if (target.RangeMode < 0 || target.RangeMode > 3)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」RangeMode={Mode} 非法（0=None/1=VisionAll/2=VisionRange/3=Line）",
++                method.ID, method.Name, target.RangeMode);
++            valid = false;
++        }
++        if (target.TargetShape == 0 && target.RangeMode != 0)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」目标形态为 Self 时不得配置范围", method.ID, method.Name);
++            valid = false;
++        }
++        if (target.TargetShape == 2 && target.RangeMode == 0)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」目标形态为 Area 时必须配置 RangeMode", method.ID, method.Name);
++            valid = false;
++        }
++        if (target.RangeValue < 0 || target.RangeValue > 5)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」RangeValue={Value} 超出 [0,5]", method.ID, method.Name, target.RangeValue);
++            valid = false;
++        }
++        if (target.RangeBasis < 0 || target.RangeBasis > 1)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」RangeBasis={Basis} 非法（0=View/1=Attack）",
++                method.ID, method.Name, target.RangeBasis);
++            valid = false;
++        }
++        if (target.Anchor < 0 || target.Anchor > 1)
++        {
++            logger?.Warning("战法[{Id}]「{Name}」Anchor={Anchor} 非法（0=PrimaryTarget/1=Self）",
++                method.ID, method.Name, target.Anchor);
++            valid = false;
++        }
++        return valid;
++    }
++
++    /// <summary>
++    /// 把 "E01"–"E22" 解析为枚举
++    /// </summary>
++    public static bool TryParseVerb(string text, out CombatMethodVerb verb)
++    {
++        verb = CombatMethodVerb.None;
++        if (string.IsNullOrWhiteSpace(text)) return false;
++        return Enum.TryParse(text.Trim(), true, out verb) && verb != CombatMethodVerb.None;
++    }
++}
+diff --git a/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatTargetResolver.cs b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatTargetResolver.cs
+new file mode 100644
+index 00000000..6b688be8
+--- /dev/null
++++ b/ZHSan/ZHSan.Core/GameObjects/TroopDetail/CombatTargetResolver.cs
+@@ -0,0 +1,13 @@
++namespace GameObjects.TroopDetail;
++
++/// <summary>
++/// 战法目标解析器（1.27 开发文档 §2.7，M2 实现）
++/// 本轮（M0+M1）仅占位，不参与任何结算：
++/// - 自身 / 单体 / 范围三形态；
++/// - 范围分“视野内全体（View/Attack）”与“视野内 N 格”；
++/// - 友军规则、多目标筛选、边缘衰减（Fixed062 0.62）、命中与抵抗。
++/// 目标层只决定“谁进入结算”，不修改 §3.2 的伤亡/致死率公式。
++/// </summary>
++public static class CombatTargetResolver
++{
++}
+diff --git a/ZHSan/ZHSan.Data/GameDatas/CombatMethodConfig.cs b/ZHSan/ZHSan.Data/GameDatas/CombatMethodConfig.cs
+index ce4fb7fb..6cf75879 100644
+--- a/ZHSan/ZHSan.Data/GameDatas/CombatMethodConfig.cs
++++ b/ZHSan/ZHSan.Data/GameDatas/CombatMethodConfig.cs
+@@ -1,4 +1,5 @@
+ 
++using System.Collections.Generic;
+ using GameEnums;
+ 
+ namespace GameDatas;
+@@ -53,4 +54,58 @@ public class CombatMethodConfig : BaseConfig
+     public string AIConditionWeightSelfString { get; set; }
+ 
+     public string AIConditionWeightEnemyString { get; set; }
++
++    #region 1.27 三阶段与效果模型（M0 落字段，M2 求值）
++
++    /// <summary>
++    /// 触发阶段位标志：1=P1 回合开始前，2=P2 回合进行时，4=P3 回合结束时，可组合
++    /// </summary>
++    public int Phases { get; set; }
++
++    /// <summary>
++    /// 效果类（A/B/C/D/E/F，逗号分隔），用于 UI 筛选与 AI
++    /// </summary>
++    public string EffectCategories { get; set; } = "";
++
++    /// <summary>
++    /// 互斥组：1=阵型姿态，2=攻击姿态，3=防御结算，4=控制，-1=不互斥
++    /// </summary>
++    public int StackGroupId { get; set; } = -1;
++
++    /// <summary>
++    /// P2 每回合触发次数上限（硬上限 3）
++    /// </summary>
++    public int MaxTriggersPerTurn { get; set; } = 1;
++
++    /// <summary>
++    /// P1/P3 持续回合
++    /// </summary>
++    public int DurationTurns { get; set; } = 1;
++
++    /// <summary>
++    /// P3 结算顺序（越小越先，医疗类 200）
++    /// </summary>
++    public int SettleOrder { get; set; } = 100;
++
++    /// <summary>
++    /// P2 触发条件，见 <see cref="CombatMethodTriggerKind"/>
++    /// </summary>
++    public int TriggerKind { get; set; }
++
++    /// <summary>
++    /// 效果数组（新口径）；为 null 时按旧 InfluencesString 走旧管线
++    /// </summary>
++    public List<CombatMethodEffectConfig> Effects { get; set; }
++
++    /// <summary>
++    /// 目标形态与范围；为 null 时按“有 AOE 影响→Area，否则 Single”推断（M2）
++    /// </summary>
++    public CombatTargetConfig Target { get; set; }
++
++    /// <summary>
++    /// 效果版本：1=旧 InfluencesString，2=新 Effects
++    /// </summary>
++    public int EffectVersion { get; set; } = 1;
++
++    #endregion
+ }
+\ No newline at end of file
+diff --git a/ZHSan/ZHSan.Data/GameDatas/CombatMethodEffectConfig.cs b/ZHSan/ZHSan.Data/GameDatas/CombatMethodEffectConfig.cs
+new file mode 100644
+index 00000000..d13b64d4
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameDatas/CombatMethodEffectConfig.cs
+@@ -0,0 +1,174 @@
++
++namespace GameDatas;
++
++/// <summary>
++/// 战法效果配置（1.27 新增，开发文档 §2.6.3）
++/// 描述语法：触发时机（Begin/During/End）× 效果动词（E01–E22）× 数值来源（Fixed/Attr）
++/// 本轮（M0）只做字段与加载校验，求值由 M2 的 CombatEffectResolver 实现。
++/// </summary>
++public class CombatMethodEffectConfig
++{
++    /// <summary>
++    /// 效果动词：E01–E22（字符串，加载期转 <see cref="GameEnums.CombatMethodVerb"/> 并校验）
++    /// </summary>
++    public string Verb { get; set; } = "";
++
++    /// <summary>
++    /// 触发时机：Begin / During / End
++    /// </summary>
++    public string Timing { get; set; } = "";
++
++    /// <summary>
++    /// P2 触发条件：Attack / Damaged / Critical / Kill / FirstContact
++    /// </summary>
++    public string Trigger { get; set; } = "Attack";
++
++    /// <summary>
++    /// 目标形态：Self / Enemy / AreaEnemies / AreaAllies / Building（效果级覆盖）
++    /// </summary>
++    public string Target { get; set; } = "Enemy";
++
++    /// <summary>
++    /// 数值来源：Fixed / Attr
++    /// </summary>
++    public string ValueSource { get; set; } = "Fixed";
++
++    /// <summary>
++    /// 属性引用对象：Leader / BestSub / AllSubs / Troop
++    /// </summary>
++    public string AttrOwner { get; set; } = "Leader";
++
++    /// <summary>
++    /// 属性名（见开发文档 §2.6.5 白名单：Strength/Command/Intelligence/…）
++    /// </summary>
++    public string Attr { get; set; } = "";
++
++    /// <summary>
++    /// 系数
++    /// </summary>
++    public float Coeff { get; set; } = 1f;
++
++    /// <summary>
++    /// 固定加值
++    /// </summary>
++    public int Flat { get; set; }
++
++    /// <summary>
++    /// 取整方式：本轮只允许 Floor
++    /// </summary>
++    public string Round { get; set; } = "Floor";
++
++    /// <summary>
++    /// 单效果钳制下限
++    /// </summary>
++    public int CapMin { get; set; }
++
++    /// <summary>
++    /// 单效果钳制上限（0 = 使用动词默认硬上限）
++    /// </summary>
++    public int CapMax { get; set; }
++
++    /// <summary>
++    /// 叠加方式：Add / Max / Refresh / Replace
++    /// </summary>
++    public string StackMode { get; set; } = "Add";
++
++    /// <summary>
++    /// 叠加分组（-1 = 不互斥）
++    /// </summary>
++    public int StackGroup { get; set; } = -1;
++
++    /// <summary>
++    /// 状态/增益持续回合
++    /// </summary>
++    public int Duration { get; set; } = 1;
++
++    /// <summary>
++    /// 仅 E03：Convert（转化型，总伤亡不变）/ Append（追加型，计入总伤亡）
++    /// </summary>
++    public string ExtraInjuredMode { get; set; } = "Convert";
++
++    /// <summary>
++    /// 仅 E07：状态枚举 ID
++    /// </summary>
++    public int StatusId { get; set; } = -1;
++
++    /// <summary>
++    /// 兼容旧影响管线时映射到的 InfluenceKind
++    /// </summary>
++    public int InfluenceKindId { get; set; } = -1;
++
++    #region 目标层覆盖项（开发文档 §2.7.3，M2 使用）
++
++    /// <summary>
++    /// 友军规则：EnemyOnly / EnemyAndAllyDamage / AllyBuffOnly
++    /// </summary>
++    public string AllyRule { get; set; } = "EnemyOnly";
++
++    /// <summary>
++    /// 误伤总开关（仅 EnemyAndAllyDamage 需要）
++    /// </summary>
++    public bool AllowFriendlyFire { get; set; }
++
++    /// <summary>
++    /// 范围增益是否包含施放者
++    /// </summary>
++    public bool IncludeSelf { get; set; }
++
++    /// <summary>
++    /// 多目标筛选：Nearest / LowestQuantity / HighestAttr / LowestAttr / Random
++    /// </summary>
++    public string TargetFilter { get; set; } = "Nearest";
++
++    /// <summary>
++    /// 筛选属性：Strength / Command / Intelligence ...
++    /// </summary>
++    public string FilterAttr { get; set; } = "Strength";
++
++    /// <summary>
++    /// 目标数上限（Single 强制 1，Area ≤8）
++    /// </summary>
++    public int MaxTargets { get; set; } = 1;
++
++    /// <summary>
++    /// 边缘衰减：None / Fixed062 / Linear
++    /// </summary>
++    public string EdgeDecay { get; set; } = "Fixed062";
++
++    /// <summary>
++    /// 命中模式：Sure / Probabilistic
++    /// </summary>
++    public string HitMode { get; set; } = "Sure";
++
++    /// <summary>
++    /// 命中基数（%）
++    /// </summary>
++    public int HitBase { get; set; } = 100;
++
++    /// <summary>
++    /// 抵抗属性：Calmness / Intelligence
++    /// </summary>
++    public string ResistAttr { get; set; } = "Calmness";
++
++    /// <summary>
++    /// 抵抗系数
++    /// </summary>
++    public float ResistCoeff { get; set; } = 0.5f;
++
++    /// <summary>
++    /// 抵抗上限（%）
++    /// </summary>
++    public int ResistCap { get; set; } = 60;
++
++    /// <summary>
++    /// 属性值是否逐目标重算
++    /// </summary>
++    public bool PerTarget { get; set; }
++
++    /// <summary>
++    /// 不作为目标的状态（逗号分隔）
++    /// </summary>
++    public string ExcludeStatus { get; set; } = "混乱";
++
++    #endregion
++}
+diff --git a/ZHSan/ZHSan.Data/GameDatas/CombatTargetConfig.cs b/ZHSan/ZHSan.Data/GameDatas/CombatTargetConfig.cs
+new file mode 100644
+index 00000000..0c6a7c86
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameDatas/CombatTargetConfig.cs
+@@ -0,0 +1,34 @@
++
++namespace GameDatas;
++
++/// <summary>
++/// 战法目标形态配置（1.27 新增，开发文档 §2.7.3）
++/// 目标层独立于效果层；本轮（M0）只落字段，解析与求值留到 M2。
++/// </summary>
++public class CombatTargetConfig
++{
++    /// <summary>
++    /// 目标形态：0=Self，1=Single，2=Area（见开发文档 §2.7.1）
++    /// </summary>
++    public int TargetShape { get; set; } = 1;
++
++    /// <summary>
++    /// 范围口径：0=None，1=VisionAll，2=VisionRange，3=Line
++    /// </summary>
++    public int RangeMode { get; set; } = 0;
++
++    /// <summary>
++    /// 范围数值 N∈[1,5]，0 = 取兵种射程 OffenceRadius（仅 VisionRange）
++    /// </summary>
++    public int RangeValue { get; set; } = 1;
++
++    /// <summary>
++    /// 范围依据：0=View（视野），1=Attack（射程），仅 VisionAll 生效
++    /// </summary>
++    public int RangeBasis { get; set; } = 0;
++
++    /// <summary>
++    /// 锚点：0=PrimaryTarget（主目标所在格），1=Self（施放者所在格）
++    /// </summary>
++    public int Anchor { get; set; } = 0;
++}
+diff --git a/ZHSan/ZHSan.Data/GameDatas/ParametersConfig.cs b/ZHSan/ZHSan.Data/GameDatas/ParametersConfig.cs
+index 78dcfa4b..b4030101 100644
+--- a/ZHSan/ZHSan.Data/GameDatas/ParametersConfig.cs
++++ b/ZHSan/ZHSan.Data/GameDatas/ParametersConfig.cs
+@@ -338,4 +338,73 @@ public class ParametersConfig
+     public float AdminDistanceMaxRate { get; set; } = 0.30f;
+ 
+     public int ResourceTradeBaseFund { get; set; } = 600;
++
++    #region 1.27 战斗结算参数
++
++    /// <summary>
++    /// 战斗重构总开关
++    /// </summary>
++    public bool CombatRefactorEnabled { get; set; } = true;
++
++    /// <summary>
++    /// 伤亡公式的参考防御
++    /// </summary>
++    public int CombatReferenceDefence { get; set; } = 1200;
++
++    /// <summary>
++    /// 伤亡基准值
++    /// </summary>
++    public float CombatDamageBase { get; set; } = 580f;
++
++    /// <summary>
++    /// 攻击压缩指数
++    /// </summary>
++    public float CombatDamageExponent { get; set; } = 0.62f;
++
++    /// <summary>
++    /// 致死率 50% 对应的防御值
++    /// </summary>
++    public int CombatDeathMidDefence { get; set; } = 1500;
++
++    /// <summary>
++    /// 致死率曲线陡度
++    /// </summary>
++    public float CombatDeathCurveGamma { get; set; } = 1.8f;
++
++    /// <summary>
++    /// 致死率下限
++    /// </summary>
++    public float CombatDeathRateMin { get; set; } = 0.20f;
++
++    /// <summary>
++    /// 致死率上限
++    /// </summary>
++    public float CombatDeathRateMax { get; set; } = 0.90f;
++
++    /// <summary>
++    /// 器械/工事承伤系数
++    /// </summary>
++    public float CombatStructureCasualtyRate { get; set; } = 0.35f;
++
++    /// <summary>
++    /// 每部队同时存在的战法状态上限
++    /// </summary>
++    public int CombatMaxMethodStates { get; set; } = 3;
++
++    /// <summary>
++    /// 单战法效果条数上限
++    /// </summary>
++    public int CombatMaxEffectsPerMethod { get; set; } = 6;
++
++    /// <summary>
++    /// 转化型额外伤兵比例上限
++    /// </summary>
++    public float CombatExtraInjuredMaxRate { get; set; } = 0.50f;
++
++    /// <summary>
++    /// 追加型额外伤亡比例上限
++    /// </summary>
++    public float CombatExtraDamageMaxRate { get; set; } = 0.30f;
++
++    #endregion
+ }
+\ No newline at end of file
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatAttrOwner.cs b/ZHSan/ZHSan.Data/GameEnums/CombatAttrOwner.cs
+new file mode 100644
+index 00000000..7d398f25
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatAttrOwner.cs
+@@ -0,0 +1,34 @@
++
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法属性引用对象
++/// </summary>
++public enum CombatAttrOwner
++{
++    /// <summary>
++    /// 只读主将（默认）
++    /// </summary>
++    [Description("主将")]
++    Leader = 0,
++
++    /// <summary>
++    /// 复刻现库：取最优副将（兄弟全额 / 亲密半额）
++    /// </summary>
++    [Description("最优副将")]
++    BestSub = 1,
++
++    /// <summary>
++    /// 每名副将按关系权重累加（默认关闭）
++    /// </summary>
++    [Description("全部副将")]
++    AllSubs = 2,
++
++    /// <summary>
++    /// 读部队派生值
++    /// </summary>
++    [Description("部队")]
++    Troop = 3
++}
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatMethodCategory.cs b/ZHSan/ZHSan.Data/GameEnums/CombatMethodCategory.cs
+new file mode 100644
+index 00000000..bc39662b
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatMethodCategory.cs
+@@ -0,0 +1,52 @@
++
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法效果类（1.27 开发文档 §2.6.2 的 A–F）
++/// </summary>
++public enum CombatMethodCategory
++{
++    /// <summary>
++    /// 未分类
++    /// </summary>
++    [Description("未分类")]
++    None = 0,
++
++    /// <summary>
++    /// A 输出类（E01/E02/E16/E17/E18/E22）
++    /// </summary>
++    [Description("输出")]
++    Offence = 1,
++
++    /// <summary>
++    /// B 死伤构成类（E03/E04/E11/E19）
++    /// </summary>
++    [Description("死伤构成")]
++    Casualty = 2,
++
++    /// <summary>
++    /// C 状态类（E05/E06/E07/E08/E20/E21）
++    /// </summary>
++    [Description("状态")]
++    Status = 3,
++
++    /// <summary>
++    /// D 防御结算类（E03 转化型/E12/E13）
++    /// </summary>
++    [Description("防御结算")]
++    Defence = 4,
++
++    /// <summary>
++    /// E 资源类（E08/E14/E18）
++    /// </summary>
++    [Description("资源")]
++    Resource = 5,
++
++    /// <summary>
++    /// F 场域类（E15）
++    /// </summary>
++    [Description("场域")]
++    Field = 6
++}
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatMethodPhase.cs b/ZHSan/ZHSan.Data/GameEnums/CombatMethodPhase.cs
+new file mode 100644
+index 00000000..624b098e
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatMethodPhase.cs
+@@ -0,0 +1,36 @@
++
++using System;
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法触发阶段（1.27 三阶段框架，位标志可组合：P1=1，P2=2，P3=4）
++/// </summary>
++[Flags]
++public enum CombatMethodPhase
++{
++    /// <summary>
++    /// 未声明（旧数据，加载时按影响类型推断）
++    /// </summary>
++    [Description("未声明")]
++    None = 0,
++
++    /// <summary>
++    /// P1 回合开始前（准备）
++    /// </summary>
++    [Description("回合开始前")]
++    Prepare = 1,
++
++    /// <summary>
++    /// P2 回合进行时（打击）
++    /// </summary>
++    [Description("回合进行时")]
++    During = 2,
++
++    /// <summary>
++    /// P3 回合结束时（结算）
++    /// </summary>
++    [Description("回合结束时")]
++    Settle = 4
++}
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatMethodTriggerKind.cs b/ZHSan/ZHSan.Data/GameEnums/CombatMethodTriggerKind.cs
+new file mode 100644
+index 00000000..51e57087
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatMethodTriggerKind.cs
+@@ -0,0 +1,40 @@
++
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法 P2（回合进行时）触发条件
++/// </summary>
++public enum CombatMethodTriggerKind
++{
++    /// <summary>
++    /// 主动攻击时
++    /// </summary>
++    [Description("主动攻击时")]
++    Attack = 0,
++
++    /// <summary>
++    /// 受到攻击时
++    /// </summary>
++    [Description("受到攻击时")]
++    Damaged = 1,
++
++    /// <summary>
++    /// 暴击时
++    /// </summary>
++    [Description("暴击时")]
++    Critical = 2,
++
++    /// <summary>
++    /// 击破时
++    /// </summary>
++    [Description("击破时")]
++    Kill = 3,
++
++    /// <summary>
++    /// 首次接敌时
++    /// </summary>
++    [Description("首次接敌时")]
++    FirstContact = 4
++}
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatMethodVerb.cs b/ZHSan/ZHSan.Data/GameEnums/CombatMethodVerb.cs
+new file mode 100644
+index 00000000..b7be1038
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatMethodVerb.cs
+@@ -0,0 +1,148 @@
++
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法效果动词（1.27 开发文档 §2.6.2，E01–E22）
++/// </summary>
++public enum CombatMethodVerb
++{
++    /// <summary>
++    /// 未识别
++    /// </summary>
++    [Description("未识别")]
++    None = 0,
++
++    /// <summary>
++    /// E01 增加伤害（C 乘区）
++    /// </summary>
++    [Description("增加伤害")]
++    E01 = 1,
++
++    /// <summary>
++    /// E02 增加额外伤害（C 加区）
++    /// </summary>
++    [Description("增加额外伤害")]
++    E02 = 2,
++
++    /// <summary>
++    /// E03 增加额外伤兵（转化型 / 追加型）
++    /// </summary>
++    [Description("增加额外伤兵")]
++    E03 = 3,
++
++    /// <summary>
++    /// E04 提高/降低致死率
++    /// </summary>
++    [Description("改变致死率")]
++    E04 = 4,
++
++    /// <summary>
++    /// E05 增加/减少士气
++    /// </summary>
++    [Description("改变士气")]
++    E05 = 5,
++
++    /// <summary>
++    /// E06 增加/减少战意
++    /// </summary>
++    [Description("改变战意")]
++    E06 = 6,
++
++    /// <summary>
++    /// E07 获得状态
++    /// </summary>
++    [Description("获得状态")]
++    E07 = 7,
++
++    /// <summary>
++    /// E08 减少目标数值
++    /// </summary>
++    [Description("减少目标数值")]
++    E08 = 8,
++
++    /// <summary>
++    /// E09 消耗
++    /// </summary>
++    [Description("消耗")]
++    E09 = 9,
++
++    /// <summary>
++    /// E10 获得增益
++    /// </summary>
++    [Description("获得增益")]
++    E10 = 10,
++
++    /// <summary>
++    /// E11 获得减益
++    /// </summary>
++    [Description("获得减益")]
++    E11 = 11,
++
++    /// <summary>
++    /// E12 恢复伤兵/兵力
++    /// </summary>
++    [Description("恢复伤兵")]
++    E12 = 12,
++
++    /// <summary>
++    /// E13 伤亡转伤兵
++    /// </summary>
++    [Description("伤亡转伤兵")]
++    E13 = 13,
++
++    /// <summary>
++    /// E14 夺取
++    /// </summary>
++    [Description("夺取")]
++    E14 = 14,
++
++    /// <summary>
++    /// E15 火攻/点燃
++    /// </summary>
++    [Description("火攻")]
++    E15 = 15,
++
++    /// <summary>
++    /// E16 范围/贯穿/溅射
++    /// </summary>
++    [Description("范围溅射")]
++    E16 = 16,
++
++    /// <summary>
++    /// E17 再行动/连击
++    /// </summary>
++    [Description("再行动")]
++    E17 = 17,
++
++    /// <summary>
++    /// E18 提高建筑伤害
++    /// </summary>
++    [Description("提高建筑伤害")]
++    E18 = 18,
++
++    /// <summary>
++    /// E19 压低防御（破防）
++    /// </summary>
++    [Description("压低防御")]
++    E19 = 19,
++
++    /// <summary>
++    /// E20 反击修正
++    /// </summary>
++    [Description("反击修正")]
++    E20 = 20,
++
++    /// <summary>
++    /// E21 免疫/抵挡
++    /// </summary>
++    [Description("免疫抵挡")]
++    E21 = 21,
++
++    /// <summary>
++    /// E22 属性直伤
++    /// </summary>
++    [Description("属性直伤")]
++    E22 = 22
++}
+diff --git a/ZHSan/ZHSan.Data/GameEnums/CombatValueSource.cs b/ZHSan/ZHSan.Data/GameEnums/CombatValueSource.cs
+new file mode 100644
+index 00000000..04390deb
+--- /dev/null
++++ b/ZHSan/ZHSan.Data/GameEnums/CombatValueSource.cs
+@@ -0,0 +1,22 @@
++
++using System.ComponentModel;
++
++namespace GameEnums;
++
++/// <summary>
++/// 战法效果数值来源
++/// </summary>
++public enum CombatValueSource
++{
++    /// <summary>
++    /// 固定值
++    /// </summary>
++    [Description("固定值")]
++    Fixed = 0,
++
++    /// <summary>
++    /// 属性引用
++    /// </summary>
++    [Description("属性引用")]
++    Attr = 1
++}
