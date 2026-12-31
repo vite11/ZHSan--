@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>致死率模块 需求说明 v0.1</title>
+<style>
+  :root{
+    --ink:#1a1d21; --ink2:#3d4450; --ink3:#6b7280; --line:#e3e6ea;
+    --bg:#fff; --bg2:#f7f8fa; --accent:#8c2f24; --accent2:#1f5f8b;
+    --warn:#a15c00; --bad:#8c1c1c; --ok:#1c6b3c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75}
+  .wrap{max-width:1060px;margin:0 auto;padding:54px 40px 96px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:30px}
+  .kicker{font-size:12.5px;letter-spacing:.22em;color:var(--accent);font-weight:700}
+  h1{font-size:28px;line-height:1.35;margin:10px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--ink3);font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:var(--ink2)}
+  .meta b{color:var(--ink)}
+  h2{font-size:20px;margin:48px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+  h3{font-size:16px;margin:26px 0 8px}
+  h4{font-size:14px;margin:18px 0 6px;color:var(--ink2);font-weight:650}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0;padding-left:24px}
+  li{margin:4px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:3px;font-size:13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--accent2);word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:13px 0 16px;font-size:13.2px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:var(--bg2);font-weight:650;color:var(--ink2);font-size:12.5px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:nth-child(even){background:#fcfcfd}
+  .chip{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .c-ok{background:#e6f3ec;color:var(--ok)} .c-mod{background:#fdf1dc;color:var(--warn)}
+  .c-new{background:#fbe8e6;color:var(--bad)} .c-info{background:#e8f0f7;color:var(--accent2)}
+  .box{border-left:4px solid var(--line);background:var(--bg2);padding:13px 17px;margin:15px 0;border-radius:0 4px 4px 0}
+  .box.bad{border-left-color:var(--bad);background:#fdf5f4}
+  .box.warn{border-left-color:var(--warn);background:#fdf9f1}
+  .box.ok{border-left-color:var(--ok);background:#f3f8f5}
+  .box.info{border-left-color:var(--accent2);background:#f3f7fb}
+  .box .t{font-weight:700;font-size:14px;margin-bottom:5px}
+  .box.bad .t{color:var(--bad)} .box.warn .t{color:var(--warn)}
+  .box.ok .t{color:var(--ok)} .box.info .t{color:var(--accent2)}
+  .formula{background:#1e2228;color:#e8ecf1;padding:14px 18px;border-radius:6px;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.95;margin:13px 0;white-space:pre}
+  .formula .c{color:#8f9bb0}
+  .formula .k{color:#e6c07b}
+  .small{font-size:12.5px;color:var(--ink3)}
+  .lead{font-size:15.5px;color:var(--ink2)}
+  blockquote{margin:10px 0;padding:8px 16px;border-left:3px solid #cfd5dd;color:var(--ink2);background:#fafbfc;font-size:14px}
+  blockquote .src{display:block;font-size:12px;color:var(--ink3);margin-top:4px}
+  .toc{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:16px 22px;margin:24px 0 8px;font-size:13.5px}
+  .toc ol{margin:5px 0;padding-left:22px}
+  .toc a{color:var(--ink2);text-decoration:none;border-bottom:1px dotted #c9ced6}
+  .toc a:hover{color:var(--accent)}
+  .calc{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:#fbfcfd;margin:16px 0}
+  .calc .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-bottom:12px}
+  .calc label{display:block;font-size:12px;color:var(--ink3);margin-bottom:3px}
+  .calc input[type=number],.calc select{width:120px;padding:5px 7px;border:1px solid #cfd5dd;border-radius:4px;font-size:13px;font-family:inherit}
+  .calc input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+  .calc .out{display:flex;flex-wrap:wrap;gap:12px}
+  .calc .cell{flex:1 1 130px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+  .calc .cell .lb{font-size:11.5px;color:var(--ink3)}
+  .calc .cell .vl{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .calc .cell.hl .vl{color:var(--accent)}
+  .calc .bar{height:10px;border-radius:5px;overflow:hidden;background:#e6eaf0;margin-top:12px;display:flex}
+  .calc .bar i{display:block;height:100%}
+  .calc .legend{font-size:11.5px;color:var(--ink3);margin-top:5px}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  @media (max-width:820px){.wrap{padding:34px 18px 60px}h1{font-size:23px}}
+  @media print{.wrap{max-width:100%;padding:0}h2{page-break-after:avoid}table{page-break-inside:avoid}.calc{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">需求说明 · Requirement Spec</div>
+  <h1>致死率模块 需求说明 v0.1</h1>
+  <div class="sub">《中华三国志》1.27 战斗重置 · 死伤拆分内核第一块：致死率</div>
+  <div class="meta">
+    <span><b>版本</b> v0.1（草案，待评审）</span>
+    <span><b>范围</b> 致死率的公式、参数、衔接顺序、异常处理、回代验证</span>
+    <span><b>前置</b> Q1 已确认：改为有界公式</span>
+    <span><b>未定项</b> Q2–Q6 保留待确认，本文不代拍</span>
+  </div>
+</header>
+
+<p class="lead">本文只定义一件事：<b>一次攻击的"总损失"里，有多少变成永久死亡、多少变成伤兵</b>。攻击力本身（含规模项）、士气曲线、战意上限、特技归并都不在本文件范围内，只在"衔接位置"一节说明它们在流水线的哪一格。</p>
+
+<div class="toc">
+  <b>目录</b>
+  <ol>
+    <li><a href="#s1">公式与参数定义</a></li>
+    <li><a href="#s2">k / Lmin / Lmax 的建议初值与推导</a></li>
+    <li><a href="#s3">与攻击力、规模项、士气、兵种克制的衔接与计算顺序</a></li>
+    <li><a href="#s4">边界条件与异常处理</a></li>
+    <li><a href="#s5">回代验证：现库 140 个兵种</a></li>
+    <li><a href="#s6">验收标准</a></li>
+    <li><a href="#s7">待确认项与本文未覆盖范围</a></li>
+    <li><a href="#s8">附录：在线试算器 · 完整回代表 · 变更记录</a></li>
+  </ol>
+</div>
+
+<h2 id="s1"><span class="num">01</span>公式与参数定义</h2>
+
+<h3>1.1 正式公式</h3>
+<div class="formula">致死率 L = clamp( <span class="k">Lmin</span> , <span class="k">Lmax</span> , <span class="k">k</span> × D_eff ÷ (D_eff + G) )
+
+伤兵率     = 1 − L                      <span class="c">// 派生，不单独配置</span>
+死亡人数   = round( 总损失 × L )
+伤兵人数   = 总损失 − 死亡人数            <span class="c">// 用减法，保证两者之和恒等于总损失</span></div>
+
+<p class="small">clamp(a, b, x) = min(max(x, a), b)，即先取下界再取上界；x 落在区间内时原样返回。区间按闭区间处理（恰好等于 Lmin 或 Lmax 时保留边界值）。</p>
+
+<h3>1.2 参数定义</h3>
+<table>
+<thead><tr><th style="width:92px">符号</th><th style="width:150px">名称</th><th style="width:120px">取值来源</th><th>定义与口径</th></tr></thead>
+<tbody>
+<tr><td><b>D_eff</b></td><td>有效兵种防御</td><td>兵种表 + 编制</td><td>兵种基本防御 <code>Kind.Defence</code>，可选叠加编制防御 <code>DefencePerScale × 编数</code>（编数 = 兵力 ÷ <code>MinScale</code>）。<b>是否含编制由开关 <code>DefenceScaleBonusValid</code> 控制，默认 0（不含），见 Q2b</b></td></tr>
+<tr><td><b>G</b></td><td>武将防御</td><td>武将属性派生</td><td><code>G = (主将统御 + 主将智谋) × 2 + (副将最高统御 + 副将次高统御) ÷ 2</code>；副将最多取 2 名，无副将时该项按 0 计（此细则与 Q2 同批确认）</td></tr>
+<tr><td><b>k</b></td><td>致死率系数</td><td>参数表</td><td>全局标定常数，默认 <b>0.95</b>。作用是把"防御占比"折算成"死亡占比"的基准水位</td></tr>
+<tr><td><b>Lmin</b></td><td>致死率下界</td><td>参数表</td><td>致死率的绝对下限，默认 <b>0.45</b>。防止高武将防御把永久战损压到接近 0</td></tr>
+<tr><td><b>Lmax</b></td><td>致死率上界</td><td>参数表</td><td>致死率的绝对上限，默认 <b>0.90</b>。保证任何情况下仍有 ≥10% 的损失转为伤兵</td></tr>
+</tbody>
+</table>
+
+<h3>1.3 三个必须写死的口径</h3>
+<ol>
+<li><b>L 是派生值，不入存档</b>。每次读取实时计算（属性动态变化的既有前提），旧存档无需迁移字段。</li>
+<li><b>L 只决定"结构"，不决定"总量"</b>。改动 L 不改变任何一方的损失总量，只改变死亡与伤兵的构成。这是本模块与攻击力公式的边界，也是出问题时能快速定位是哪一侧的责任分界。</li>
+<li><b>旧的 <code>InjuryChance</code> 在 v0.1 不参与计算</b>。140 个兵种的伤兵几率（20/25/30/35/40/100/0）字段保留但失效，避免在 Q1 之外引入第二个未确认变量。是否把它改造成"兵种致死率偏置"放到 M4 再议——<b>这一条会让 23 个伤兵几率=100 的营寨/工事类强度发生明显变化，见 5.4</b>。</li>
+</ol>
+
+<h2 id="s2"><span class="num">02</span>k / Lmin / Lmax 的建议初值与推导</h2>
+
+<p>三个参数不是各自独立拍出来的，标定链条是：<b>先定"新版本要不要改变死伤结构"（政策），再定 k（水位），最后定 Lmin/Lmax（护栏）</b>。</p>
+
+<h3>2.1 标定前提：先不改变死伤结构</h3>
+<p>如果 1.27 同时改了"总损失总量"（Q3）和"死伤结构"，一旦手感出问题就无法判断是哪一项造成的。因此 v0.1 的标定目标是：<b>让新口径下的死亡占比，尽量贴近现版本的死亡占比</b>。</p>
+<p>现版本的死亡占比是可算的：总损失 = <code>damage + damage×InjuryChance/100</code>，所以死亡占比 = <code>1 ÷ (1 + InjuryChance/100)</code>。现库 140 个兵种的实测分布：</p>
+<table>
+<thead><tr><th>伤兵几率</th><th class="num">兵种数</th><th class="num">现行死亡占比</th><th>典型兵种</th></tr></thead>
+<tbody>
+<tr><td>20</td><td class="num">2</td><td class="num">83.3%</td><td>冲车、扶余步兵</td></tr>
+<tr><td>25</td><td class="num">6</td><td class="num">80.0%</td><td>步兵、弓手、走舸、运兵船、运输兵</td></tr>
+<tr><td>30</td><td class="num">35</td><td class="num">76.9%</td><td>刀兵、戟兵、射手、弩兵</td></tr>
+<tr><td>35</td><td class="num">64</td><td class="num">74.1%</td><td>骑兵、轻骑、游骑兵（数量最多的一档）</td></tr>
+<tr><td>40</td><td class="num">9</td><td class="num">71.4%</td><td>重骑、突击重骑、虎豹骑</td></tr>
+<tr><td>100</td><td class="num">23</td><td class="num">50.0%</td><td>营寨/城塞/箭楼等工事类</td></tr>
+<tr><td>0</td><td class="num">1</td><td class="num">100%</td><td>贼兵</td></tr>
+</tbody>
+</table>
+<p class="small">结论：<b>野战兵种（116 个）的现行死亡占比被压在 71%~83% 这个窄带里，中位数 74.1%</b>。这就是 k 的标定靶心。工事类（50%）与贼兵（100%）是特例，单独看。</p>
+
+<h3>2.2 k 的推导</h3>
+<p>以最常见的阵容作为基准点：<b>中坚武将</b>（统65 / 武70 / 智60 + 1 名副将）→ <code>G = (65+60)×2 + (60+0)/2 = 280</code>；<b>最常见兵种</b>按防御中位数（≈960）附近取 870~1050 区间。</p>
+<p>在这一基准点上解 <code>k × D ÷ (D + 280) ≈ 现行死亡占比</code>，对 116 个野战兵种做最小二乘：</p>
+<table>
+<thead><tr><th class="num">k</th><th class="num">平均绝对偏差（116 野战兵种）</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="num">0.90</td><td class="num">5.99 pp</td><td>整体偏"保兵"，骑兵系偏离最大</td></tr>
+<tr><td class="num">0.92</td><td class="num">4.85 pp</td><td>不敏感区内</td></tr>
+<tr><td class="num"><b>0.95</b></td><td class="num"><b>3.96 pp</b></td><td><b>建议值</b>（最优带 0.95~0.96）</td></tr>
+<tr><td class="num">0.98</td><td class="num">4.02 pp</td><td>不敏感区内</td></tr>
+<tr><td class="num">1.00</td><td class="num">4.44 pp</td><td>"中性值"：致死率 = 纯防御占比</td></tr>
+<tr><td class="num">1.05</td><td class="num">7.00 pp</td><td>整体偏"致命"，步兵系偏离最大</td></tr>
+</tbody>
+</table>
+<div class="box info">
+<div class="t">k 是"兵种系之间的平衡旋钮"，不是精确物理量</div>
+<p style="margin-bottom:0">
+· 单看步兵（兵防 870、伤兵几率 25、现行 80%）：解出 k = 1.06；<br>
+· 单看骑兵（兵防 1050、伤兵几率 35、现行 74.1%）：解出 k = 0.91。<br>
+两者相差 15%，因为这个公式只有一个 k，却要同时拟合 7 档伤兵几率。<b>取 0.95 等价于"向骑兵系靠、步兵系略微更保兵"</b>（步兵算出 71.9%，比现行 80% 低 8.1pp；骑兵算出 75.0%，比现行 74.1% 高 0.9pp）。如果你要的是"步兵系优先对齐"，把 k 调到 1.06 即可，其余不变。</p>
+</div>
+
+<h3>2.3 Lmin / Lmax 的推导</h3>
+<p>两个护栏各自要挡一种坏结局，推导是"反证"式的：</p>
+<table>
+<thead><tr><th style="width:80px">护栏</th><th style="width:34%">如果不设，会坏成什么样</th><th>取值依据</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>Lmax</b><br>建议 <b>0.90</b></td>
+  <td>兵防极高的单位（营寨 3000、军营 6000、城塞 9000）会算出 86.9%~97.2%，逼近 100% 时<b>伤兵几乎不产出</b>。而"伤兵"是本版本的主打机制：现库有 <b>12 种</b>与伤兵相关的影响种类、<b>46 条</b>影响条目（伤兵几率增加、暴击时敌军伤兵减少、伤兵每天恢复、视野内友军伤兵回复、攻击时夺取敌方伤兵…），逼近 100% 时这些会全部变成死数据</td>
+  <td>取 0.90 表示"任何情况下至少保留 10% 的损失转为伤兵"。现版本最致命的兵种（贼兵，伤兵几率 0）是 100%，所以 90% 仍比它温和，不会削弱"重甲也怕持久战"的表达</td>
+</tr>
+<tr>
+  <td><b>Lmin</b><br>建议 <b>0.45</b></td>
+  <td>顶级武将 + 低防兵种会算出 37.6%（如寨建造 300 防 + G=458），再往下压就意味着"高统高智部队打起来几乎不死人，全靠伤兵回血"，直接退回旧版本"堆某个数值就无敌"的老问题，只是把"堆防御"换成了"堆统智"</td>
+  <td>取 0.45 略低于现行最低的野战水位（50%，即伤兵几率 100 的工事），保证任何阵容都有接近一半的损失是永久性的——战争始终有代价</td>
+</tr>
+</tbody>
+</table>
+
+<h3>2.4 三个参数放在哪、能不能改</h3>
+<table>
+<thead><tr><th style="width:230px">参数</th><th style="width:110px">建议初值</th><th style="width:120px">可调范围</th><th>谁可以改</th></tr></thead>
+<tbody>
+<tr><td><code>LethalRateCoefficient</code>（k）</td><td class="num">0.95</td><td class="num">0.90 ~ 1.06</td><td>数值策划，属于"整体致命度"旋钮</td></tr>
+<tr><td><code>LethalRateMin</code></td><td class="num">0.45</td><td class="num">0.40 ~ 0.50</td><td>仅在设计层改动（涉及"战争代价"的宏观表达）</td></tr>
+<tr><td><code>LethalRateMax</code></td><td class="num">0.90</td><td class="num">0.85 ~ 0.95</td><td>仅在设计层改动（涉及"伤兵系统是否还有意义"）</td></tr>
+<tr><td><code>DefenceScaleBonusValid</code></td><td class="num">0</td><td class="num">0 / 1</td><td><b>待确认（Q2b）</b>，见 3.2</td></tr>
+</tbody>
+</table>
+
+<h2 id="s3"><span class="num">03</span>与攻击力、规模项、士气、兵种克制的衔接与计算顺序</h2>
+
+<h3>3.1 流水线总图（6 段）</h3>
+<div class="formula">S0  属性重算
+      D_eff = 兵种基本防御 (+ 编制防御，开关控制)
+      G     = (主将统 + 主将智)×2 + (副将统1 + 副将统2)/2
+      A0    = 攻击力           <span class="c">// 公式含规模项，见 Q2，本文件不定义</span>
+
+S1  攻击侧修正（全部乘到"总损失"上）
+      A1 = A0 × 士气系数 × 兵种克制(攻方) × 暴击 × 战法(战斗前) × 溅射系数 × 其他光环
+
+S2  总量侧修正（仍然乘在"总损失"上）
+      A2 = A1 × 兵种克制(受方，≥0.40 封底)
+      A2 = 单次打击软上限(A2)      <span class="c">// 主目标 ≤36% 满编、溅射 ≤22%</span>
+
+S3  致死率（本模块）
+      L = clamp(Lmin, Lmax, k × D_eff ÷ (D_eff + G))
+
+S4  死伤拆分
+      死亡 = round(A2 × L)
+      伤兵 = A2 − 死亡
+
+S5  战后钩子（不改变 A2 总和，只改构成）
+      摧坚等"战后"战法：死亡 → 伤兵 的定向转移
+
+S6  落地
+      Quantity −= 死亡 ; InjuryQuantity += 伤兵</div>
+
+<h3>3.2 与"规模项"（Q2，未定）的关系</h3>
+<p>规模在两处可能生效，<b>必须分开决策，不要合成一个开关</b>：</p>
+<table>
+<thead><tr><th style="width:150px">位置</th><th style="width:120px">状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>攻击侧规模项<br><span class="small">（攻击力公式里加不加 <code>OffencePerScale×编数</code>）</span></td><td><span class="chip c-mod">Q2 待确认</span></td><td>属攻击力模块。本文件只要求：若 Q2 决定"加"，则 A0 含该项；若"不加"，A0 不含。致死率不受影响</td></tr>
+<tr><td>防御侧编制防御<br><span class="small">（D_eff 里加不加 <code>DefencePerScale×编数</code>）</span></td><td><span class="chip c-mod">Q2b 待确认</span></td><td><b>本文件提供开关</b>，默认关闭。开关对齐后对致死率的影响见下表——这不是小数字，必须先定</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>开关状态（5000 人部队）</th><th class="num">致死率平均变化</th><th class="num">最大变化</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>关闭（默认，只用兵种基本防御）</td><td class="num">基准</td><td class="num">—</td><td>200 人和 10000 人的部队，只要兵种相同，致死率一致</td></tr>
+<tr><td>打开（叠加 编制防御）</td><td class="num">+7.3pp（中坚）<br>+9.7pp（顶级）</td><td class="num">+15.1pp / +19.5pp</td><td>大部队的永久损失占比更高。<b>注意方向</b>：因为公式里 D 在分子，编制越大 → 致死率越高</td></tr>
+</tbody>
+</table>
+<p class="small">开关打开会让致死率普遍上升 7~10pp，Lmax 的触发次数从 10 次增到 20+ 次。若最终决定打开，k 必须重新标定（约下调到 0.86 才能维持原有死亡占比）。</p>
+
+<h3>3.3 与"士气"（Q4，未定）的关系</h3>
+<div class="box warn">
+<div class="t">规则：士气只允许进 S1，不允许进 S3（否则同一个变量被算两次）</div>
+<p>方案原文说士气同时降低"攻击"和"防御"。在旧公式里这没问题（攻击作分子、防御作分母，方向一致）。但新公式下，如果士气既压低总损失 A（S1）、又压低致死率 L（进 G 或 D_eff），会出现<b>双重收益</b>：士气 −10%，损失总量 −10%，同时死亡占比再降一截，永久战损可能掉 20%+，士气曲线会非常陡。</p>
+<p style="margin-bottom:0"><b>v0.1 口径：士气系数只乘在 A 上（S1）；G 计算时不乘士气。防御侧的士气表达通过"降低对方的 A"来实现</b>——效果等价，但只计一次。这条与 Q4（士气上限 100/120、阶梯曲线）绑定，Q4 定稿时一并复核。</p>
+</div>
+
+<h3>3.4 与"兵种克制"的关系</h3>
+<p>现版本克制<b>两侧都作用在总量上</b>：攻方加成（&gt;1.75 后收敛）、受方减伤（≥0.40 封底），都是乘在 damage 上。</p>
+<div class="box ok">
+<div class="t">规则：克制全部留在 S1/S2，一律不进入致死率</div>
+<p style="margin-bottom:0">理由：克制是"伤害倍率"，致死率是"伤害构成"。如果克制的加成也提高致死率，那么"骑兵克步兵"会同时变成"骑兵让步兵死得更彻底"，克制关系的强度会被放大一个层级（兵种表 25 格全部要重调）。保持克制只作用于总量，兵种平衡表可以沿用旧口径换算，工作量小得多。</p>
+</div>
+
+<h3>3.5 顺序上必须守住的 6 条不变式</h3>
+<table>
+<thead><tr><th style="width:52px">编号</th><th>不变式</th><th style="width:34%">被破坏后的症状</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>L 只在 S3 算一次，不缓存跨回合</td><td>部队移动后属性变了但面板致死率不变，玩家看到的与实际不符</td></tr>
+<tr><td>R2</td><td>软上限（36%/22%）在 S4 之前</td><td>先拆分再压上限，会导致"死亡被压、伤兵没压"，两侧加不回去</td></tr>
+<tr><td>R3</td><td>死亡 + 伤兵 恒等于总损失</td><td>战报数字对不上，玩家会判定为吞兵</td></tr>
+<tr><td>R4</td><td>暴击在 S1（×1.5），不改 L</td><td>暴击变成"更致命"而不是"更多伤害"，暴击价值被隐性放大</td></tr>
+<tr><td>R5</td><td>战法"战斗前"在 S1，"战斗后"在 S5</td><td>摧坚这类"战后转伤兵"的效果会因在 S1 生效而变成"提高防御"，语义错位</td></tr>
+<tr><td>R6</td><td>地形不参与任何一段（已解耦）</td><td>与 P0-8 的解耦决定冲突</td></tr>
+</tbody>
+</table>
+
+<h2 id="s4"><span class="num">04</span>边界条件与异常处理</h2>
+
+<h3>4.1 判定顺序</h3>
+<div class="formula">输入清洗 → 分母保证 → 计算 → clamp → 取整守恒
+
+1) G 非法（缺失 / NaN / Inf / 负）→ G = 0，记 Warn
+2) D 非法（缺失 / NaN / Inf / ≤ 0）→ D = D_fallback(<span class="k">300</span>)，记 Error
+3) 此时 D &gt; 0 且 G ≥ 0，<b>分母恒 &gt; 0，不会除零</b>；仍保留一条断言
+4) L_raw = k × D ÷ (D + G)
+5) L = clamp(Lmin, Lmax, L_raw)
+6) 总损失 A2 = 0 → 死亡 = 0，伤兵 = 0（跳过第 7 步）
+7) 死亡 = round(A2 × L)；伤兵 = A2 − 死亡</div>
+<p class="small">第 2 步的兜底是<b>唯一的除零防线</b>：只要 D 被清洗成正数，分母就不可能为 0。因此不设"双零 → Lmax"这类分支（那会让"配表漏填"静默变成"该部队最脆弱"，用一个错误掩盖另一个错误）。兜底值 <code>D_fallback=300</code> 取现库最小值，语义是"按最轻的兵种处理"。</p>
+
+<h3>4.2 异常输入实测结果</h3>
+<p class="small">按 4.1 的规则实现，k=0.95 / Lmin=0.45 / Lmax=0.90，D_fallback=300。</p>
+<table>
+<thead><tr><th style="width:150px">输入</th><th class="num" style="width:90px">D</th><th class="num" style="width:90px">G</th><th class="num" style="width:110px">输出 L</th><th>处理说明</th></tr></thead>
+<tbody>
+<tr><td>正常</td><td class="num">870</td><td class="num">280</td><td class="num">71.9%</td><td>区间内，原样输出</td></tr>
+<tr><td>兵防 = 0</td><td class="num">0</td><td class="num">280</td><td class="num">49.1%</td><td>兜底为 300。⚠ 语义分歧，见 4.3</td></tr>
+<tr><td>兵防 &lt; 0（配表错误）</td><td class="num">−100</td><td class="num">280</td><td class="num">49.1%</td><td>同 0 处理（兜底），Error 日志</td></tr>
+<tr><td>武将防御 = 0</td><td class="num">870</td><td class="num">0</td><td class="num">90.0%</td><td>正常计算得 95%，被 Lmax 截断</td></tr>
+<tr><td>双零</td><td class="num">0</td><td class="num">0</td><td class="num">90.0%</td><td>D 兜底 300、G=0 → 原式 95% 被 Lmax 截断</td></tr>
+<tr><td>双负</td><td class="num">−5</td><td class="num">−5</td><td class="num">90.0%</td><td>清洗后同上</td></tr>
+<tr><td>兵防极大（配表错误）</td><td class="num">99999</td><td class="num">280</td><td class="num">90.0%</td><td>原式 94.7% → Lmax 截断，<b>不崩</b></td></tr>
+<tr><td>武将防御极大</td><td class="num">870</td><td class="num">99999</td><td class="num">45.0%</td><td>原式 0.8% → Lmin 截断，<b>不崩</b></td></tr>
+<tr><td>NaN 兵防</td><td class="num">NaN</td><td class="num">280</td><td class="num">49.1%</td><td>走兜底</td></tr>
+<tr><td>NaN 武将防御</td><td class="num">870</td><td class="num">NaN</td><td class="num">90.0%</td><td>G=0 处理</td></tr>
+<tr><td>Inf 兵防</td><td class="num">∞</td><td class="num">280</td><td class="num">49.1%</td><td>走兜底（不返回 Lmax，避免 ∞/∞ = NaN）</td></tr>
+</tbody>
+</table>
+
+<h3>4.3 ⚠ 需要你裁决：兵防 = 0 到底代表什么</h3>
+<p>这是回代时暴露出来的、<b>公式本身无法自己回答</b>的问题，我不替你定：</p>
+<table>
+<thead><tr><th style="width:110px">读法</th><th style="width:130px">应为</th><th>理由</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td><b>A. 配表错误</b>（推荐）</td><td>兜底 300 防<br>→ 49.1%</td><td>现库 140 个兵种<b>没有一个是 0</b>（最低 300），出现 0 只可能是新兵种漏配。用兜底值 + Error 日志能第一时间暴露问题</td><td>若真要做"无甲兵种"，需要专门规则</td></tr>
+<tr><td><b>B. 无甲 = 最脆弱</b></td><td>直接 Lmax<br>→ 90.0%</td><td>语义上"没有护甲"应该死得最多</td><td>配表漏填会被静默当成"无甲兵种"，且与公式方向冲突（见 5.3）</td></tr>
+</tbody>
+</table>
+<p class="small">注意 A/B 都成立的前提是"兵防高 = 更致命"这个方向本身成立。如果 5.3 的裁决改成"兵防入分母"，A/B 的答案会反过来（0 防 → 90%，兜底反而变成削弱）。<b>建议先定 5.3，再定本条。</b></p>
+
+<h3>4.4 取整与守恒</h3>
+<ul>
+<li>比率全程用 <code>double</code>，只在最终人数上取整；<b>死亡用四舍五入（AwayFromZero），伤兵用减法反推</b>，因此两者之和恒等于 A2。</li>
+<li>总损失 1 人、L=45% 时，死亡 = 0、伤兵 = 1，<b>属预期</b>，不做"至少死 1 人"的保底（否则小规模摩擦战会被强行加伤亡）。</li>
+<li>面板显示：致死率/伤兵率保留 1 位小数百分比；死亡/伤兵显示整数。面板与实扣必须同源，不允许面板用一套、结算用另一套。</li>
+</ul>
+
+<h3>4.5 旧数据兼容</h3>
+<ul>
+<li><b>无存档字段变更</b>：L 是派生值。旧存档加载后立即按新公式显示。</li>
+<li><b>兵种表无需立即改数</b>：140 行的 <code>InjuryChance</code> 保留原值但不参与计算，兵种表在 M1 阶段可以完全不动。</li>
+<li><b>已知的观感断裂</b>：老玩家会看到"伤兵几率 25"这个旧字段消失、出现新的"致死率/伤兵率"两栏。UI 需要一次性文案改造，不能只改数值。</li>
+</ul>
+
+<h2 id="s5"><span class="num">05</span>回代验证：现库 140 个兵种</h2>
+
+<p class="small">方法：取 <code>Content/Data/Common/CommonData.json</code> 里 <code>AllMilitaryKinds</code> 全部 140 条的 <code>Defence</code>，对三个武将档位（偏弱 G=140 / 中坚 G=280 / 顶级 G=458）计算 L，共 420 个用例。k=0.95、Lmin=0.45、Lmax=0.90、编制防御关闭。</p>
+
+<h3>5.1 三个武将档位的分布</h3>
+<table>
+<thead><tr><th style="width:210px">武将档位</th><th class="num">最小</th><th class="num">P10</th><th class="num">中位</th><th class="num">P90</th><th class="num">最大</th></tr></thead>
+<tbody>
+<tr><td>偏弱（统40/武35/智30，无副将）G=140</td><td class="num">64.8%</td><td class="num">79.5%</td><td class="num">82.9%</td><td class="num">86.5%</td><td class="num">90.0%</td></tr>
+<tr><td>中坚（统65/武70/智60 + 1 副将）G=280</td><td class="num">49.1%</td><td class="num">68.4%</td><td class="num">73.5%</td><td class="num">79.4%</td><td class="num">90.0%</td></tr>
+<tr><td>顶级（统95/武95/智90 + 2 副将）G=458</td><td class="num">45.0%</td><td class="num">58.1%</td><td class="num">64.3%</td><td class="num">71.8%</td><td class="num">90.0%</td></tr>
+</tbody>
+</table>
+<div class="box ok">
+<div class="t">结论 1：值域与单调性达标</div>
+<ul style="margin-bottom:0">
+<li>420 个用例<b>全部落在 [45%, 90%]</b> 内（140/140 兵种 × 3 档）；</li>
+<li>140 个兵种<b>全部满足"武将越强 → 致死率越低"</b>（G 增加时 L 单调不增）；</li>
+<li>中坚档中位数 73.5%，与现行野战兵种中位数 74.1% 相差 0.6pp——<b>结构保真度达标</b>。</li>
+</ul>
+</div>
+
+<h3>5.2 代表兵种对照（中坚 / 顶级）</h3>
+<table>
+<thead><tr>
+<th style="width:150px">兵种</th><th class="num" style="width:80px">兵防</th>
+<th class="num" style="width:90px">现行死亡占比</th>
+<th class="num" style="width:80px">偏弱</th><th class="num" style="width:80px">中坚</th><th class="num" style="width:80px">顶级</th>
+<th class="num" style="width:90px">中坚偏离现行</th></tr></thead>
+<tbody>
+<tr><td>步兵</td><td class="num">870</td><td class="num">80.0%</td><td class="num">81.8%</td><td class="num">71.9%</td><td class="num">62.2%</td><td class="num">−8.1pp</td></tr>
+<tr><td>弓手</td><td class="num">780</td><td class="num">80.0%</td><td class="num">80.5%</td><td class="num">69.9%</td><td class="num">59.9%</td><td class="num">−10.1pp</td></tr>
+<tr><td>骑兵</td><td class="num">1050</td><td class="num">74.1%</td><td class="num">83.8%</td><td class="num">75.0%</td><td class="num">66.1%</td><td class="num">+0.9pp</td></tr>
+<tr><td>重骑</td><td class="num">1230</td><td class="num">71.4%</td><td class="num">85.3%</td><td class="num">77.4%</td><td class="num">69.2%</td><td class="num">+6.0pp</td></tr>
+<tr><td>走舸</td><td class="num">600</td><td class="num">80.0%</td><td class="num">77.0%</td><td class="num">64.8%</td><td class="num">53.9%</td><td class="num">−15.2pp</td></tr>
+<tr><td>运兵船</td><td class="num">480</td><td class="num">80.0%</td><td class="num">73.5%</td><td class="num">60.0%</td><td class="num">48.6%</td><td class="num">−20.0pp</td></tr>
+<tr><td>运输兵</td><td class="num">450</td><td class="num">80.0%</td><td class="num">72.5%</td><td class="num">58.6%</td><td class="num">47.1%</td><td class="num">−21.4pp</td></tr>
+<tr><td>投石车</td><td class="num">720</td><td class="num">76.9%</td><td class="num">79.5%</td><td class="num">68.4%</td><td class="num">58.1%</td><td class="num">−8.5pp</td></tr>
+<tr><td>寨</td><td class="num">3000</td><td class="num">50.0%</td><td class="num">90.0%</td><td class="num">86.9%</td><td class="num">82.4%</td><td class="num">+36.9pp</td></tr>
+<tr><td>军营</td><td class="num">6000</td><td class="num">50.0%</td><td class="num">90.0%</td><td class="num">90.0%</td><td class="num">88.3%</td><td class="num">+40.0pp</td></tr>
+<tr><td>城塞</td><td class="num">9000</td><td class="num">50.0%</td><td class="num">90.0%</td><td class="num">90.0%</td><td class="num">90.0%</td><td class="num">+40.0pp</td></tr>
+<tr><td>寨建造</td><td class="num">300</td><td class="num">50.0%</td><td class="num">64.8%</td><td class="num">49.1%</td><td class="num">45.0%</td><td class="num">−0.9pp</td></tr>
+</tbody>
+</table>
+
+<div class="box bad">
+<div class="t">结论 2（必须裁决）：兵防的方向是反的</div>
+<p>从这张表能直接看出：<b>兵防越高，致死率越高</b>。</p>
+<ul>
+<li>重骑（1230 防）致死率 77.4%，比运输兵（450 防）的 58.6% <b>高出 18.8pp</b>——等于"打重甲部队死的人更多、打木船死的人更少"；</li>
+<li>方向检验（中坚档，兵防 450 → 3000）：<code>58.6% → 64.8% → 71.9% → 75.0% → 77.4% → 86.9%</code>，单调<b>递增</b>。</li>
+</ul>
+<p>这与"重甲更耐打"的直觉相反，也与原方案自己的写法相反——原方案是 <code>武将防御 ÷ 兵种基本防御</code>，兵防在<b>分母</b>，护甲是<b>有益</b>的。我在上一轮评审里把"武将防御"从分子挪到分母（修正 Q1 的核心问题），同时把"兵防"从分母挪到了分子，<b>兵防这一侧的方向因此被翻转了</b>。</p>
+<p style="margin-bottom:0"><b>后果是结构性的</b>：在已确认的攻击力公式下，兵防不参与"总损失"计算，它唯一的作用就是抬高致死率。也就是说<b>当前口径下，兵种防御是一个纯负面属性</b>——重甲兵种唯一的"收益"（不被一击打死）并没有任何入口。请裁决：</p>
+</div>
+
+<h3>5.3 两个候选（我不替你选）</h3>
+<table>
+<thead><tr><th style="width:150px">方案</th><th>公式</th><th style="width:26%">验证结果</th><th style="width:22%">代价</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>A. 维持已确认形式</b><br><span class="small">兵防在分子</span></td>
+  <td><code>L = clamp(0.45, 0.90, 0.95 × D ÷ (D + G))</code></td>
+  <td>值域/单调性（对 G）达标；但兵防方向反。<b>兵种防御成为纯负面属性</b></td>
+  <td>需要在设计说明里正面解释"重甲部队损失更『实』、轻装部队更容易只伤不死"，且兵种表的防御值需要重新赋予意义（否则没人愿意用重甲）</td>
+</tr>
+<tr>
+  <td><b>B. 兵防改入分母</b><br><span class="small">引入参考防御 R</span></td>
+  <td><code>L = clamp(0.45, 0.90, k × R ÷ (R + D + G))</code><br><span class="small">按同一标定目标反解得 R≈320、k≈3.41</span></td>
+  <td>方向全部正确：重骑 59.5% &lt; 运输兵 90%；城塞 45%（工事几乎不产生永久损失）；双零 → 90%</td>
+  <td>公式形式变了（多一个参考防御 R），需要重新确认；<b>护栏截断率 17%（24/140）</b>，超过 10% 的验收线</td>
+</tr>
+</tbody>
+</table>
+<p class="small">如果选 B，k/Lmin/Lmax 需要按 2.2 的方法重标一次；上表的 R=320 / k=3.41 是按"中坚步兵 74%、顶级步兵 66%"两个锚点反解出来的，可以直接作为起点。两方案在中坚档的分布对照见附录 C。</p>
+
+<h3>5.4 附带发现：23 个工事类兵种会被显著改变</h3>
+<p>现库有 23 个兵种的伤兵几率配的是 <code>100</code>（营寨、军营、城塞、箭楼、投石台、石兵八阵等工事/器械类）。它们的现行死亡占比是 <b>50%</b>，而在方案 A 下变成 <b>63.9%~77.4%</b>（三档均值）。也就是说：<b>营寨类工事会多死 14~27 个百分点的人</b>。</p>
+<p>这不是致死率公式的错，而是"旧 InjuryChance 不再参与计算"（1.3 第 3 条）带来的必然结果。两个处置方向：① 接受（工事本来就该更"实"地掉人）；② 把这 23 个兵种的伤兵几率改造成"致死率偏置"参数（<code>LethalRateBias</code>，默认 1.0，仅对需要保留旧手感的兵种配置 &lt;1 的偏置）。<b>v0.1 按①处理，②记为 M4 的可选优化项。</b></p>
+
+<h3>5.5 一次完整算例</h3>
+<div class="formula"><span class="c">// 顶级武将（G=458）攻击中坚武将的步兵（D=870），假设总损失已定为 422 人</span>
+D_eff = 870                      <span class="c">// 编制防御关闭</span>
+G     = (95+90)×2 + (90+85)/2 = 370 + 87.5 = 457.5
+L_raw = 0.95 × 870 ÷ (870 + 457.5) = 826.5 ÷ 1327.5 = 0.6227
+L     = clamp(0.45, 0.90, 0.6227) = 62.3%          <span class="c">// 未触发任何护栏</span>
+死亡  = round(422 × 0.6227) = 263
+伤兵  = 422 − 263 = 159
+校验  : 263 + 159 = 422 ✓        伤兵率 = 37.7%</div>
+
+<h2 id="s6"><span class="num">06</span>验收标准</h2>
+<table>
+<thead><tr><th style="width:150px">验收项</th><th style="width:42%">判定条件</th><th>怎么量</th></tr></thead>
+<tbody>
+<tr><td><b>值域</b></td><td>140 个兵种 × 3 个武将档 = 420 用例，输出全部落在 [Lmin, Lmax]</td><td>遍历 <code>AllMilitaryKinds</code> 跑表，断言</td></tr>
+<tr><td><b>单调性（对 G）</b></td><td>同一兵种，G 增大时 L 单调不增；未被 clamp 时严格递减</td><td>同上 420 用例</td></tr>
+<tr><td><b>结构保真</b></td><td>中坚档致死率中位数与现行死亡占比中位数（74.1%）相差 ≤3pp</td><td>同上，取中位数</td></tr>
+<tr><td><b>护栏触发率</b></td><td>clamp 触发用例 ≤ 10%（当前 21/420 = 5%）；若超过，说明 k 或上下限定错了</td><td>统计触发次数</td></tr>
+<tr><td><b>守恒</b></td><td>任意 A2 ≥ 0，死亡 + 伤兵 ≡ A2；A2=0 时两者皆 0；A2=1 时不出现负数</td><td>随机 10 万组 D/G/A2 断言</td></tr>
+<tr><td><b>异常输入</b></td><td>4.2 表中 11 个用例逐个复现，结果一致且无异常抛出</td><td>单元测试（见下）</td></tr>
+<tr><td><b>除零</b></td><td>D 与 G 同时为 0 / 负数 / NaN / Inf 时，不抛异常、不返回 NaN</td><td>同上</td></tr>
+<tr><td><b>面板同源</b></td><td>面板显示的致死率与同一帧实际扣兵所用的 L 位级相等</td><td>埋点对拍</td></tr>
+</tbody>
+</table>
+<div class="box warn">
+<div class="t">前置：需要先有"伤害沙盒"</div>
+<p style="margin-bottom:0">以上验收目前<b>无法执行</b>——仓库没有自动化测试、没有 CI，也没法在云沙箱构建（未装 dotnet）。建议在 M1 一并交付一个<b>无图形界面的控制台入口</b>：输入 (兵种 ID, 主将属性, 副将属性, 总损失)，输出 (D_eff, G, L, 死亡, 伤兵)。上面 8 项验收全部可以在它上面跑，也是后续 Q3/Q4 调参的唯一抓手。</p>
+</div>
+
+<h2 id="s7"><span class="num">07</span>待确认项与本文未覆盖范围</h2>
+
+<h3>7.1 本文范围内、仍需你裁决的 3 个点</h3>
+<table>
+<thead><tr><th style="width:70px">编号</th><th style="width:170px">问题</th><th>为什么必须在 M1 前定</th><th style="width:110px">建议</th></tr></thead>
+<tbody>
+<tr><td><b>Q1b</b></td><td>兵防在分子还是分母（5.3 的方案 A / B）</td><td>决定公式本体。选 B 则 k/Lmin/Lmax 全部重标</td><td>A（沿用已确认形式）需接受方向；B 语义更顺</td></tr>
+<tr><td><b>Q1c</b></td><td>兵防 = 0 代表"配表错误"还是"无甲兵种"</td><td>决定兜底逻辑，直接影响异常处理实现</td><td>按配表错误处理（现库最低 300）</td></tr>
+<tr><td><b>Q2b</b></td><td>D_eff 是否叠加编制防御</td><td>影响致死率 7~10pp，比"攻击力规模项"影响更大</td><td>先关闭，与 Q2 对齐后再开</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 明确不在本文件范围（保留 Q2–Q6，不代拍）</h3>
+<table>
+<thead><tr><th style="width:62px">编号</th><th>待确认项</th><th style="width:44%">与本模块的耦合点</th></tr></thead>
+<tbody>
+<tr><td><b>Q2</b></td><td>攻击力是否计入编制/兵力规模</td><td>只影响 A0（S1 的输入）。定了之后 L 不需要改，但要重跑 5.5 的算例</td></tr>
+<tr><td><b>Q3</b></td><td>总损失基准（是否接受战斗提速约 2 倍）</td><td>影响 A2 的量级。致死率只负责"按比例切分"，A2 变大时死亡与伤兵同步变大</td></tr>
+<tr><td><b>Q4</b></td><td>士气上限 100 / 120 与阶梯曲线</td><td>按 3.3 的口径，士气只进 S1、不进 S3。<b>若你决定士气也要进 S3，本文件需重开一版</b></td></tr>
+<tr><td><b>Q5</b></td><td>战意默认每日回复与上限</td><td>只影响"战法能不能放出来"，进而影响 S1/S5 的修正项是否存在，不影响 L</td></tr>
+<tr><td><b>Q6</b></td><td>特技 2~5 天时长是否保留</td><td>只影响 S5 钩子的排队规则，不影响 L</td></tr>
+</tbody>
+</table>
+
+<h2 id="s8"><span class="num">08</span>附录</h2>
+
+<h3>A. 在线试算器</h3>
+<p class="small">改 D / G / k / Lmin / Lmax 或选一个代表兵种，实时看结果。用于讨论"某个兵种配多少防"时的快速换算（打印时自动隐藏）。</p>
+<div class="calc">
+  <div class="row">
+    <div><label>代表兵种</label>
+      <select id="preset">
+        <option value="870,55">步兵 (D=870)</option>
+        <option value="780,52">弓手 (D=780)</option>
+        <option value="1050,140">骑兵 (D=1050)</option>
+        <option value="1230,140">重骑 (D=1230)</option>
+        <option value="600,50">走舸 (D=600)</option>
+        <option value="480,50">运兵船 (D=480)</option>
+        <option value="450,25">运输兵 (D=450)</option>
+        <option value="720,75">投石车 (D=720)</option>
+        <option value="3000,20">寨 (D=3000)</option>
+        <option value="9000,20">城塞 (D=9000)</option>
+        <option value="300,20">寨建造 (D=300)</option>
+      </select>
+    </div>
+    <div><label>兵防 D_eff</label><input id="D" type="number" value="870" step="10"></div>
+    <div><label>武将防御 G</label><input id="G" type="number" value="280" step="10"></div>
+    <div><label>k</label><input id="k" type="number" value="0.95" step="0.05"></div>
+    <div><label>Lmin</label><input id="lo" type="number" value="0.45" step="0.05"></div>
+    <div><label>Lmax</label><input id="hi" type="number" value="0.90" step="0.05"></div>
+    <div><label>总损失 A2</label><input id="A" type="number" value="422" step="10"></div>
+  </div>
+  <div class="out">
+    <div class="cell hl"><div class="lb">致死率 L</div><div class="vl" id="oL">—</div></div>
+    <div class="cell"><div class="lb">伤兵率</div><div class="vl" id="oW">—</div></div>
+    <div class="cell"><div class="lb">死亡人数</div><div class="vl" id="oD">—</div></div>
+    <div class="cell"><div class="lb">伤兵人数</div><div class="vl" id="oI">—</div></div>
+    <div class="cell"><div class="lb">护栏</div><div class="vl" id="oC" style="font-size:14px;padding-top:5px">—</div></div>
+  </div>
+  <div class="bar"><i id="barD" style="width:0;background:#8c2f24"></i><i id="barI" style="width:0;background:#c9a227"></i></div>
+  <div class="legend"><span style="color:#8c2f24">■</span> 死亡 &nbsp; <span style="color:#c9a227">■</span> 伤兵</div>
+</div>
+
+<h3>B. 回代统计（420 用例）</h3>
+<table>
+<thead><tr><th>指标</th><th class="num">值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>用例总数</td><td class="num">420</td><td>140 兵种 × 3 武将档</td></tr>
+<tr><td>落在 [45%, 90%] 内</td><td class="num">420 / 420</td><td>100%</td></tr>
+<tr><td>对 G 单调不增</td><td class="num">140 / 140</td><td>按兵种统计</td></tr>
+<tr><td>触发 Lmax 的用例</td><td class="num">10</td><td>军营、城塞、寨（兵防 ≥3000）</td></tr>
+<tr><td>触发 Lmin 的用例</td><td class="num">11</td><td>11 个"X建造"（兵防 300）＋ 顶级武将</td></tr>
+<tr><td>护栏触发率</td><td class="num">5.0%</td><td>95% 的场景由公式本体决定</td></tr>
+<tr><td>中坚档中位数 vs 现行</td><td class="num">73.5% vs 74.1%</td><td>差 0.6pp</td></tr>
+<tr><td>野战兵种平均绝对偏差（对现行）</td><td class="num">3.96 pp</td><td>116 个兵种</td></tr>
+</tbody>
+</table>
+
+<h3>C. 方案 A / B 在中坚档的分布对照</h3>
+<table>
+<thead><tr><th style="width:120px">档位</th><th class="num">最小</th><th class="num">P10</th><th class="num">中位</th><th class="num">P90</th><th class="num">最大</th><th class="num">触 Lmin</th><th class="num">触 Lmax</th></tr></thead>
+<tbody>
+<tr><td>A（已确认）</td><td class="num">49.1%</td><td class="num">68.4%</td><td class="num">73.5%</td><td class="num">79.4%</td><td class="num">90.0%</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><td>B（兵防入分母）</td><td class="num">45.0%</td><td class="num">54.4%</td><td class="num">69.8%</td><td class="num">90.0%</td><td class="num">90.0%</td><td class="num">10</td><td class="num">14</td></tr>
+</tbody>
+</table>
+<p class="small">B 的问题：中坚档 <b>24/140 个兵种（17%）被护栏截断</b>（触 Lmin 10 个、触 Lmax 14 个），超过了本文 6 节"护栏触发率 ≤10%"的验收线，护栏从"兜底"变成"常规"。若选 B，Lmax 需要上调、或 k 下调、或 Lmin 下调，三个参数要一起重标。</p>
+
+<h3>D. 变更记录</h3>
+<table>
+<thead><tr><th style="width:80px">版本</th><th style="width:110px">变更</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>v0.1</td><td>初稿</td><td>基于 Q1 确认（有界公式）产出：公式、k/Lmin/Lmax 推导、流水线 6 段与 6 条不变式、11 项异常用例、420 用例回代。<b>回代发现兵防方向问题（Q1b）与兵防=0 语义问题（Q1c），提交裁决</b></td></tr>
+</tbody>
+</table>
+
+<footer>
+  <p>数据来源：<code>Content/Data/Common/CommonData.json</code>（<code>AllMilitaryKinds</code> 140 条，取 Defence / DefencePerScale / MinScale / InjuryChance）。<br>
+  现行死亡占比口径：<code>1 ÷ (1 + InjuryChance/100)</code>，对应 <code>Troop.cs:9943</code> 与 <code>:7949-7954</code> 的"死亡与伤兵叠加"实现。<br>
+  待确认项（Q2–Q6、Q1b、Q1c、Q2b）均未在本文中代替决策，仅给出建议与影响评估。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const ids = ['preset','D','G','k','lo','hi','A'];
+  function calc(){
+    let D = parseFloat($('D').value), G = parseFloat($('G').value);
+    const num = (el, dv) => { const v = parseFloat($(el).value); return isFinite(v) ? v : dv; };
+    const k = num('k', 0.95), lo = num('lo', 0.45), hi = num('hi', 0.90);
+    let A = parseFloat($('A').value);
+    if (!isFinite(A) || A < 0) A = 0;
+    let flag = '未触发';
+    if (!isFinite(G) || G < 0) { G = 0; flag = 'G 兜底=0'; }
+    if (!isFinite(D) || D <= 0) { D = 300; flag = 'D 兜底=300'; }
+    let L = k * D / (D + G);
+    if (L < lo) { L = lo; flag = '截断于 Lmin'; }
+    else if (L > hi) { L = hi; flag = '截断于 Lmax'; }
+    const death = Math.round(A * L);
+    const injury = A - death;
+    $('oL').textContent = (L*100).toFixed(1) + '%';
+    $('oW').textContent = ((1-L)*100).toFixed(1) + '%';
+    $('oD').textContent = death.toLocaleString();
+    $('oI').textContent = injury.toLocaleString();
+    $('oC').textContent = flag;
+    $('oC').style.color = flag === '未触发' ? '#1c6b3c' : '#a15c00';
+    const wd = A > 0 ? (death / A * 100) : 0;
+    $('barD').style.width = wd + '%';
+    $('barI').style.width = (100 - wd) + '%';
+  }
+  ids.forEach(id => $(id).addEventListener('input', calc));
+  $('preset').addEventListener('change', function(){
+    $('D').value = this.value.split(',')[0];
+    calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
