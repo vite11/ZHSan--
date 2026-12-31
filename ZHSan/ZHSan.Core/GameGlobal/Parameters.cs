@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Globalization;
 using System.Xml;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using GameObjects.TroopDetail;
 using Platforms;
 using GameManager;
 using GameDatas;
+using Serilog;
 
 namespace GameGlobal
 {
@@ -348,6 +351,88 @@ namespace GameGlobal
         [DataMember]
         public int ResourceTradeBaseFund = 600;
 
+        #region 1.27 战斗结算参数（M0 新增，六处同步）
+
+        /// <summary>
+        /// 战斗重构总开关（false 时走 1.26 旧公式，用于 A/B 与线上回滚）
+        /// </summary>
+        [DataMember]
+        public bool CombatRefactorEnabled = true;
+
+        /// <summary>
+        /// 伤亡公式的参考防御（替换旧公式中的守方防御）
+        /// </summary>
+        [DataMember]
+        public int CombatReferenceDefence = 1200;
+
+        /// <summary>
+        /// 伤亡基准值（旧公式 1.16 × 500）
+        /// </summary>
+        [DataMember]
+        public float CombatDamageBase = 580f;
+
+        /// <summary>
+        /// 攻击压缩指数（1.0 = 严格线性）
+        /// </summary>
+        [DataMember]
+        public float CombatDamageExponent = 0.62f;
+
+        /// <summary>
+        /// 致死率 50% 对应的防御值
+        /// </summary>
+        [DataMember]
+        public int CombatDeathMidDefence = 1500;
+
+        /// <summary>
+        /// 致死率曲线陡度
+        /// </summary>
+        [DataMember]
+        public float CombatDeathCurveGamma = 1.8f;
+
+        /// <summary>
+        /// 致死率下限
+        /// </summary>
+        [DataMember]
+        public float CombatDeathRateMin = 0.20f;
+
+        /// <summary>
+        /// 致死率上限
+        /// </summary>
+        [DataMember]
+        public float CombatDeathRateMax = 0.90f;
+
+        /// <summary>
+        /// 器械/工事承伤系数
+        /// </summary>
+        [DataMember]
+        public float CombatStructureCasualtyRate = 0.35f;
+
+        /// <summary>
+        /// 每部队同时存在的战法状态上限（M2 使用）
+        /// </summary>
+        [DataMember]
+        public int CombatMaxMethodStates = 3;
+
+        /// <summary>
+        /// 单战法效果条数上限（M2 使用，硬上限 8）
+        /// </summary>
+        [DataMember]
+        public int CombatMaxEffectsPerMethod = 6;
+
+        /// <summary>
+        /// 口径 A（转化型）每次可从阵亡中划转的比例（M2 使用）
+        /// </summary>
+        [DataMember]
+        public float CombatExtraInjuredMaxRate = 0.50f;
+
+        /// <summary>
+        /// 口径 B（追加型）每次追加伤亡占 C_base 的比例（M2 使用）
+        /// </summary>
+        [DataMember]
+        public float CombatExtraDamageMaxRate = 0.30f;
+
+        #endregion
+
         public Parameters () {}
 
         public Parameters(ParametersConfig config)
@@ -519,6 +604,19 @@ namespace GameGlobal
             AdminDistanceFreeRadius = config.AdminDistanceFreeRadius;
             AdminDistanceMaxRate = config.AdminDistanceMaxRate;
             ResourceTradeBaseFund = config.ResourceTradeBaseFund;
+            CombatRefactorEnabled = config.CombatRefactorEnabled;
+            CombatReferenceDefence = config.CombatReferenceDefence;
+            CombatDamageBase = config.CombatDamageBase;
+            CombatDamageExponent = config.CombatDamageExponent;
+            CombatDeathMidDefence = config.CombatDeathMidDefence;
+            CombatDeathCurveGamma = config.CombatDeathCurveGamma;
+            CombatDeathRateMin = config.CombatDeathRateMin;
+            CombatDeathRateMax = config.CombatDeathRateMax;
+            CombatStructureCasualtyRate = config.CombatStructureCasualtyRate;
+            CombatMaxMethodStates = config.CombatMaxMethodStates;
+            CombatMaxEffectsPerMethod = config.CombatMaxEffectsPerMethod;
+            CombatExtraInjuredMaxRate = config.CombatExtraInjuredMaxRate;
+            CombatExtraDamageMaxRate = config.CombatExtraDamageMaxRate;
         }
 
         public ParametersConfig ToConfig()
@@ -692,6 +790,19 @@ namespace GameGlobal
                 AdminDistanceFreeRadius = AdminDistanceFreeRadius,
                 AdminDistanceMaxRate = AdminDistanceMaxRate,
                 ResourceTradeBaseFund = ResourceTradeBaseFund,
+                CombatRefactorEnabled = CombatRefactorEnabled,
+                CombatReferenceDefence = CombatReferenceDefence,
+                CombatDamageBase = CombatDamageBase,
+                CombatDamageExponent = CombatDamageExponent,
+                CombatDeathMidDefence = CombatDeathMidDefence,
+                CombatDeathCurveGamma = CombatDeathCurveGamma,
+                CombatDeathRateMin = CombatDeathRateMin,
+                CombatDeathRateMax = CombatDeathRateMax,
+                CombatStructureCasualtyRate = CombatStructureCasualtyRate,
+                CombatMaxMethodStates = CombatMaxMethodStates,
+                CombatMaxEffectsPerMethod = CombatMaxEffectsPerMethod,
+                CombatExtraInjuredMaxRate = CombatExtraInjuredMaxRate,
+                CombatExtraDamageMaxRate = CombatExtraDamageMaxRate,
             };
         }
 
@@ -699,6 +810,177 @@ namespace GameGlobal
         public Parameters Clone()
         {
             return this.MemberwiseClone() as Parameters;
+        }
+
+        /// <summary>
+        /// 生成 1.27 战斗结算内核使用的参数快照
+        /// </summary>
+        public CombatFormulaSettings GetCombatFormulaSettings()
+        {
+            return new CombatFormulaSettings(
+                CombatRefactorEnabled,
+                CombatReferenceDefence,
+                CombatDamageBase,
+                CombatDamageExponent,
+                CombatDeathMidDefence,
+                CombatDeathCurveGamma,
+                CombatDeathRateMin,
+                CombatDeathRateMax,
+                CombatStructureCasualtyRate);
+        }
+
+        /// <summary>
+        /// 1.27 战斗参数名称（解析、写回与双份 XML 一致性校验共用）
+        /// </summary>
+        private static readonly string[] CombatParameterNames =
+        {
+            "CombatRefactorEnabled", "CombatReferenceDefence", "CombatDamageBase", "CombatDamageExponent",
+            "CombatDeathMidDefence", "CombatDeathCurveGamma", "CombatDeathRateMin", "CombatDeathRateMax",
+            "CombatStructureCasualtyRate", "CombatMaxMethodStates", "CombatMaxEffectsPerMethod",
+            "CombatExtraInjuredMaxRate", "CombatExtraDamageMaxRate"
+        };
+
+        /// <summary>
+        /// 1.27 战法参数（M0 新增，安全解析后按合法区间钳制）
+        /// </summary>
+        private void InitializeCombatParameters(XmlNode node)
+        {
+            var logger = Log.ForContext<Parameters>();
+
+            CombatRefactorEnabled = ReadBoolAttribute(node, "CombatRefactorEnabled", CombatRefactorEnabled, logger);
+            CombatReferenceDefence = ReadIntAttribute(node, "CombatReferenceDefence", CombatReferenceDefence, 1, 100000, logger);
+            CombatDamageBase = ReadFloatAttribute(node, "CombatDamageBase", CombatDamageBase, 0f, 100000f, logger);
+            CombatDamageExponent = ReadFloatAttribute(node, "CombatDamageExponent", CombatDamageExponent, 0.05f, 3f, logger);
+            CombatDeathMidDefence = ReadIntAttribute(node, "CombatDeathMidDefence", CombatDeathMidDefence, 1, 1000000, logger);
+            CombatDeathCurveGamma = ReadFloatAttribute(node, "CombatDeathCurveGamma", CombatDeathCurveGamma, 0.1f, 10f, logger);
+            CombatDeathRateMin = ReadFloatAttribute(node, "CombatDeathRateMin", CombatDeathRateMin, 0f, 1f, logger);
+            CombatDeathRateMax = ReadFloatAttribute(node, "CombatDeathRateMax", CombatDeathRateMax, 0f, 1f, logger);
+            CombatStructureCasualtyRate = ReadFloatAttribute(node, "CombatStructureCasualtyRate", CombatStructureCasualtyRate, 0.01f, 5f, logger);
+            CombatMaxMethodStates = ReadIntAttribute(node, "CombatMaxMethodStates", CombatMaxMethodStates, 1, 8, logger);
+            CombatMaxEffectsPerMethod = ReadIntAttribute(node, "CombatMaxEffectsPerMethod", CombatMaxEffectsPerMethod, 1, 8, logger);
+            CombatExtraInjuredMaxRate = ReadFloatAttribute(node, "CombatExtraInjuredMaxRate", CombatExtraInjuredMaxRate, 0f, 1f, logger);
+            CombatExtraDamageMaxRate = ReadFloatAttribute(node, "CombatExtraDamageMaxRate", CombatExtraDamageMaxRate, 0f, 1f, logger);
+
+            if (CombatDeathRateMin > CombatDeathRateMax)
+            {
+                logger.Warning("战斗参数 CombatDeathRateMin({Min}) 大于 CombatDeathRateMax({Max})，已交换",
+                    CombatDeathRateMin, CombatDeathRateMax);
+                (CombatDeathRateMin, CombatDeathRateMax) = (CombatDeathRateMax, CombatDeathRateMin);
+            }
+
+            ValidateCombatParameterCopies(logger);
+        }
+
+        private static bool ReadBoolAttribute(XmlNode node, string name, bool defaultValue, ILogger logger)
+        {
+            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
+            {
+                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
+                return defaultValue;
+            }
+            if (bool.TryParse(attribute.Value, out bool value)) return value;
+            logger.Warning("游戏参数 {Name}={Raw} 无法解析为布尔值，使用默认值 {Default}", name, attribute.Value, defaultValue);
+            return defaultValue;
+        }
+
+        private static int ReadIntAttribute(XmlNode node, string name, int defaultValue, int min, int max, ILogger logger)
+        {
+            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
+            {
+                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
+                return defaultValue;
+            }
+            if (!int.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out int value))
+            {
+                logger.Warning("游戏参数 {Name}={Raw} 无法解析为整数，使用默认值 {Default}", name, attribute.Value, defaultValue);
+                return defaultValue;
+            }
+            int clamped = Math.Clamp(value, min, max);
+            if (clamped != value) logger.Warning("游戏参数 {Name}={Raw} 超出 [{Min},{Max}]，按 {Clamped} 处理", name, value, min, max, clamped);
+            return clamped;
+        }
+
+        private static float ReadFloatAttribute(XmlNode node, string name, float defaultValue, float min, float max, ILogger logger)
+        {
+            if (node?.Attributes?.GetNamedItem(name) is not XmlNode attribute)
+            {
+                logger.Warning("游戏参数缺少 {Name}，使用默认值 {Default}", name, defaultValue);
+                return defaultValue;
+            }
+            if (!float.TryParse(attribute.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out float value))
+            {
+                logger.Warning("游戏参数 {Name}={Raw} 无法解析为数值，使用默认值 {Default}", name, attribute.Value, defaultValue);
+                return defaultValue;
+            }
+            float clamped = Math.Clamp(value, min, max);
+            if (Math.Abs(clamped - value) > 0.0001f) logger.Warning("游戏参数 {Name}={Raw} 超出 [{Min},{Max}]，按 {Clamped} 处理", name, value, min, max, clamped);
+            return clamped;
+        }
+
+        /// <summary>
+        /// 双份 GameParameters.xml 一致性校验（开发文档 §6.3 E3）
+        /// 运行时只加载一份，另一份是仓库内的源文件；找不到时静默跳过，仅做开发期提醒。
+        /// </summary>
+        private void ValidateCombatParameterCopies(ILogger logger)
+        {
+            try
+            {
+                const string repoCopy = "ZHSan/ZHSan.Core/Content/Data/GameParameters.xml";
+                string[] candidates = { repoCopy, "../" + repoCopy, "../../" + repoCopy, "../../../" + repoCopy };
+                foreach (string candidate in candidates)
+                {
+                    if (!Platform.Current.FileExists(candidate)) continue;
+
+                    XmlDocument document = new XmlDocument();
+                    document.LoadXml(Platform.Current.LoadText(candidate));
+                    XmlNode node = document.FirstChild?.NextSibling;
+                    if (node == null) return;
+
+                    foreach (string name in CombatParameterNames)
+                    {
+                        if (node.Attributes?.GetNamedItem(name) is not XmlNode attribute)
+                        {
+                            logger.Warning("另一份 GameParameters.xml（{Path}）缺少战斗参数 {Name}", candidate, name);
+                            continue;
+                        }
+                        string current = ReadCombatParameterRawValue(name);
+                        if (!string.Equals(attribute.Value.Trim(), current, StringComparison.OrdinalIgnoreCase))
+                        {
+                            logger.Warning("两份 GameParameters.xml 的战斗参数 {Name} 不一致：当前={Current}，{Path}={Other}",
+                                name, current, candidate, attribute.Value);
+                        }
+                    }
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Warning(ex, "双份 GameParameters.xml 战斗参数一致性校验失败（不影响启动）");
+            }
+        }
+
+        /// <summary>
+        /// 读取当前战斗参数的原始字符串（用于双份 XML 比对）
+        /// </summary>
+        private string ReadCombatParameterRawValue(string name)
+        {
+            return name switch
+            {
+                "CombatRefactorEnabled" => CombatRefactorEnabled.ToString(),
+                "CombatReferenceDefence" => CombatReferenceDefence.ToString(),
+                "CombatDamageBase" => CombatDamageBase.ToString(CultureInfo.InvariantCulture),
+                "CombatDamageExponent" => CombatDamageExponent.ToString(CultureInfo.InvariantCulture),
+                "CombatDeathMidDefence" => CombatDeathMidDefence.ToString(),
+                "CombatDeathCurveGamma" => CombatDeathCurveGamma.ToString(CultureInfo.InvariantCulture),
+                "CombatDeathRateMin" => CombatDeathRateMin.ToString(CultureInfo.InvariantCulture),
+                "CombatDeathRateMax" => CombatDeathRateMax.ToString(CultureInfo.InvariantCulture),
+                "CombatStructureCasualtyRate" => CombatStructureCasualtyRate.ToString(CultureInfo.InvariantCulture),
+                "CombatMaxMethodStates" => CombatMaxMethodStates.ToString(),
+                "CombatMaxEffectsPerMethod" => CombatMaxEffectsPerMethod.ToString(),
+                "CombatExtraInjuredMaxRate" => CombatExtraInjuredMaxRate.ToString(CultureInfo.InvariantCulture),
+                "CombatExtraDamageMaxRate" => CombatExtraDamageMaxRate.ToString(CultureInfo.InvariantCulture),
+                _ => string.Empty
+            };
         }
 
         /// <summary>
@@ -902,6 +1184,9 @@ namespace GameGlobal
                 {
                     ResourceTradeBaseFund = int.Parse(tradeBaseFundAttr.Value);
                 }
+
+                // 1.27 战斗参数：安全解析（缺属性只告警并用默认值），随后做数值钳制与双份 XML 一致性校验
+                InitializeCombatParameters(nextSibling);
             }
 
             else
@@ -1159,6 +1444,20 @@ namespace GameGlobal
             element.SetAttribute("AdminDistanceFreeRadius", AdminDistanceFreeRadius.ToString());
             element.SetAttribute("AdminDistanceMaxRate", AdminDistanceMaxRate.ToString());
             element.SetAttribute("ResourceTradeBaseFund", ResourceTradeBaseFund.ToString());
+            // 1.27 战斗参数
+            element.SetAttribute("CombatRefactorEnabled", CombatRefactorEnabled.ToString());
+            element.SetAttribute("CombatReferenceDefence", CombatReferenceDefence.ToString());
+            element.SetAttribute("CombatDamageBase", CombatDamageBase.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatDamageExponent", CombatDamageExponent.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatDeathMidDefence", CombatDeathMidDefence.ToString());
+            element.SetAttribute("CombatDeathCurveGamma", CombatDeathCurveGamma.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatDeathRateMin", CombatDeathRateMin.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatDeathRateMax", CombatDeathRateMax.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatStructureCasualtyRate", CombatStructureCasualtyRate.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatMaxMethodStates", CombatMaxMethodStates.ToString());
+            element.SetAttribute("CombatMaxEffectsPerMethod", CombatMaxEffectsPerMethod.ToString());
+            element.SetAttribute("CombatExtraInjuredMaxRate", CombatExtraInjuredMaxRate.ToString(CultureInfo.InvariantCulture));
+            element.SetAttribute("CombatExtraDamageMaxRate", CombatExtraDamageMaxRate.ToString(CultureInfo.InvariantCulture));
 
             document.AppendChild(element);
 

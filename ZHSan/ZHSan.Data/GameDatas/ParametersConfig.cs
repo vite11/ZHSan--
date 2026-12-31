@@ -338,4 +338,73 @@ public class ParametersConfig
     public float AdminDistanceMaxRate { get; set; } = 0.30f;
 
     public int ResourceTradeBaseFund { get; set; } = 600;
+
+    #region 1.27 战斗结算参数
+
+    /// <summary>
+    /// 战斗重构总开关
+    /// </summary>
+    public bool CombatRefactorEnabled { get; set; } = true;
+
+    /// <summary>
+    /// 伤亡公式的参考防御
+    /// </summary>
+    public int CombatReferenceDefence { get; set; } = 1200;
+
+    /// <summary>
+    /// 伤亡基准值
+    /// </summary>
+    public float CombatDamageBase { get; set; } = 580f;
+
+    /// <summary>
+    /// 攻击压缩指数
+    /// </summary>
+    public float CombatDamageExponent { get; set; } = 0.62f;
+
+    /// <summary>
+    /// 致死率 50% 对应的防御值
+    /// </summary>
+    public int CombatDeathMidDefence { get; set; } = 1500;
+
+    /// <summary>
+    /// 致死率曲线陡度
+    /// </summary>
+    public float CombatDeathCurveGamma { get; set; } = 1.8f;
+
+    /// <summary>
+    /// 致死率下限
+    /// </summary>
+    public float CombatDeathRateMin { get; set; } = 0.20f;
+
+    /// <summary>
+    /// 致死率上限
+    /// </summary>
+    public float CombatDeathRateMax { get; set; } = 0.90f;
+
+    /// <summary>
+    /// 器械/工事承伤系数
+    /// </summary>
+    public float CombatStructureCasualtyRate { get; set; } = 0.35f;
+
+    /// <summary>
+    /// 每部队同时存在的战法状态上限
+    /// </summary>
+    public int CombatMaxMethodStates { get; set; } = 3;
+
+    /// <summary>
+    /// 单战法效果条数上限
+    /// </summary>
+    public int CombatMaxEffectsPerMethod { get; set; } = 6;
+
+    /// <summary>
+    /// 转化型额外伤兵比例上限
+    /// </summary>
+    public float CombatExtraInjuredMaxRate { get; set; } = 0.50f;
+
+    /// <summary>
+    /// 追加型额外伤亡比例上限
+    /// </summary>
+    public float CombatExtraDamageMaxRate { get; set; } = 0.30f;
+
+    #endregion
 }

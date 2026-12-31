@@ -5533,7 +5533,16 @@ namespace GameObjects
                 return 0x7fffffff;
             }
             int num2 = this.CriticalStrikeChance - troop.AntiCriticalStrikeChance;
-            if (num2 > 0)
+            if (Session.Parameters.CombatRefactorEnabled)
+            {
+                // 1.27：与实战伤亡口径同步，用 C×L 的期望击杀量评估威胁/收益
+                num = CombatFormula.EstimateAttackCredit(this.Offence, troop.Defence, Session.Parameters.GetCombatFormulaSettings());
+                if (num2 > 0)
+                {
+                    num = (num * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / 100;
+                }
+            }
+            else if (num2 > 0)
             {
                 num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / troop.Defence;
             }
@@ -6949,7 +6958,20 @@ namespace GameObjects
             }
             if (num2 > 0)
             {
-                num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / defence;
+                if (Session.Parameters.CombatRefactorEnabled)
+                {
+                    // 1.27：与新伤亡口径同步，用 C×L 的期望击杀量估算目标价值
+                    num = CombatFormula.EstimateAttackCredit(this.Offence, defence, Session.Parameters.GetCombatFormulaSettings());
+                    num = (num * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / 100;
+                }
+                else
+                {
+                    num = (this.Offence * ((100 + num2) + ((int)((this.ChaosAfterCriticalStrikeChance * num2) / 100f)))) / defence;
+                }
+            }
+            else if (Session.Parameters.CombatRefactorEnabled)
+            {
+                num = CombatFormula.EstimateAttackCredit(this.Offence, defence, Session.Parameters.GetCombatFormulaSettings());
             }
             else
             {
@@ -9917,7 +9939,18 @@ namespace GameObjects
             }
             // 兵种克制减伤封底 0.40（最多减伤 60%），防止顶级特种免疫常规伤害；阶梯攻防差直接由 CommonData 的 MilitaryKinds.json 维护
             float finalDefMult = Math.Max(0.40f, defSubdue);
-            damage = (int)(damage * finalDefMult);
+            bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
+            CombatFormulaSettings combatSettings = combatRefactor ? Session.Parameters.GetCombatFormulaSettings() : default;
+            if (combatRefactor)
+            {
+                // 1.27：克制不再削减伤亡，改由致死率承担；器械/工事走结构承伤系数（开发文档 §3.3 / §3.7）
+                float structureRate = CombatFormula.GetStructureCasualtyRate(this.Army.Kind.Type == MilitaryType.SiegeEquipment, in combatSettings);
+                damage = (int)Math.Round(damage * (double)structureRate, MidpointRounding.AwayFromZero);
+            }
+            else
+            {
+                damage = (int)(damage * finalDefMult);
+            }
 
             // 单次打击伤亡软上限：避免特技+战法+暴击瞬间蒸发整支满编部队（主目标 36% 满编起收敛，范围溅射 22% 满编起收敛）
             int maxScale = this.Army?.Kind?.MaxScale ?? 0;
@@ -9940,21 +9973,62 @@ namespace GameObjects
             {
                 receivedDamage.Damage = 1;
             }
-            receivedDamage.Injury = ((damage + receivedDamage.FireDamage) * this.InjuryChance) / 100;
-            if (receivedDamage.Critical && (receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike < this.InjuryChance))
+            if (combatRefactor)
             {
-                receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike);
+                // 1.27：死亡/伤兵拆分 —— 先按防御算致死率，再只对死亡取整一次，伤兵用减法（开发文档 §3.2 ③）
+                int effectiveDefence = receivedDamage.DefenceAfterPierce > 0 ? receivedDamage.DefenceAfterPierce : this.Defence;
+                float lethalRate = CombatFormula.CalculateLethalRate(
+                    effectiveDefence, in combatSettings, CombatFormula.GetDefenceSubdueLethalityMultiplier(finalDefMult));
+                receivedDamage.LethalRate = lethalRate;
+                CombatFormula.SplitCasualty(receivedDamage.Damage + receivedDamage.FireDamage, lethalRate, out _, out int injured);
+                float injuryScale = GetInjuryScaleOfAttacker(receivedDamage);
+                if (injuryScale < 1f)
+                {
+                    injured = (int)(injured * injuryScale);
+                }
+                receivedDamage.Injury = injured;
             }
-            else if (receivedDamage.SourceTroop.attackInjuryRate < this.InjuryChance)
+            else
             {
-                receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.attackInjuryRate);
+                // 1.26 旧口径：伤兵比例来自兵种 InjuryChance（已退役，仅供回滚分支使用）
+                receivedDamage.Injury = ((damage + receivedDamage.FireDamage) * this.InjuryChance) / 100;
+                if (receivedDamage.Critical && (receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike < this.InjuryChance))
+                {
+                    receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.RateOfInjuryOnCriticalStrike);
+                }
+                else if (receivedDamage.SourceTroop.attackInjuryRate < this.InjuryChance)
+                {
+                    receivedDamage.Injury = (int)(receivedDamage.Injury * receivedDamage.SourceTroop.attackInjuryRate);
+                }
             }
             if (receivedDamage.Injury > receivedDamage.DestinationTroop.Quantity)
             {
                 receivedDamage.Injury = receivedDamage.DestinationTroop.Quantity;
             }
+            if (receivedDamage.Injury < 0)
+            {
+                receivedDamage.Injury = 0;
+            }
             ExtensionInterface.call("TroopReceiveAttackDamage", new Object[] { Session.Current.Scenario, this, receivedDamage });
             return receivedDamage;
+        }
+
+        /// <summary>
+        /// 攻方“敌军伤兵率”修正（影响类型 351/6505）：新口径下折算为伤兵段的缩放，
+        /// 相当于把部分伤员改判为阵亡（总伤亡不变）
+        /// </summary>
+        private static float GetInjuryScaleOfAttacker(TroopDamage damage)
+        {
+            float scale = 1f;
+            if (damage.Critical && damage.SourceTroop.RateOfInjuryOnCriticalStrike < 1f)
+            {
+                scale = damage.SourceTroop.RateOfInjuryOnCriticalStrike;
+            }
+            else if (damage.SourceTroop.attackInjuryRate < 1f)
+            {
+                scale = damage.SourceTroop.attackInjuryRate;
+            }
+            return scale;
         }
 
         public void ReceiveFireDamage(float scale)
@@ -11512,7 +11586,19 @@ namespace GameObjects
 
             if ((architecture.BelongedFaction != null) && !this.AirOffence)
             {
-                float counterDamage = (((architecture.Endurance + architecture.Morale) * this.Army.Kind.ArchitectureCounterDamageRate) * 15f) / ((float)this.Defence);
+                bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
+                CombatFormulaSettings combatSettings = combatRefactor ? Session.Parameters.GetCombatFormulaSettings() : default;
+                float counterDamage;
+                if (combatRefactor)
+                {
+                    // 1.27（§3.4）：去掉攻方防御的减伤作用，改用常量参考防御
+                    counterDamage = CombatFormula.CalculateArchitectureCounterCasualty(
+                        architecture.Endurance, architecture.Morale, this.Army.Kind.ArchitectureCounterDamageRate, in combatSettings);
+                }
+                else
+                {
+                    counterDamage = (((architecture.Endurance + architecture.Morale) * this.Army.Kind.ArchitectureCounterDamageRate) * 15f) / ((float)this.Defence);
+                }
                 if (this.Army.KindID == 30 && this.HasNearbyFriendlyWellTower())
                 {
                     counterDamage *= (1f - EngineerBlueprint.WellTowerCoverCounterReduction);
@@ -11522,7 +11608,17 @@ namespace GameObjects
                 {
                     damage.CounterDamage = this.Quantity;
                 }
-                damage.CounterInjury = (damage.CounterDamage * this.InjuryChance) / 100;
+                if (combatRefactor)
+                {
+                    // 反击伤亡同样按攻方防御计算致死率拆分（开发文档 §3.4）
+                    float lethalRate = CombatFormula.CalculateLethalRate(this.Defence, in combatSettings);
+                    CombatFormula.SplitCasualty(damage.CounterDamage, lethalRate, out _, out int counterInjured);
+                    damage.CounterInjury = counterInjured;
+                }
+                else
+                {
+                    damage.CounterInjury = (damage.CounterDamage * this.InjuryChance) / 100;
+                }
             }
             int num2 = (2 + (damage.Critical ? 1 : 0)) + (this.CombatMethodApplied ? 1 : 0);
             this.IncreaseAttackExperience(num2 * 2);
@@ -11558,10 +11654,16 @@ namespace GameObjects
                     this.PreAction = TroopPreAction.Ambush;
                 }
             }
+            bool combatRefactor = Session.Parameters.CombatRefactorEnabled;
             if (troop.Defence <= 0)
             {
-                damage.Damage = troop.Quantity;
-                return damage;
+                if (!combatRefactor)
+                {
+                    damage.Damage = troop.Quantity;
+                    return damage;
+                }
+                // 1.27（B1）：D≤0 不再直接全灭，改为 D_eff=1 结算致死率（L→上限），伤亡仍按新公式计算
+                damage.DefenceAfterPierce = CombatFormula.MinEffectiveDefence;
             }
             int defence = troop.Defence;
             if ((this.BaseDefenceConsidered > 0) && (this.DefenceConsidered > 0))
@@ -11626,7 +11728,21 @@ namespace GameObjects
                 }
             }
             //int num4 = (int) (((damage.SourceOffence * 500) * Session.Parameters.TroopDamageRate) / ((float) defence));
-            int num4 = (int)(Math.Pow(damage.SourceOffence / (float)defence, 0.62) * 1.16 * 500 * Session.Parameters.TroopDamageRate);
+            int num4;
+            if (combatRefactor)
+            {
+                // 1.27 新口径：C 只取决于攻击力与常量参考防御，守方防御不再参与（开发文档 §3.2）
+                // 破防/无视防御压低的 D_eff 交给 ReceiveAttackDamage 折算致死率
+                num4 = CombatFormula.CalculateCasualty(damage.SourceOffence, Session.Parameters.GetCombatFormulaSettings(), Session.Parameters.TroopDamageRate);
+                if (damage.DefenceAfterPierce <= 0)
+                {
+                    damage.DefenceAfterPierce = defence;
+                }
+            }
+            else
+            {
+                num4 = CombatFormula.CalculateLegacyCasualty(damage.SourceOffence, defence, Session.Parameters.TroopDamageRate);
+            }
             float offSubdue = 1f;
             switch (troop.Army.Kind.Type)
             {
@@ -13660,7 +13776,10 @@ namespace GameObjects
         {
             get
             {
-                long basePower = (long)this.Offence + this.Defence;
+                // 1.27：防御不再减伤，战力评估提高攻击权重（O×2 + D），其余倍率不变
+                long basePower = Session.Parameters.CombatRefactorEnabled
+                    ? (long)this.Offence * 2 + this.Defence
+                    : (long)this.Offence + this.Defence;
                 long multiplier = 1L
                     + (this.CurrentArchitecture != null && this.CurrentArchitecture.Endurance > 0 ? 10 : 0)
                     + this.TroopIntelligence / 2 + this.Quantity / 500 + this.Combativity / 4 + this.Leader.TitleFightingMerit
