@@ -28,6 +28,16 @@ namespace GameObjects
         public Troop DestinationTroop;
         public int FireDamage;
         public int Injury;
+
+        /// <summary>
+        /// 破防/无视防御后用于计算致死率的有效防御 D_eff（0 = 使用受击方当前防御）
+        /// </summary>
+        public int DefenceAfterPierce;
+
+        /// <summary>
+        /// 本次结算使用的致死率 L（1.27 新口径，用于战报/沙盒对照，不参与后续计算）
+        /// </summary>
+        public float LethalRate;
         public bool OnFire;
         public int SourceMoraleChange;
         public int SourceOffence;

@@ -1,5 +1,6 @@
 ﻿using GameDatas;
 using GameEnums;
+using GameManager;
 using GameObjects.Animations;
 using GameObjects.ArchitectureDetail;
 using GameObjects.Conditions;
@@ -357,6 +358,8 @@ namespace GameObjects
 
                 Current.AllTerrainDetails = terrainDetails.Select(x => new TerrainDetail(x)).ToDictionary(x => x.ID);
                 Current.AllCombatMethods = combatMethods.Select(x => new CombatMethod(x)).ToDictionary(x => x.ID);
+                // 1.27 M0：加载期校验战法三阶段/效果配置，非法效果只告警不生效（不影响战斗流程）
+                CombatMethodEffectValidator.Validate(Current.AllCombatMethods.Values, Session.Parameters.CombatMaxEffectsPerMethod, logger);
                 Current.AllStunts = stunts.Select(x => new Stunt(x)).ToDictionary(x => x.ID);
                 Current.AllTechniques = techniques.Select(x => new Technique(x)).ToDictionary(x => x.ID);
                 Current.AllSkills = skills.Select(x => new Skill(x)).ToDictionary(x => x.ID);

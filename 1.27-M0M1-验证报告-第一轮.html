@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>《中华三国志》1.27 战斗重构 M0+M1 独立验证报告</title>
+<style>
+  :root { --ok:#1a7f37; --bad:#c1121f; --warn:#9a6700; --line:#d8dee4; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:#1f2328; line-height:1.65; background:#fff; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+  header { background:linear-gradient(135deg,#1f2937,#374151); color:#fff; padding:34px 0 26px; margin-bottom:28px; }
+  header h1 { margin:0 0 8px; font-size:26px; letter-spacing:.5px; }
+  header .meta { font-size:13px; opacity:.85; }
+  h2 { font-size:20px; margin:38px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:13.5px; }
+  th,td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--bg); font-weight:600; white-space:nowrap; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code { background:#eef1f4; padding:1px 5px; border-radius:4px; font-size:12.5px; font-family:ui-monospace,Consolas,monospace; }
+  pre { background:#0d1117; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:12.5px; line-height:1.55; }
+  pre code { background:none; padding:0; color:inherit; }
+  .pass { color:var(--ok); font-weight:700; }
+  .fail { color:var(--bad); font-weight:700; }
+  .warn { color:var(--warn); font-weight:700; }
+  .box { border-left:4px solid #0969da; background:#f1f6fd; padding:12px 16px; margin:16px 0; border-radius:0 6px 6px 0; }
+  .box.warnbox { border-color:#bf8700; background:#fff8e5; }
+  .box.badbox { border-color:#cf222e; background:#fff0f0; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .t-pass { background:#dafbe1; color:#116329; }
+  .t-fail { background:#ffebe9; color:#a40e26; }
+  .t-warn { background:#fff8c5; color:#7d4e00; }
+  .t-na   { background:#eaeef2; color:#57606a; }
+  ul,ol { margin:8px 0 8px; padding-left:24px; }
+  li { margin:4px 0; }
+  .small { font-size:12.5px; color:#57606a; }
+  .kpi { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0; }
+  .kpi div { flex:1 1 160px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--bg); }
+  .kpi b { display:block; font-size:22px; line-height:1.2; }
+  .kpi span { font-size:12.5px; color:#57606a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>《中华三国志》1.27 战斗重构 M0+M1 独立验证报告</h1>
+    <div class="meta">
+      验证对象：基线 <code>43849b19</code> + <code>m0m1.patch</code>（sha256 de631cdf…c0b8，132,358 B，23 文件）　|　
+      口径基准：<code>1.27战斗重构开发文档.md</code>（1303 行，MD5 ed8ad04c…e55c）<br>
+      验证方式：独立检出 + 构建 + 沙盒全命令实跑 + 不引用实现代码的公式复算　|　
+      只做验证：未修改实现、未提交、未推送
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>0. 结论摘要</h2>
+
+<div class="kpi">
+  <div><b class="pass">PASS</b><span>M1 结算内核（C / L / 死伤拆分）</span></div>
+  <div><b class="pass">7/7</b><span>§3.9 锚点（C 最大偏差 0.5%）</span></div>
+  <div><b class="pass">PASS</b><span>M0 参数与配置（六处同步 + 双 XML）</span></div>
+  <div><b class="warn">12 项</b><span>问题与风险（0 项阻断）</span></div>
+</div>
+
+<p><b>总判定：M0 与 M1 的<b>实现</b>与<b>公式口径</b>均通过验证，可进入 M2。</b>
+但有三类需要处理的问题：（1）开发文档 §3.9 锚点表本身有 2 处算术错误、1 处 C 偏差，且沙盒自检不校验 Kd/Wi 列，错误被 PASS 掩盖；
+（2）AI 侧三处调用虽共用同一内核，但 AI 评分<b>未纳入器械承伤 0.35 与防御侧克制</b>，对 29 个器械目标系统性高估 2.89 倍；
+（3）<code>FightingForce</code> 权重改动的实际幅度中位数 +9.4%、最大 +16.2%，<b>64/140 个兵种超过文档 R9 的 ≤10% 护栏</b>，代码内无护栏。</p>
+
+<table>
+  <tr><th style="width:150px">验证域</th><th style="width:80px">结论</th><th>依据（证据）</th></tr>
+  <tr><td>补丁可应用性 / 包完整性</td><td><span class="tag t-pass">PASS</span></td><td><code>git apply --check</code> 无输出；23 文件 = 9 改 + 14 新；新增 2410 行 / 删除 16 行，与构建运行说明 §1 完全一致；包内无 bin/obj</td></tr>
+  <tr><td>编译（Core / CombatLab / DesktopGL）</td><td><span class="tag t-pass">PASS</span></td><td>三工程均 0 错误；Core 90 条既有警告、新增文件 0 警告；DesktopGL 0 警告 0 错误</td></tr>
+  <tr><td>M0 参数（13 项六处同步）</td><td><span class="tag t-pass">PASS</span></td><td>字段 / 配置类 / 构造映射 / 解析 / SaveToXml / 两份 XML 均在；两份 XML 13 项取值逐一相同</td></tr>
+  <tr><td>M0 加载校验（Effects / Target）</td><td><span class="tag t-pass">PASS</span><span class="tag t-warn">低危缺口</span></td><td>校验器已接入 <code>CommonData.Init()</code>；但现库 108 条战法均无 Effects/Target，校验实际未触发；Target 校验被 Effect 判空短路（见 P9）</td></tr>
+  <tr><td>M1 数值 N1 锚点</td><td><span class="tag t-pass">PASS</span></td><td>7/7，C 偏差 ≤0.5%（容差 ±5%），L 偏差 ≤0.1pp；独立 Python 复算与沙盒逐位一致</td></tr>
+  <tr><td>M1 数值 N2 / N3 / N5</td><td><span class="tag t-pass">PASS</span></td><td>C 恒 191（D=300→3000）；L 单调不增；Kd+Wi=C 且兵力扣减=C；克制死亡差 60.6% ≥30%</td></tr>
+  <tr><td>M1 额外指标 N4 / N6</td><td><span class="tag t-pass">PASS</span></td><td>单次 1.24%（要求 1–2%）、10 回合 12.4%（要求 10–20%）；大盾可恢复率 37.1%→66.9%（+29.8pp，要求 ≥25pp）</td></tr>
+  <tr><td>三处调用是否同口径</td><td><span class="tag t-pass">同内核</span><span class="tag t-warn">不同输入</span></td><td>三处共用 <code>CalculateCasualty/CalculateLethalRate</code>；但 AI 两处漏掉结构承伤与克制致死修正，量级对器械高估 2.89×（见 §5）</td></tr>
+  <tr><td>回滚开关（C1）</td><td><span class="tag t-na">仅代码审查</span></td><td><code>CombatRefactorEnabled=false</code> 分支逐字保留 1.26 表达式；无运行时可比对</td></tr>
+  <tr><td>实机 / 存档 / 跨平台</td><td><span class="tag t-na">无法验证</span></td><td>仓库无 <code>CommonData.dat</code>（0 个 .dat 被跟踪），游戏在 <code>CommonData.Init()</code> 处抛 <code>DirectoryNotFound</code>；详见 §6</td></tr>
+</table>
+
+<h2>1. 验证环境与范围</h2>
+
+<table>
+  <tr><th style="width:170px">项目</th><th>取值</th></tr>
+  <tr><td>仓库 / 基线</td><td><code>vite11/ZHSan--</code>，<code>master</code> 提交 <code>43849b19</code>；检出到本地分支 <code>review/1.27-m0m1</code></td></tr>
+  <tr><td>补丁</td><td><code>m0m1.patch</code>，132,358 B，sha256 校验一致；<code>git apply</code> 干净应用</td></tr>
+  <tr><td>SDK</td><td>.NET 9.0.321（<code>/home/trae/dotnet</code>），NuGet 离线缓存可用</td></tr>
+  <tr><td>构建产物</td><td>ZHSan.Core / ZHSan.CombatLab / ZHSan.DesktopGL 全部 0 错误</td></tr>
+  <tr><td>独立复算</td><td>Python 3.13 脚本仅读取 <code>Content/Data/Common/CommonData.json</code> 原始数值，按文档 §3.2 公式复算，<b>不 import 实现代码</b></td></tr>
+  <tr><td>未覆盖</td><td>M2 三阶段/状态/账本、M3 108 战法数据、M4 UI/AI/战报、实机对局、旧档迁移、Android/iOS</td></tr>
+</table>
+
+<h2>2. 复现步骤（可直接执行）</h2>
+
+<pre><code># 1) 检出基线并应用补丁（不提交）
+cd /workspace/ZHSan-nqnc49cb
+git checkout -b review/1.27-m0m1 43849b19
+git apply --check /home/trae/1.27-combat/m0m1.patch   # 应无输出
+git apply /home/trae/1.27-combat/m0m1.patch
+
+# 2) 构建
+export DOTNET_ROOT=/home/trae/dotnet PATH=/home/trae/dotnet:$PATH
+dotnet build ZHSan/ZHSan.Core/ZHSan.Core.csproj -c Debug          # 0 错误
+dotnet build ZHSan/ZHSan.CombatLab/ZHSan.CombatLab.csproj         # 0 错误
+
+# 3) 沙盒（本次实跑的全部命令）
+dotnet run --project ZHSan/ZHSan.CombatLab -- check --params Content/Data/GameParameters.xml
+dotnet run --project ZHSan/ZHSan.CombatLab -- anchors
+dotnet run --project ZHSan/ZHSan.CombatLab -- list --type 4
+dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 400 --defender 1 --str 90 --cmd 80
+dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 0 --defender 604
+dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 0 --defender 0 --critical
+dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 0 --defender 0 --splash
+dotnet run --project ZHSan/ZHSan.CombatLab -- sweep --attack 200
+dotnet run --project ZHSan/ZHSan.CombatLab -- credit --type 0
+
+# 4) 参数覆盖验证（临时 XML，验证 --params 链路与钳制）
+sed 's/CombatDeathRateMin="0.2"/CombatDeathRateMin="0.3"/' Content/Data/GameParameters.xml &gt; /tmp/p2.xml
+dotnet run --project ZHSan/ZHSan.CombatLab -- duel --attacker 0 --defender 604 --params /tmp/p2.xml
+</code></pre>
+
+<h2>3. §3.9 锚点：沙盒实测 vs 独立复算 vs 文档</h2>
+
+<p>三个来源（沙盒输出、独立 Python 复算、文档表格）逐项对齐。A/D 为按 <code>Troop.RefreshOffence/RefreshDefence</code> 结构（兵力 + 武将 + 平方项，含整数截断）独立算出。</p>
+
+<table>
+  <tr>
+    <th>场景</th><th class="num">A</th><th class="num">D</th><th class="num">C 实测</th><th class="num">C 文档</th><th class="num">ΔC</th>
+    <th class="num">L 实测</th><th class="num">L 文档</th><th class="num">Kd 实测</th><th class="num">Kd 文档</th>
+    <th class="num">Wi 实测</th><th class="num">Wi 文档</th><th>守恒</th>
+  </tr>
+  <tr><td>步兵→步兵</td><td class="num">100</td><td class="num">1113</td><td class="num">124</td><td class="num">124</td><td class="num">0.0%</td><td class="num">63.1%</td><td class="num">63.1%</td><td class="num">78</td><td class="num">78</td><td class="num">46</td><td class="num">46</td><td class="pass">OK</td></tr>
+  <tr><td>骑兵→步兵</td><td class="num">187</td><td class="num">1113</td><td class="num">183</td><td class="num">184</td><td class="num">0.5%</td><td class="num">63.1%</td><td class="num">63.1%</td><td class="num">115</td><td class="num">116</td><td class="num">68</td><td class="num">68</td><td class="pass">OK</td></tr>
+  <tr><td>虎豹骑→弓手</td><td class="num">288</td><td class="num">958</td><td class="num">239</td><td class="num">239</td><td class="num">0.0%</td><td class="num">69.1%</td><td class="num">69.1%</td><td class="num">165</td><td class="num">166</td><td class="num">74</td><td class="num">74</td><td class="pass">OK</td></tr>
+  <tr><td>弓手→重骑</td><td class="num">66</td><td class="num">1443</td><td class="num">96</td><td class="num">96</td><td class="num">0.0%</td><td class="num">51.7%</td><td class="num">51.7%</td><td class="num">50</td><td class="num">50</td><td class="num">46</td><td class="num">46</td><td class="pass">OK</td></tr>
+  <tr><td>步兵→城塞（器械 0.35）</td><td class="num">100</td><td class="num">5827</td><td class="num">43</td><td class="num">43</td><td class="num">0.0%</td><td class="num">20.0%</td><td class="num">20.0%</td><td class="num">9</td><td class="num">9</td><td class="num">34</td><td class="num">34</td><td class="pass">OK</td></tr>
+  <tr><td>步兵（暴击）→步兵</td><td class="num">100</td><td class="num">1113</td><td class="num">186</td><td class="num">186</td><td class="num">0.0%</td><td class="num">63.1%</td><td class="num">63.1%</td><td class="num">117</td><td class="num">118</td><td class="num">69</td><td class="num">69</td><td class="pass">OK</td></tr>
+  <tr><td>步兵（大盾 D×2）→步兵</td><td class="num">100</td><td class="num">2226</td><td class="num">124</td><td class="num">124</td><td class="num">0.0%</td><td class="num">32.9%</td><td class="num">32.9%</td><td class="num">41</td><td class="num">41</td><td class="num">83</td><td class="num">83</td><td class="pass">OK</td></tr>
+</table>
+
+<div class="box warnbox">
+<b>偏差 1（文档侧，非实现缺陷）：文档表格自相矛盾。</b><br>
+① 虎豹骑行 <code>166 + 74 = 240 ≠ C(239)</code>；② 暴击行 <code>118 + 69 = 187 ≠ C(186)</code>。这直接违反文档自己的 N3「Kd + Wi = C」。<br>
+③ 骑兵→步兵 文档 C=184，实算 183：文档中间量按四舍五入（A=188、D=1263），游戏按整数截断（A=187、D=1262），偏差 0.5% 仍在 ±5% 内。<br>
+④ 大盾行 D 文档 2228（=1114×2）vs 实测 2226（=1113×2）。<br>
+<b>另一个关键点：</b>沙盒 <code>anchors</code> 的判定条件只有「C ±5% 且 L ±2pp」，<b>完全不校验 Kd / Wi 列</b>——所以上表 165 vs 166、117 vs 118 都被判 PASS。建议把 Kd/Wi 纳入断言（容差 ±1）并修正文档数字。
+</div>
+
+<h3>3.1 新旧口径量级对照（锚点之外）</h3>
+<p>固定攻方、遍历 140 个守方兵种，比较新 C 与旧 C（旧式 <code>(A/D)^0.62×1.16×500</code>）：</p>
+<table>
+  <tr><th>攻方</th><th class="num">新/旧 C 最小</th><th class="num">中位</th><th class="num">最大</th><th>两端样本</th><th class="num">偏差 &gt;10% 的守方数</th></tr>
+  <tr><td>步兵 A=100</td><td class="num">0.11</td><td class="num">0.97</td><td class="num">1.57</td><td>寨建造(D=194) 旧 384→新 43；运兵船(D=2466) 旧 79→新 124</td><td class="num">65 / 140</td></tr>
+  <tr><td>骑兵 A=187</td><td class="num">0.11</td><td class="num">0.97</td><td class="num">1.56</td><td>同上结构</td><td class="num">64 / 140</td></tr>
+  <tr><td>虎豹骑 A=288</td><td class="num">0.11</td><td class="num">0.97</td><td class="num">1.56</td><td>寨建造 旧 740→新 84；运兵船 旧 153→新 239</td><td class="num">65 / 140</td></tr>
+</table>
+<p class="small">解读：中位数 0.97 说明「整体量级与 1.26 接近」这一说法成立；但那是<b>分布层面的巧合</b>——C 已与守方防御解耦，低防目标（尤其建造形态器械 D=194）承伤跌到旧值的 11%，高防目标升到 1.5 倍。这与文档 G2 的设计目的一致，但应作为 M5 平衡的必查项（见 P6）。</p>
+
+<h2>4. 公式性质与边界（独立复算）</h2>
+<table>
+  <tr><th style="width:250px">检查项</th><th style="width:80px">结论</th><th>实测 / 复算结果</th></tr>
+  <tr><td>C 与守方防御无关（G2）</td><td><span class="tag t-pass">PASS</span></td><td>A=100 固定，D 从 1 扫到 100000，C 恒为 124（集合 {124}）</td></tr>
+  <tr><td>L 随 D 单调不增</td><td><span class="tag t-pass">PASS</span></td><td>200 点采样无回升；钳制边界 D≈442→L=90.0%，D≈3240→L=20.0%，与解析解一致</td></tr>
+  <tr><td>20%~90% 钳制</td><td><span class="tag t-pass">PASS</span></td><td>D=0/1/100/442 → 90.0%；D=5827/9000/100000 → 20.0%；钳制作用于「raw × 致死修正」之后（符合 §3.2②）</td></tr>
+  <tr><td>round 只取整一次</td><td><span class="tag t-pass">PASS</span></td><td>C=1..400 × L=0..1 共 40,400 组合，Kd+Wi≡C、无负值、无越界（<code>SplitCasualty</code> 只对 Kd 取整，Wi 用减法）</td></tr>
+  <tr><td>暴击 / 溅射系数</td><td><span class="tag t-pass">PASS</span></td><td>暴击 124→186（×1.500）、溅射 124→77（×0.621）、暴击+溅射 116；暴击不改 L（63.1% 不变），符合 §3.2</td></tr>
+  <tr><td>克制方向</td><td><span class="tag t-pass">PASS</span></td><td>攻方克制 ×1.3 → C 124→162、L 不变；守方克制系数 0.8 → C 不变、L 63.1%→78.9%；封底 0.40 → 致死修正封顶 2.5×。方向与 §3.3 一致</td></tr>
+  <tr><td>器械结构承伤</td><td><span class="tag t-pass">PASS</span></td><td>城塞 C=124×0.35=43（旧 46/47），L 钳到下限 20%，Kd=9 / Wi=34</td></tr>
+  <tr><td>攻城反击（§3.4）</td><td><span class="tag t-pass">PASS</span></td><td>(Endurance+Morale)=5100、Rate=0.6：新 38 / 旧 41（差 7.3%，文档要求 &lt;10%）；反击伤亡按攻方 D 拆分（<code>CounterInjury</code> 已改为拆分值）</td></tr>
+  <tr><td>D≤0（B1）</td><td><span class="tag t-pass">PASS</span></td><td>旧：直接 <code>Damage=Quantity</code> 全灭；新：<code>DefenceAfterPierce=1</code> → L=90%，C 仍按 A 计算。注：<code>RefreshDefence()</code> 已把防御钳到 ≥1，实际几乎不可达</td></tr>
+  <tr><td>C≤0（B2）/ C&gt;Quantity（B3）</td><td><span class="tag t-pass">PASS</span></td><td>B2 取 1；B3 钳到 Quantity；两处顺序保留 1.26 行为</td></tr>
+  <tr><td>火伤并入拆分（B7）</td><td><span class="tag t-pass">PASS</span><span class="tag t-warn">仅战法火</span></td><td>战法火伤 <code>SplitCasualty(Damage + FireDamage, L)</code>，兵力分别扣减；环境火伤未并入（P7）</td></tr>
+  <tr><td>参数链路（--params / XML）</td><td><span class="tag t-pass">PASS</span></td><td>把 <code>CombatDeathRateMin</code> 改 0.3 后：城塞 L 20%→30%、Kd 9→13，其余不变；XML 参数与内置默认值输出逐字相同</td></tr>
+  <tr><td>确定性</td><td><span class="tag t-pass">PASS</span></td><td><code>check</code> 连续两次输出 diff 为空</td></tr>
+</table>
+
+<h2>5. 三处调用同口径核对（实战 / AI 目标评分 / AI 攻守评分）</h2>
+
+<p>三处确实共用同一内核（<code>CombatFormula.CalculateCasualty</code> + <code>CalculateLethalRate</code>），无第二份公式副本。逐项输入对比：</p>
+
+<table>
+  <tr><th style="width:190px">输入项</th><th>实战 <code>SendAttackDamage/ReceiveAttackDamage</code></th><th>AI 目标评分 <code>GetPureAttackCredit</code></th><th>AI 攻守评分 <code>GetAttackTroopDiscredit</code></th></tr>
+  <tr><td>C 基础</td><td>同内核，乘 <code>TroopDamageRate</code></td><td>同内核，<b>乘 1（忽略 TroopDamageRate）</b></td><td>同内核，乘 1</td></tr>
+  <tr><td>攻方克制（offSubdue，1.75 收敛）</td><td>参与（乘 C）</td><td>参与（在 credit 之后逐兵种乘）</td><td><b>不参与</b>（1.26 亦如此）</td></tr>
+  <tr><td>防御侧克制 1/finalDefMult</td><td>参与（乘 L）</td><td><b>不参与</b></td><td><b>不参与</b></td></tr>
+  <tr><td>器械 M_结构 0.35</td><td>参与（乘 C）</td><td><b>不参与</b></td><td><b>不参与</b></td></tr>
+  <tr><td>破防 D_eff（含 <code>ChanceOfFixDefenceAttack</code> 随机支路）</td><td>参与（<code>DefenceAfterPierce</code>）</td><td>参与固定压防，<b>缺随机支路</b>（1.26 亦缺）</td><td><b>完全不参与</b></td></tr>
+  <tr><td>量级缩放</td><td>—</td><td>×1/8（<code>AICreditScale</code>）</td><td>×1/8 后再 /8（与 1.26 的 8 倍关系一致，<b>不是双除 bug</b>）</td></tr>
+</table>
+
+<h3>5.1 实测偏差</h3>
+<table>
+  <tr><th>场景</th><th class="num">实战 Kd</th><th class="num">AI 估 Kd</th><th class="num">偏差</th><th>说明</th></tr>
+  <tr><td>步兵→步兵（基准）</td><td class="num">78</td><td class="num">78</td><td class="num">1.00×</td><td>无加成时 AI 估 Kd <b>与实战逐人一致</b>（同口径成立）</td></tr>
+  <tr><td>步兵→城塞（器械）</td><td class="num">9</td><td class="num">25</td><td class="num warn">2.78×</td><td>AI 未乘 0.35；29 个器械兵种平均 27.9 vs 80.5 → <b>2.89×</b></td></tr>
+  <tr><td>守方克制 defSubdue=0.4 / 0.6</td><td class="num">112</td><td class="num">78</td><td class="num warn">1.44×</td><td>L 被 90% 上限截断，AI 仍按 63.1% 估</td></tr>
+  <tr><td>守方克制 defSubdue=0.8</td><td class="num">98</td><td class="num">78</td><td class="num">1.26×</td><td>同上</td></tr>
+  <tr><td>守方 defSubdue=1.3（抗性）</td><td class="num">60</td><td class="num">78</td><td class="num">0.77×</td><td>AI 高估收益</td></tr>
+</table>
+
+<p><b>AI 评分量级：</b>基准兵团 目标评分 旧 8 → 新 10（与构建运行说明 §7-5 的「8→10 分」一致）；攻守评分 旧 1 → 新 1（未漂移）。但<b>动态范围显著压缩</b>：步兵攻方 旧 [1, 51] → 新 [3, 14]；虎豹骑攻方 旧 [4, 148] → 新 [6, 27]。原因是 L 被钳制：<b>D&lt;443 与 D&gt;3240 的所有目标在 AI 眼里同分</b>（都是 14 / 都是 3），只有攻方克制系数还能继续区分。</p>
+
+<h2>6. FightingForce 权重（O+D → 2O+D）</h2>
+<p>倍率项未改，故 FF 变化比例恰为 <code>(2O+D)/(O+D)</code>。遍历 140 个兵种（满编/统帅 70/士气 100）：</p>
+<table>
+  <tr><th>统计</th><th class="num">+0.2%（城塞/军营等器械）</th><th class="num">中位 +9.4%</th><th class="num">最大 +16.2%（巨斧力士）</th></tr>
+</table>
+<p><b>文档 R9</b> 要求「保持改动前后 FF 偏差 ≤10%，否则回退权重」。实测 <b>64 / 140 个兵种超过 10%</b>（虎豹骑 +15.8%、武卫骁骑 +16.0%、神刀勇士 +16.0%），代码中无任何护栏或告警。构建运行说明的「战力值约 +8%」只对中位数成立。</p>
+<p class="small">影响面（代码定位）：<code>Troop.cs</code> 的 <code>FightingForce</code> 被 <code>Architecture.cs:9347</code>（&lt;3000 判弱旅）、<code>Architecture.cs:9604</code>（&lt;10000 判需增援）等绝对阈值消费，+8%~+16% 的系统性抬升会让部分部队跨过阈值。</p>
+
+<h2>7. 问题与风险清单</h2>
+
+<table>
+  <tr><th style="width:44px">编号</th><th style="width:56px">等级</th><th style="width:300px">问题</th><th>证据</th><th style="width:260px">建议</th></tr>
+
+  <tr><td>P1</td><td><span class="tag t-warn">中</span></td><td>文档 §3.9 锚点表算术不自洽（2 处 Kd+Wi≠C），骑兵 C 184 与实算 183 不符；沙盒自检不校验 Kd/Wi，错误被判 PASS</td><td>虎豹骑 166+74=240≠239；暴击 118+69=187≠186；<code>Program.cs</code> 第 155 行判定条件只有 C/L</td><td>修正文档 2 处数字与 184→183；<code>anchors</code> 增加 Kd/Wi 断言（±1）</td></tr>
+
+  <tr><td>P2</td><td><span class="tag t-warn">中</span></td><td>AI 两处评分未纳入器械 M_结构 0.35，对 29 个器械目标系统性高估 2.89 倍</td><td><code>Troop.cs:6964</code>、<code>Troop.cs:5539</code> 调 <code>EstimateAttackCredit</code>，后者只用 <code>CalculateCasualty(A)</code> 与 <code>CalculateLethalRate(D)</code>（<code>CombatFormula.cs:192-207</code>）</td><td>给 <code>EstimateKilled</code> 增加与实战同源的 <code>structureRate</code> / <code>lethalityMultiplier</code> 入参</td></tr>
+
+  <tr><td>P3</td><td><span class="tag t-warn">中</span></td><td>AI 评分忽略防御侧克制修正（1/finalDefMult），与实战偏差 0.77~1.44 倍</td><td>同上；实测表 §5.1</td><td>同上；并在 M4 AI 抽样对局中回归</td></tr>
+
+  <tr><td>P4</td><td><span class="tag t-warn">中</span></td><td>AI 目标评分动态范围从 ~50:1 压缩到 ~4.7:1；D&lt;443、D&gt;3240 两个区间内目标同分，AI 失去防御维度区分度</td><td>步兵攻方 旧[1,51]→新[3,14]；虎豹骑 旧[4,148]→新[6,27]</td><td>若需保留区分度，把「期望击杀」与「目标兵力占比」联合评分，或直接改用量纲更细的 float 评分</td></tr>
+
+  <tr><td>P5</td><td><span class="tag t-warn">中</span></td><td><code>FightingForce</code> 64/140 兵种变化 &gt;10%（最大 +16.2%），违反文档 R9 护栏且无告警</td><td><code>Troop.cs:13775-13814</code>；§6 表</td><td>按兵种给出变化表；或改为 <code>O×1.5+D</code> 等更温和权重后再评</td></tr>
+
+  <tr><td>P6</td><td><span class="tag t-warn">中</span></td><td>第 4 处口径未同步：<code>GetCounterStrikeDiscredit</code> 仍用 <code>troop.Offence*100/this.Defence</code>（文档 §5.1 只列了 3 处）</td><td><code>Troop.cs:5822-5839</code>（第 5833 行）</td><td>统一改为 <code>EstimateAttackCredit</code>，或明确标注「本轮不同步」</td></tr>
+
+  <tr><td>P7</td><td><span class="tag t-warn">低</span></td><td>环境火伤 <code>ReceiveFireDamage</code> 仍按 <code>InjuryChance</code> 拆伤兵，与战法火伤（已并入 B7）口径分裂</td><td><code>Troop.cs:10046-10047</code>；构建运行说明 §7-3 已自述</td><td>M2 一并并入致死率口径，或明确写进「本轮已知不一致」</td></tr>
+
+  <tr><td>P8</td><td><span class="tag t-warn">低</span></td><td>建造形态器械承伤骤降：D=194 时旧 384 → 新 43（-89%）；文档只验了城塞（47→43）</td><td>独立复算 + 沙盒 <code>list --type 4</code>（601/603/605 等 D=194）</td><td>实机确认「拆建造中工事」节奏；必要时对建造形态单独配 <code>CasualtyTakenRate</code></td></tr>
+
+  <tr><td>P9</td><td><span class="tag t-warn">低</span></td><td>校验器 <code>ValidateTarget</code> 被「Effects 为空则 continue」短路；未来只配 Target 不配 Effects 时不会被校验。效果字段名 <code>Filter</code> 实现为 <code>TargetFilter</code>；E2「告警 1 条」实际为 13 条</td><td><code>CombatMethodEffectValidator.cs:135-153</code>、<code>CombatMethodEffectConfig.cs:121</code></td><td>把 Target 校验移出 Effects 判空；文档补字段名说明</td></tr>
+
+  <tr><td>P10</td><td><span class="tag t-warn">低</span></td><td>90% 上限会吞掉守方克制增益：defSubdue=0.6 时理论 L=105%，实际仍 90%，与 0.4 无差别</td><td>§4 克制方向实测行</td><td>设计确认是否接受；否则对高致死目标改用「按 Kd 加成」而非 L 乘区</td></tr>
+
+  <tr><td>P11</td><td><span class="tag t-warn">低</span></td><td>沙盒展示缺陷：<code>duel</code> 的「1.26 旧口径」对器械额外乘了 0.35（城塞显示 16，真实旧值 46/47），且乘区行把总系数与分项重复打印（<code>×1.5 ×暴击1.5</code>）</td><td><code>Program.cs:102</code>（乘区行）、<code>Program.cs:333</code>（legacy×0.35）</td><td>改标签为「旧口径参考」并去掉重复系数</td></tr>
+
+  <tr><td>P12</td><td><span class="tag t-na">信息</span></td><td><code>TroopConfig.CombatMethodStates</code> 未新增（属 M2 范围，符合里程碑拆分）；108 条战法数据未改（M3）</td><td>数据核对：108 条战法 0 条含 <code>Phases/Effects/Target</code></td><td>无需处理</td></tr>
+</table>
+
+<h2>8. 本环境无法验证的事项（结论标注前提）</h2>
+<div class="box badbox">
+<b>实机与存档类全部无法验证</b>，原因链已实测：
+<ol>
+<li>仓库 <code>Content</code> 未按 <code>setup.sh</code> 全量布置 → 启动即报 <code>DirectoryNotFoundException: Content/Data/GlobalVariables.xml</code>（<code>PlatformDesktop.cs:256</code> / <code>GlobalVariables.cs:593</code>）；</li>
+<li>手动把 2.4G <code>Content</code> 复制进 <code>bin/Debug/net9.0</code> 后，下一步报 <code>Content/Data/Common/CommonData.dat</code> 缺失（<code>CommonData.cs:286</code>）；</li>
+<li><code>git ls-files | grep -c '\.dat$'</code> = <b>0</b>：该 ZIP 归档（内含 <code>CombatMethods.json</code> 等分片）是仓库外的打包产物，仓库只提供单文件 <code>CommonData.json</code>，无生成工具。</li>
+</ol>
+因此下列项目<b>未验证</b>（不能视为通过）：实机战斗观感、AI 对局与阈值、存档读写与 1.26 旧档迁移（F5/C1 数值）、战报/UI、E2/E3 的启动期日志、E4/E7 性能、Android/iOS、<code>CombatRefactorEnabled=false</code> 的同种子数值一致性（仅代码审查：旧表达式逐字保留）。
+</div>
+
+<h2>9. 下一步手工回归清单（给 M2/M5）</h2>
+<ol>
+<li><b>实机数值回放</b>：满编步兵 1v1 无战法，逐回合记录 C/L/Kd/Wi，对照锚点 124/63.1%/78/46；再验 10 回合累计 12.4%。</li>
+<li><b>器械与工事</b>：城塞（43/20%/9/34）、建造形态（旧 384 → 新 43）各打 3 次，确认拆工事节奏与文档预期一致。</li>
+<li><b>克制双向</b>：给一方加 <code>OffenceRateOnSubdue*</code> 与 <code>DefenceRateOnSubdue*</code>，确认前者只抬 C、后者只抬 L；再测封底 0.40 与 90% 上限的叠加。</li>
+<li><b>大盾</b>：确认 <code>TempRateOfDefence ×2</code> 使 L 63.1%→32.9%，总伤亡不变；M2 改用 P3 转化后核对 F4（误差 ≤1 人）。</li>
+<li><b>攻城反击</b>：城塞反击 38（旧 41），并确认 <code>CounterInjury</code> 按攻方 D 拆分、<code>AirOffence</code> 不触发。</li>
+<li><b>AI 抽样</b>：同一 AI 势力分别以 1.26/1.27 打 10 回合，比较攻击目标分布；重点看是否出现「集体扑器械/建造」的异常偏好（对应 P2/P4）。</li>
+<li><b>战力阈值</b>：抽取 <code>FightingForce</code> 在 3000 / 10000 附近的部队，确认 +8%~+16% 后是否发生「弱旅判定/增援判定」翻转（对应 P5）。</li>
+<li><b>回滚</b>：<code>CombatRefactorEnabled=false</code> 下同种子单次对攻与 1.26 逐位一致（C1）。</li>
+<li><b>参数</b>：删除 XML 中任一 <code>Combat*</code> 属性 → 启动成功并告警；改一份 XML 制造不一致 → 出现「两份 GameParameters.xml 不一致」告警。</li>
+</ol>
+
+<h2>10. 附：与开发自检的偏差</h2>
+<p>本次实跑沙盒输出与<code>构建运行说明.md</code> §5「预期自检结果」<b>逐字一致，0 偏差</b>（N1 7/7、骑兵 183、虎豹骑 239/69.1%、弓手→重骑 96/51.7%、城塞 43/20%/9/34、暴击 186、大盾 124/32.9%/41/83；N2 C=191；N3 累计伤亡 1240、伤兵 442；N5 127 vs 50 差 60.6%）。<br>
+即：<b>开发自检没有夸大</b>。本报告发现的偏差全部落在「文档表格本身」（P1）与「自检覆盖不到的区域」（AI 评分、FightingForce、建造形态器械、环境火伤、第 4 处口径），而不是沙盒或实现算错。</p>
+
+<p class="small" style="margin-top:36px;border-top:1px solid var(--line);padding-top:12px">
+本报告由测试工程师独立完成：代码仅在本地分支 <code>review/1.27-m0m1</code> 上应用补丁用于验证，未修改实现、未提交、未推送；验证脚本位于 <code>/tmp/verify_*.py</code>（临时文件，非交付物）。
+</p>
+
+</div>
+</body>
+</html>
