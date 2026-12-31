@@ -99,6 +99,16 @@ public static class CombatFormula
     public const float MinDefenceSubdueRate = 0.40f;
 
     /// <summary>
+    /// 攻方兵种克制增伤的收敛起点（开发文档 §3.2 M_克制）
+    /// </summary>
+    public const float OffenceSubdueSoftCap = 1.75f;
+
+    /// <summary>
+    /// 超过收敛起点后的边际系数（1.75 之上只按 50% 生效）
+    /// </summary>
+    public const float OffenceSubdueSoftCapRate = 0.50f;
+
+    /// <summary>
     /// 有效防御下限（开发文档 B1）
     /// </summary>
     public const int MinEffectiveDefence = 1;
@@ -157,6 +167,17 @@ public static class CombatFormula
         if (kd > casualty) kd = casualty;
         killed = kd;
         injured = casualty - kd;
+    }
+
+    /// <summary>
+    /// 攻方兵种克制增伤（开发文档 §3.2 的 M_克制）：
+    /// 1.75 以上温和收敛，避免极端叠加拉大最强与最弱鸿沟。
+    /// 实战伤害与 AI 三处评分共用本方法，保证“同口径”。
+    /// </summary>
+    public static float GetOffenceSubdueMultiplier(float rawSubdue)
+    {
+        if (rawSubdue <= OffenceSubdueSoftCap) return rawSubdue;
+        return OffenceSubdueSoftCap + (rawSubdue - OffenceSubdueSoftCap) * OffenceSubdueSoftCapRate;
     }
 
     /// <summary>

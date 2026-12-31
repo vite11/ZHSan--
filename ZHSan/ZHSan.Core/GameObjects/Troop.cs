@@ -7012,32 +7012,35 @@ namespace GameObjects
                 int num5 = (this.ChanceOfOnFire > this.BaseChanceOfOnFire) ? this.ChanceOfOnFire : this.BaseChanceOfOnFire;
                 num = (num * (100 + num5)) / 100;
             }
+            // 攻方兵种克制增伤：与实战共用 §3.2 的 1.75 收敛，避免 AI 高估极端叠加后的收益
+            float offSubdue = 1f;
             switch (troop.Army.Kind.Type)
             {
                 case MilitaryType.Infantry:
-                    num = (int)(num * this.OffenceRateOnSubdueBubing);
+                    offSubdue = this.OffenceRateOnSubdueBubing;
                     break;
 
                 case MilitaryType.Crossbow:
-                    num = (int)(num * this.OffenceRateOnSubdueNubing);
+                    offSubdue = this.OffenceRateOnSubdueNubing;
                     break;
 
                 case MilitaryType.Cavalry:
-                    num = (int)((num * this.OffenceRateOnSubdueQibing) * ((this.RateOfQibingDamage > this.BaseRateOfQibingDamage) ? this.RateOfQibingDamage : this.BaseRateOfQibingDamage));
+                    offSubdue = this.OffenceRateOnSubdueQibing * ((this.RateOfQibingDamage > this.BaseRateOfQibingDamage) ? this.RateOfQibingDamage : this.BaseRateOfQibingDamage);
                     break;
 
                 case MilitaryType.Navy:
-                    num = (int)(num * this.OffenceRateOnSubdueShuijun);
+                    offSubdue = this.OffenceRateOnSubdueShuijun;
                     break;
 
                 case MilitaryType.SiegeEquipment:
-                    num = (int)(num * this.OffenceRateOnSubdueQixie);
+                    offSubdue = this.OffenceRateOnSubdueQixie;
                     if (EngineerBlueprint.IsHeavyAntiSiegeKind(this.Army.KindID))
                     {
-                        num = (int)(num * EngineerBlueprint.HeavyTrebuchetVsSiegeBonus);
+                        offSubdue *= EngineerBlueprint.HeavyTrebuchetVsSiegeBonus;
                     }
                     break;
             }
+            num = (int)(num * CombatFormula.GetOffenceSubdueMultiplier(offSubdue));
             if (troop.IsConstructing)
             {
                 num = (int)(num * 1.5f) + 250;
@@ -11813,13 +11816,8 @@ namespace GameObjects
                     }
                     break;
             }
-            // 兵种克制增伤在 1.75 以上温和收敛，避免极端叠加拉大最强与最弱鸿沟；阶梯兵种攻防直接由 CommonData 的 MilitaryKinds.json 维护
-            float combinedOffMult = offSubdue;
-            if (combinedOffMult > 1.75f)
-            {
-                combinedOffMult = 1.75f + (combinedOffMult - 1.75f) * 0.50f;
-            }
-            num4 = (int)(num4 * combinedOffMult);
+            // 兵种克制增伤在 1.75 以上温和收敛（开发文档 §3.2 M_克制）；阶梯兵种攻防直接由 CommonData 的 MilitaryKinds.json 维护
+            num4 = (int)(num4 * CombatFormula.GetOffenceSubdueMultiplier(offSubdue));
             // 范围战法/特技的副目标溅射伤害衰减至 62%，杜绝神威/雷霆一下清空多支满编部队
             if (isAreaSplash)
             {
